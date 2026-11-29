@@ -50,20 +50,25 @@ export function BetsPage({ bets, user }: BetProps) {
       {bets.map((bet) => (
         <div key={bet.id}>
           <BetCard {...bet} />
-          <button
-            onClick={() =>
-              BetOnAnOption(user, bet.id, optionOnePrice, "optionOne")
-            }
-          >
-            bet on {bet.optionOne.title} ${optionOnePrice}
-          </button>
-          <button
-            onClick={() =>
-              BetOnAnOption(user, bet.id, optionTwoPrice, "optionTwo")
-            }
-          >
-            bet on {bet.optionTwo.title} ${optionTwoPrice}
-          </button>
+
+          {bet.isPending && (
+            <>
+              <button
+                onClick={() =>
+                  BetOnAnOption(user, bet.id, optionOnePrice, "optionOne")
+                }
+              >
+                bet on {bet.optionOne.title} ${optionOnePrice}
+              </button>
+              <button
+                onClick={() =>
+                  BetOnAnOption(user, bet.id, optionTwoPrice, "optionTwo")
+                }
+              >
+                bet on {bet.optionTwo.title} ${optionTwoPrice}
+              </button>
+            </>
+          )}
         </div>
       ))}
     </div>

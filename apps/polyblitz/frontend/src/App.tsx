@@ -24,7 +24,7 @@ const App: FC = () => {
 
   return (
     <>
-      <Bets user={user} bets={bets} />
+      <BetsPage user={user} bets={bets} />
       <AddUser onSignUp={setUser} />
       <Login onLogin={setUser} />
       <AddBet />
