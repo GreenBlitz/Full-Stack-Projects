@@ -21,6 +21,8 @@ const App: FC = () => {
       });
   }, []);
 
+const App: FC = () => {
+  const [user, setUser] = useState<PublicUser | null>(null);
   return (
     <>
       <Bets user={user} bets={bets} />
