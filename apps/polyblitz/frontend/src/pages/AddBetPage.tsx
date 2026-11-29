@@ -6,24 +6,28 @@ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
   event.preventDefault();
   const form = event.currentTarget;
   const formData = new FormData(form);
-  const closesAtValue = String(formData.get("closesAt") ?? "");
-  const closesAt = new Date(closesAtValue).getTime();
+
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const optionOne = String(formData.get("optionOne") ?? "").trim();
+  const optionTwo = String(formData.get("optionTwo") ?? "").trim();
+
+  if (!title || !description || !optionOne || !optionTwo) {
+    alert("Please fill out every field with non-whitespace text.");
+    return;
+  }
+
+  const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
 
   try {
-    const response = await axios.post(`${BackendURL}/Bet/bets`, {
-      title: String(formData.get("title") ?? ""),
-      description: String(formData.get("description") ?? "").trim(),
-      optionOne: {
-        title: String(formData.get("optionOne") ?? "").trim(),
-        wagers: [],
-      },
-      optionTwo: {
-        title: String(formData.get("optionTwo") ?? "").trim(),
-        wagers: [],
-      },
+    await axios.post(`${BackendURL}/Bet/bets`, {
+      title,
+      description,
+      optionOne: { title: optionOne, wagers: [] },
+      optionTwo: { title: optionTwo, wagers: [] },
       closesAt,
     });
-    console.log(response.data);
+
     form.reset();
   } catch (error) {
     console.error("Could not create bet:", error);
