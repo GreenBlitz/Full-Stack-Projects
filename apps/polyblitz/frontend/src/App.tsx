@@ -3,8 +3,12 @@ import { BrowserRouter as Router, Route, Link, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 
 const App: any = () => {
+  const [user, setUser] = useState<PublicUser | null>(null);
   return (
     <>
+      <AddUser onSignUp={setUser}></AddUser>
+      <Login onLogin={setUser}></Login>
+      {user && <p>welcome to polyblitz: {user.name}</p>}
       <Router>
         <Navbar/>
         <Routes>
