@@ -53,7 +53,7 @@ async function startServer() {
   // Connect once at startup and reuse these collection handles for every request.
   await initializeCollections();
   await closeExpiredBets();
-  setInterval(closeExpiredBets, 60_000);
+  setInterval(closeExpiredBets, 60000);
   app.listen(port, () => {
     console.log(`Backend listening on port ${port}`);
   });

@@ -12,13 +12,13 @@ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
   try {
     const response = await axios.post(`${BackendURL}/Bet/bets`, {
       title: String(formData.get("title") ?? ""),
-      description: String(formData.get("description") ?? ""),
+      description: String(formData.get("description") ?? "").trim(),
       optionOne: {
-        title: String(formData.get("optionOne") ?? ""),
+        title: String(formData.get("optionOne") ?? "").trim(),
         wagers: [],
       },
       optionTwo: {
-        title: String(formData.get("optionTwo") ?? ""),
+        title: String(formData.get("optionTwo") ?? "").trim(),
         wagers: [],
       },
       closesAt,
