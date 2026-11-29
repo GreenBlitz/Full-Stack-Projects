@@ -9,16 +9,16 @@ interface BetProps {
   user: PublicUser | null;
 }
 
-type options = "optionOne" | "optionTwo";
+type Options = "optionOne" | "optionTwo";
 
-async function BetOnAOption(
+async function BetOnAnOption(
   user: PublicUser | null,
   betId: number,
   amountWagered: number,
-  option: options,
+  option: Options,
 ) {
   if (user === null) {
-    console.error("user not connected");
+    alert("Please log in before placing a wager.");
     return;
   }
   try {
@@ -33,13 +33,18 @@ async function BetOnAOption(
     console.log(response.data);
     alert("bet placed");
   } catch (error) {
-    console.error("Could not add bet:", error);
+    console.error("Could not place wager:", error);
+    alert(
+      axios.isAxiosError(error) && error.response?.status === 409
+        ? "You already wagered on this bet."
+        : "Could not place wager. Please try again.",
+    );
   }
 }
 
-export function Bets({ bets, user }: BetProps) {
-  const [optionOnePrice, setOptionOnePrice] = useState<number>(10);
-  const [optionTwoPrice, setOptionTwoPrice] = useState<number>(10);
+export function BetsPage({ bets, user }: BetProps) {
+  const [optionOnePrice, setOptionOnePrice] = useState<number>(30);
+  const [optionTwoPrice, setOptionTwoPrice] = useState<number>(30);
   return (
     <div>
       {bets.map((bet) => (
@@ -47,14 +52,14 @@ export function Bets({ bets, user }: BetProps) {
           <BetCard {...bet} />
           <button
             onClick={() =>
-              BetOnAOption(user, bet.id, optionOnePrice, "optionOne")
+              BetOnAnOption(user, bet.id, optionOnePrice, "optionOne")
             }
           >
             bet on {bet.optionOne.title} ${optionOnePrice}
           </button>
           <button
             onClick={() =>
-              BetOnAOption(user, bet.id, optionTwoPrice, "optionTwo")
+              BetOnAnOption(user, bet.id, optionTwoPrice, "optionTwo")
             }
           >
             bet on {bet.optionTwo.title} ${optionTwoPrice}

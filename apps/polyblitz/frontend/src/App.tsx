@@ -3,7 +3,7 @@ import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
 import type { PublicUser, Bet } from "@repo/polyblitz-types";
-import { Bets } from "./pages/components/Bets";
+import { BetsPage } from "./pages/components/Bets";
 import axios from "axios";
 
 export const BackendURL = "http://localhost:4590";
@@ -21,11 +21,9 @@ const App: FC = () => {
       });
   }, []);
 
-const App: FC = () => {
-  const [user, setUser] = useState<PublicUser | null>(null);
   return (
     <>
-      <Bets user={user} bets={bets} />
+      <BetsPage user={user} bets={bets} />
       <AddUser onSignUp={setUser}></AddUser>
       <Login onLogin={setUser}></Login>
       {user && <p>welcome to polyblitz: {user.name}</p>}

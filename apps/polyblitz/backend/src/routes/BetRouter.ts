@@ -100,23 +100,34 @@ BetRouter.post("/bets/:id/wagers", async (req, res) => {
       return;
     }
     if (user.money < amountWagered) {
-      res.status(StatusCodes.BAD_REQUEST).json({ message: "insufficient balance" });
+      res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ message: "insufficient balance" });
       return;
     }
 
-    const update =
-      option === "optionOne"
-        ? await GetBetCollection().updateOne(
-            { id: betId },
-            { $push: { "optionOne.wagers": { userID, amountWagered } } },
-          )
-        : await GetBetCollection().updateOne(
-            { id: betId },
-            { $push: { "optionTwo.wagers": { userID, amountWagered } } },
-          );
+    const update = await GetBetCollection().updateOne(
+      {
+        id: betId,
+        "optionOne.wagers.userID": { $ne: userID },
+        "optionTwo.wagers.userID": { $ne: userID },
+      },
+      {
+        $push: {
+          [`${option}.wagers`]: { userID, amountWagered },
+        },
+      },
+    );
 
     if (update.matchedCount === 0) {
-      res.status(StatusCodes.NOT_FOUND).json({ message: "bet not found" });
+      const currentBet = await GetBetCollection().findOne({ id: betId });
+      if (!currentBet) {
+        res.status(StatusCodes.NOT_FOUND).json({ message: "bet not found" });
+        return;
+      }
+      res.status(StatusCodes.CONFLICT).json({
+        message: "user has already wagered on this bet",
+      });
       return;
     }
 

@@ -10,12 +10,15 @@ export function BetCard({
 }: Bet) {
   return (
     <article style={{ border: "white", padding: 20 }}>
-      {isPending && <h2>{title}</h2>}
-      {isPending && <p>{description}</p>}
-      {isPending && <p>Option 1: {optionOne.title}</p>}
-      {isPending && <p>Option 2: {optionTwo.title}</p>}
-      {isPending && <p>Closes: {new Date(closesAt).toLocaleString()}</p>}
-      {isPending && <span>Pending</span>}
+      {isPending && (
+        <>
+          <h2>{title}</h2>
+          <p>{description}</p>
+          <p>Option 1: {optionOne.title}</p>
+          <p>Option 2: {optionTwo.title}</p>
+          <p>Closes: {new Date(closesAt).toLocaleString()}</p>
+        </>
+      )}
     </article>
   );
 }
