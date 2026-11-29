@@ -3,7 +3,7 @@ import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
 import type { PublicUser, Bet } from "@repo/polyblitz-types";
-import { Bets } from "./pages/components/Bets";
+import { BetsPage } from "./pages/components/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
 
