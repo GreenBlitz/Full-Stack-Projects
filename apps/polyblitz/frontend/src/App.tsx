@@ -8,7 +8,6 @@ const App: any = () => {
     <>
       <AddUser onSignUp={setUser}></AddUser>
       <Login onLogin={setUser}></Login>
-      {user && <p>welcome to polyblitz: {user.name}</p>}
       <Router>
         <Navbar/>
         <Routes>
