@@ -4,7 +4,7 @@ import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
 import type { PublicUser } from "@repo/polyblitz-types";
 
-export const FrontEndURL = "http://localhost:4590/api";
+export const FrontEndURL = "http://localhost:4590";
 
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
