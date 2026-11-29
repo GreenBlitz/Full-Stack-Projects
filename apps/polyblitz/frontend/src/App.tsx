@@ -6,7 +6,7 @@ import type { PublicUser } from "@repo/polyblitz-types";
 import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 
-export const FrontEndURL = "http://localhost:4590/api";
+export const FrontEndURL = "http://localhost:4590";
 
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
@@ -21,6 +21,8 @@ const App: FC = () => {
         <Router>
           <Navbar />
           <Routes>
+            <Route path="/" element={<div>Main Bet Page</div>} />{" "}
+            {/*Replace div with page*/}
             <Route path="/bets" element={<div>Main Bet Page</div>} />{" "}
             {/*Replace div with page*/}
             <Route path="/create" element={<div>Create Bet</div>} />{" "}
