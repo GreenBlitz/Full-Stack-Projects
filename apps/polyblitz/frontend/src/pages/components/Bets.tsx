@@ -19,6 +19,7 @@ async function BetOnAOption(
 ) {
   if (user === null) {
     console.error("user not connected");
+    alert("you need to be loged in to bet");
     return;
   }
   try {
