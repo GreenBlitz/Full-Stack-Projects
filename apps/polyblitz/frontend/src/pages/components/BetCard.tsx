@@ -10,7 +10,7 @@ export function BetCard({
 }: Bet) {
   return (
     <article style={{ border: "white", padding: 20 }}>
-      {isPending && (
+      {!isPending && (
         <>
           <h2>{title}</h2>
           <p>{description}</p>

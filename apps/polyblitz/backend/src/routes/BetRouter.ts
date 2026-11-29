@@ -27,7 +27,9 @@ BetRouter.get("/bets", async (req, res) => {
 });
 
 BetRouter.post("/bets", async (req, res) => {
-  const result = BetSchema.omit({ id: true }).safeParse(req.body);
+  const result = BetSchema.omit({ id: true, isPending: true }).safeParse(
+    req.body,
+  );
   if (!result.success) {
     res.status(StatusCodes.BAD_REQUEST).json(result.error.issues);
     return;
@@ -36,6 +38,7 @@ BetRouter.post("/bets", async (req, res) => {
     await GetBetCollection().insertOne({
       ...result.data,
       id: await findNewid(),
+      isPending: true,
     });
     res.status(StatusCodes.CREATED).json({ message: "inserted" });
   } catch (error) {
