@@ -31,7 +31,7 @@ export function AddUser({
     <form onSubmit={handleSubmit}>
       <input name="name" placeholder="enter user name" />
       <input name="password" placeholder="enter password" />
-      <button type="submit">sign in</button>
+      <button type="submit">sign up</button>
     </form>
   );
 }
