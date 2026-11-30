@@ -2,7 +2,8 @@ name: Deploy Scouting Frontend
 
 on:
   push:
-    branches: [configure-git-pages] #change to master!!
+    - configure-git-pages #change to master!!
+    - connect-front-back
   workflow_dispatch:
 
 permissions:
