@@ -18,6 +18,7 @@ const DCMP_SHEETS = "1fDkguEWZcUk7wBVQNIjBazM9-z_kyCCgvndGjyPMIYs";
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
 const KEY_FILE_PATH = path.join(__dirname, "../src/sheets-key.json");
+const RENDER_KEY_FILE_PATH = "/etc/secrets/sheets-key.json";
 
 const LEADERBOARD_TEAM = "4590 - GreenBlitz";
 const INCREMENT = 1;
@@ -34,7 +35,7 @@ export const getBeeScouterCollection = flow(
 );
 
 const googleAuthentication = new google.auth.GoogleAuth({
-  keyFile: KEY_FILE_PATH,
+  keyFile: RENDER_KEY_FILE_PATH,
   scopes: SCOPES,
 });
 
