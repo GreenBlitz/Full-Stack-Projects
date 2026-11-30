@@ -22,7 +22,7 @@ import { mapObject } from "@repo/array-functions";
 import { useLocalStorage } from "@repo/local_storage_hook";
 import { RecencyInput } from "./team/TeamSelect";
 import { allGamesRecency } from "./team/TeamTab";
-import { BACKEND_URL } from "../../App";
+import { API_URL } from "../../App";
 
 export type Column =
   | "Score Tele"
@@ -62,7 +62,7 @@ const columnToKey: Record<Column, DataAccessor> = {
 
 const fetchGeneralData = async (recency: number, filters = {}) => {
   const params = new URLSearchParams(filters);
-  const url = `${BACKEND_URL}/api/v1/general/${recency}`;
+  const url = `${API_URL}/api/v1/general/${recency}`;
 
   try {
     const response = await fetch(url, {

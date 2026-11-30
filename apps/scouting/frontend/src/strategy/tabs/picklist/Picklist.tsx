@@ -11,7 +11,7 @@ import { useLocalStorage } from "@repo/local_storage_hook";
 import { isEmpty } from "@repo/array-functions";
 import { RecencyInput } from "../team/TeamSelect";
 import { allGamesRecency } from "../team/TeamTab";
-import { BACKEND_URL } from "../../../App";
+import { API_URL } from "../../../App";
 
 export interface TeamListData {
   teamNumber: number;
@@ -27,9 +27,7 @@ const fetchPicklist = async (
   recency: number = allGamesRecency,
   withAlerts?: boolean,
 ): Promise<TeamListData[] | undefined> => {
-  const response = await fetch(
-    `${BACKEND_URL}${PICKLIST_URL}/${name}/${recency}`,
-  );
+  const response = await fetch(`${API_URL}${PICKLIST_URL}/${name}/${recency}`);
 
   if (!response.ok) {
     withAlerts && alert(`Could not load branch ${name}`);
@@ -51,7 +49,7 @@ const fetchPicklist = async (
 const PICKLISTS_URL = "/api/v1/picklist/lists";
 
 const fetchBranches = async () => {
-  const response = await fetch(`${BACKEND_URL}${PICKLISTS_URL}`);
+  const response = await fetch(`${API_URL}${PICKLISTS_URL}`);
 
   if (!response.ok) {
     return [];
@@ -63,7 +61,7 @@ const fetchBranches = async () => {
 
 const savePicklist = async (name: string, list: string[]) => {
   const picklist: PicklistBee = { name, list };
-  const response = await fetch(`${BACKEND_URL}${PICKLIST_URL}`, {
+  const response = await fetch(`${API_URL}${PICKLIST_URL}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

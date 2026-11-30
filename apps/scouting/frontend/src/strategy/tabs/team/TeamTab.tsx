@@ -10,7 +10,7 @@ import { StatView } from "./StatView";
 import { NotesCell, PitScoutResultsTab } from "../pit-scout/TeamPitShow";
 import { SuperBarChart } from "./SuperBarChart";
 import { ThrowBarChart } from "./ThrowBarChart";
-import { BACKEND_URL } from "../../../App";
+import { API_URL } from "../../../App";
 
 const TEAM_DATA_URL = "/api/v1/teamPage/matches";
 const NO_DATA_ON_TEAM_STATUS = 502;
@@ -18,7 +18,7 @@ const NO_DATA_ON_TEAM_STATUS = 502;
 export const allGamesRecency = 100;
 export async function fetchTeamData(team: number, recency: number | null) {
   const response = await fetch(
-    `${BACKEND_URL}${TEAM_DATA_URL}/${recency ?? allGamesRecency}?teamNumber=${team.toString()}`,
+    `${API_URL}${TEAM_DATA_URL}/${recency ?? allGamesRecency}?teamNumber=${team.toString()}`,
   );
 
   if (response.status === NO_DATA_ON_TEAM_STATUS) {

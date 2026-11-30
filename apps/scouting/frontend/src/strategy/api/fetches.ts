@@ -1,10 +1,10 @@
-import { BACKEND_URL } from "../../App";
+import { API_URL } from "../../App";
 
 //בס"ד
 const teamPageUrl = "/api/v1/teamPage/";
 
 export const fetchTeamNumbers = async () => {
-  const url = `${BACKEND_URL}${teamPageUrl}teamNumbers`;
+  const url = `${API_URL}${teamPageUrl}teamNumbers`;
 
   const response = await fetch(url, {
     method: "GET",

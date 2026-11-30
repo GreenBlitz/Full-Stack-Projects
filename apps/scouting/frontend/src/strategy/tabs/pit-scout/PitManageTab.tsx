@@ -6,7 +6,7 @@ import { PIT_SCOUT_URL } from "./PitScoutTab";
 import axios from "axios";
 
 const fetchPitData = async (): Promise<PitScout[]> => {
-  const response = await axios.get<PitScout[]>(PIT_SCOUT_URL);
+  const response = await axios.get<PitScout[]>(`${API_URL}${PIT_SCOUT_URL}`);
   return response.data;
 };
 

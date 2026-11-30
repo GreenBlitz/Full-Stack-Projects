@@ -11,7 +11,7 @@ import { BooleanStats } from "./BooleanStats";
 import { PIT_SCOUT_URL } from "./PitScoutTab";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { getErrorMessage } from "@repo/axios";
-import { BACKEND_URL } from "../../../App";
+import { API_URL } from "../../../App";
 
 interface PitEditModalProps {
   isOpen: boolean;
@@ -51,7 +51,7 @@ export const PitEditModal: React.FC<PitEditModalProps> = ({
     setLoading(true);
 
     try {
-      await axios.put(`${BACKEND_URL}${PIT_SCOUT_URL}`, formData);
+      await axios.put(`${API_URL}${PIT_SCOUT_URL}`, formData);
       await onSuccess();
       onClose();
     } catch (error) {
@@ -65,7 +65,7 @@ export const PitEditModal: React.FC<PitEditModalProps> = ({
     setLoading(true);
 
     try {
-      await axios.delete(`${BACKEND_URL}${PIT_SCOUT_URL}`, {
+      await axios.delete(`${API_URL}${PIT_SCOUT_URL}`, {
         data: { teamNumber: pitData.teamNumber },
       });
       await onSuccess();

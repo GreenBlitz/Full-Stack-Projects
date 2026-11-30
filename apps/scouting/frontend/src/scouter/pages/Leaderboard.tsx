@@ -7,7 +7,7 @@ import {
 } from "@repo/scouting_types";
 import { isEmpty } from "@repo/array-functions";
 import { TierCosmeticBadge } from "../components/TierCosmeticBadge";
-import { BACKEND_URL } from "../../App";
+import { API_URL } from "../../App";
 
 const leaderboardUrl = "/api/v1/leaderboard/";
 
@@ -19,7 +19,7 @@ export const scouterColor: Record<string, string> = {
 
 export const fetchCompetitionData = async () => {
   const response = await axios
-    .get(`${BACKEND_URL}${leaderboardUrl}`)
+    .get(`${API_URL}${leaderboardUrl}`)
     .catch((errorText) => {
       throw new Error(`Server Error: ${errorText}`);
     });
