@@ -2,6 +2,7 @@ name: Deploy Scouting Frontend
 
 on:
   push:
+  branches:
     - configure-git-pages
     - connect-front-back
   workflow_dispatch:
