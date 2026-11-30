@@ -17,6 +17,8 @@ import { Picklist } from "./strategy/tabs/picklist/Picklist";
 import { PitManageTab } from "./strategy/tabs/pit-scout/PitManageTab";
 import { ScoutingPass } from "./scouter/pages/ScoutingPass";
 
+export const BACKEND_URL = import.meta.env.VITE_API_URL;
+
 const App: FC = () => {
   return (
     <Routes>
