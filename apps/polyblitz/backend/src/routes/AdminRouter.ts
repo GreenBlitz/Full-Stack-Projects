@@ -19,8 +19,13 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
     awarded.forEach((user) => {
       GetUserCollection().updateOne(
         { id: user.userID },
-        { $inc: { money: user.amountWagered*2 } },
+        { $inc: { money: user.amountWagered * 2 } },
       );
     });
-  } catch (e) {}
+  } catch (e) {
+    console.error("Failed to resolve option :", e);
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: "Failed to resolve option" });
+  }
 });
