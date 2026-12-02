@@ -78,7 +78,7 @@ export const Leaderboard: React.FC = () => {
           scouter Leaderboard
         </h2>
         <a
-          href="/scouting-pass"
+          href={`${import.meta.env.BASE_URL}scouting-pass`}
           className="px-4 py-2 bg-white font-bold tracking-widest rounded-md hover:bg-gray-300 text-md"
         >
           View Scouting Pass
