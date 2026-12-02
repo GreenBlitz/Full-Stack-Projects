@@ -12,6 +12,31 @@ export const BackendURL = "http://localhost:4590";
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [bets, setBets] = useState<Bet[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadBets = async () => {
+      while (active) {
+        try {
+          const { data } = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
+          if (active) {
+            setBets(data);
+            setLoading(false);
+          }
+          return;
+        } catch {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      }
+    };
+
+    void loadBets();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     axios
@@ -21,6 +46,8 @@ const App: FC = () => {
         console.error("Could not load bets:", error);
       });
   }, []);
+
+  if (loading) return <p>Starting backend…</p>;
 
   return (
     <>
