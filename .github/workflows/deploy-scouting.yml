@@ -36,6 +36,9 @@ jobs:
       - name: Build frontend
         run: npm run build --workspace=scouting-frontend
 
+      - name: Add SPA fallback
+        run: cp apps/scouting/frontend/dist/index.html apps/scouting/frontend/dist/404.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
