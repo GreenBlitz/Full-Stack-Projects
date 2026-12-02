@@ -13,14 +13,20 @@ export const Viewer = () => {
   );
   const [errorMessage, setErrorMessage] = useState<string>("");
   useEffect(() => {
-    axios.get(SERVER_URL + "/logs").then((result) => {
-      if (result.status === StatusCodes.OK) {
-        setDrivingDataArray(result.data);
-      } else {
-        setErrorMessage("Error " + result.statusText + ": " + result.data);
-      }
-    });
-  });
+    axios.get(SERVER_URL + "/logs").then(
+      (result) => {
+        if (result.status === StatusCodes.OK) {
+          setDrivingDataArray(result.data);
+        } else {
+          setErrorMessage("Error " + result.statusText + ": " + result.data);
+        }
+      },
+      (error: Error) =>
+        setErrorMessage(
+          `Error ${error.name}: ${error.message} at ${error.stack}`,
+        ),
+    );
+  }, []);
   return (
     <>
       <Selector

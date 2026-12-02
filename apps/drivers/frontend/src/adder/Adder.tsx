@@ -9,9 +9,14 @@ export const Adder = () => {
     const file = changeEvent.target.files?.item(0) as File;
     const formData = new FormData();
     formData.append("file", file);
-    axios.post(SERVER_URL + "/logs", formData).then((res) => {
-      setMessage(res.statusText);
-    });
+    setMessage("Loading...");
+    axios.post(SERVER_URL + "/logs", formData).then(
+      (res) => {
+        setMessage(res.statusText);
+      },
+      (error: Error) =>
+        setMessage(`Error ${error.name}: ${error.message} at ${error.stack}`),
+    );
   };
 
   return (

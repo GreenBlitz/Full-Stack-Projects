@@ -10,11 +10,13 @@ export const ScoresDisplay: React.FC<ScoresDisplayProps> = ({
 }) => {
   return (
     <>
-      {drivingData
-        ? Object.entries(drivingData.scores).map(([key, value]) => {
-            return <h3>{key + ": " + value}</h3>;
-          })
-        : {}}
+      {drivingData ? (
+        Object.entries(drivingData.scores).map(([key, value]) => {
+          return <h3>{key + ": " + value}</h3>;
+        })
+      ) : (
+        <h3>Loading...</h3>
+      )}
     </>
   );
 };
