@@ -14,6 +14,7 @@ const DEFAULT_PORT = 80;
 const port = parseInt(process.env.FRONTEND_PORT ?? DEFAULT_PORT.toString());
 
 export default defineConfig({
+  base: process.env.NODE_ENV === "production" ? "/full-stack-projects/" : "/",
   appType: "spa",
   server: {
     port: port,
