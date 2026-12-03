@@ -20,9 +20,8 @@ const App: FC = () => {
     const loadBets = async () => {
       while (active) {
         try {
-          const { data } = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
+          await axios.get(`${BackendURL}/api/health`);
           if (active) {
-            setBets(data);
             setLoading(false);
           }
           return;
@@ -47,7 +46,7 @@ const App: FC = () => {
       });
   }, []);
 
-  if (loading) return <p>Starting backend…</p>;
+  if (loading) return <p>Starting backend please wait a minute</p>;
 
   return (
     <>
