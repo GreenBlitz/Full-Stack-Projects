@@ -59,7 +59,6 @@ async function startServer() {
     console.log(`Backend listening on port ${port}`);
   });
 }
-startServer();
 startServer().catch((error: unknown) => {
   console.error("Backend failed to start:", error);
   process.exitCode = 1;
