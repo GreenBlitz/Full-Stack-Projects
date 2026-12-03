@@ -10,7 +10,7 @@ import {
 } from "@repo/drivers-types";
 import { db } from "../db";
 import { z } from "zod";
-import path from "path";
+import { resolveFromRoot } from "@repo/directory-paths";
 
 export const logsRouter = Router();
 
@@ -20,10 +20,7 @@ const upload = multer({
 });
 
 const drivingDataCollection = db.collection<DrivingData>("logs");
-const parsingScriptPath = path.resolve(
-  process.cwd(),
-  "../../../scripts/wpilog_parsing/main.py",
-);
+const parsingScriptPath = resolveFromRoot("scripts/wpilog_parsing/main.py");
 
 export async function indexDrivingDataCollection() {
   return await drivingDataCollection.createIndex({ "log.date": -1 });
@@ -56,9 +53,7 @@ logsRouter.post("/", upload.single("file"), async (req, res) => {
 
 logsRouter.get("/", async (req, res) => {
   try {
-    const filter = z
-      .deepPartial(drivingDataSchema)
-      .parse(JSON.parse(req.body ?? "{}"));
+    const filter = z.deepPartial(drivingDataSchema).parse(req.body ?? {});
 
     drivingDataCollection
       .find<DrivingData>(filter)

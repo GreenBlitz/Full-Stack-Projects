@@ -11,9 +11,9 @@ export const ScoresDisplay: React.FC<ScoresDisplayProps> = ({
   return (
     <>
       {drivingData ? (
-        Object.entries(drivingData.scores).map(([key, value]) => {
-          return <h3 key={key}>{key + ": " + value}</h3>;
-        })
+        Object.entries(drivingData.scores).map(([key, value]) => (
+          <h3 key={key}>{key + ": " + value}</h3>
+        ))
       ) : (
         <h3>Loading...</h3>
       )}

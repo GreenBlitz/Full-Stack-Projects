@@ -7,7 +7,7 @@ interface SelectorProps {
   drivingDataArray: DrivingData[];
 }
 
-export const Selector: React.FC<SelectorProps> = ({
+export const LogSelector: React.FC<SelectorProps> = ({
   setDrivingData,
   drivingDataArray,
 }) => {
@@ -31,22 +31,22 @@ export const Selector: React.FC<SelectorProps> = ({
             if (drivingData.log.match.type !== "test") {
               return (
                 <option key={index} value={index}>
-                  {drivingData.log.match.type +
-                    " " +
-                    drivingData.log.match.number}
+                  {`${drivingData.log.match.type} ${drivingData.log.match.number}`}
                 </option>
               );
             }
           })}
         </optgroup>
         <optgroup label={"test"}>
-          {drivingDataArray
-            .filter((drivingData) => drivingData.log.match.type === "test")
-            .map((drivingData, index) => (
-              <option key={index} value={index}>
-                {drivingData.log.name + " - " + drivingData.log.date.toString()}
-              </option>
-            ))}
+          {drivingDataArray.map((drivingData, index) => {
+            if (drivingData.log.match.type === "test") {
+              return (
+                <option key={index} value={index}>
+                  {`${drivingData.log.name} - ${drivingData.log.date.toString()}`}
+                </option>
+              );
+            }
+          })}
         </optgroup>
       </select>
     </>

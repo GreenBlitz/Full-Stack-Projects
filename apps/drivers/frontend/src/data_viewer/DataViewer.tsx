@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import type { DrivingData } from "@repo/drivers-types";
 import axios from "axios";
 import { SERVER_URL } from "../App.tsx";
-import { Selector } from "./components/Selector.tsx";
+import { LogSelector } from "./components/LogSelector.tsx";
 import { ScoresDisplay } from "./components/ScoresDisplay.tsx";
 import { StatusCodes } from "http-status-codes";
 
-export const Viewer = () => {
+export const DataViewer = () => {
   const [drivingDataArray, setDrivingDataArray] = useState<DrivingData[]>([]);
   const [drivingData, setDrivingData] = useState<DrivingData | undefined>(
     undefined,
@@ -17,6 +17,7 @@ export const Viewer = () => {
       (result) => {
         if (result.status === StatusCodes.OK) {
           setDrivingDataArray(result.data);
+          setErrorMessage("");
         } else {
           setErrorMessage("Error " + result.statusText + ": " + result.data);
         }
@@ -29,12 +30,12 @@ export const Viewer = () => {
   }, []);
   return (
     <>
-      <Selector
+      <LogSelector
         setDrivingData={setDrivingData}
         drivingDataArray={drivingDataArray}
       />
       <ScoresDisplay drivingData={drivingData} />
-      <h2>{errorMessage}</h2>
+      {errorMessage && <h2>{errorMessage}</h2>}
     </>
   );
 };

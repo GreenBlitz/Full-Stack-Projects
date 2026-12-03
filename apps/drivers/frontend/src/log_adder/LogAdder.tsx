@@ -2,7 +2,7 @@ import { type ChangeEvent, useState } from "react";
 import axios from "axios";
 import { SERVER_URL } from "../App.tsx";
 
-export const Adder = () => {
+export const LogAdder = () => {
   const [message, setMessage] = useState("");
 
   const addLog = (changeEvent: ChangeEvent<HTMLInputElement>) => {
@@ -10,7 +10,7 @@ export const Adder = () => {
     const formData = new FormData();
     formData.append("file", file);
     setMessage("Loading...");
-    axios.post(SERVER_URL + "/logs", formData).then(
+    axios.post(`${SERVER_URL}/logs`, formData).then(
       (res) => {
         setMessage(res.statusText);
       },
