@@ -15,6 +15,8 @@ import { Tinder } from "./strategy/tabs/Tinder";
 import { PitScoutTab } from "./strategy/tabs/pit-scout/PitScoutTab";
 import { Picklist } from "./strategy/tabs/picklist/Picklist";
 import { PitManageTab } from "./strategy/tabs/pit-scout/PitManageTab";
+import { RobotBrokePage } from "./scouter/pages/RobotBrokePage";
+import { ScoutingPass } from "./scouter/pages/ScoutingPass";
 
 const App: FC = () => {
   return (
@@ -22,9 +24,11 @@ const App: FC = () => {
       <Route path="/" element={<Navigate to="/strategy" replace />} />
 
       <Route path="/pit" element={<PitScoutTab />} />
+      <Route path="/broke" element={<RobotBrokePage />} />
       <Route path="/pit/manage" element={<PitManageTab />} />
       <Route path="/scout" element={<ScoutMatch />} />
       <Route path="/leaderboard" element={<Leaderboard />} />
+      <Route path="/scouting-pass" element={<ScoutingPass />} />
       <Route path="/settings" element={<SettingsPage />} />
       <Route path="/strategy" element={<StrategyNavigationBar />}>
         <Route path="team" element={<TeamTab />} />

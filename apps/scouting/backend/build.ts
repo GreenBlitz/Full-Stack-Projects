@@ -31,4 +31,5 @@ const buildedProject = isDev ? buildDev() : build(buildSettings);
 
 buildedProject.catch((error: unknown) => {
   console.warn(error);
+  process.exit(1);
 });
