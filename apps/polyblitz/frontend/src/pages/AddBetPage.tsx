@@ -20,7 +20,7 @@ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
   const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
 
   try {
-    await axios.post(`${BackendURL}/Bet/bets`, {
+    await axios.post(`${BackendURL}/bets`, {
       title,
       description,
       optionOne: { title: optionOne, wagers: [] },

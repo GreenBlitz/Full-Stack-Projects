@@ -15,7 +15,7 @@ const App: FC = () => {
 
   useEffect(() => {
     axios
-      .get<Bet[]>(`${BackendURL}/Bet/bets`)
+      .get<Bet[]>(`${BackendURL}/bets`)
       .then(({ data }) => setBets(data))
       .catch((error: unknown) => {
         console.error("Could not load bets:", error);

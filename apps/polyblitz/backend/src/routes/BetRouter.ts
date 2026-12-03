@@ -14,7 +14,7 @@ async function findNewid(): Promise<number> {
   return Math.max(0, ...usedIds) + 1;
 }
 
-BetRouter.get("/bets", async (req, res) => {
+BetRouter.get("/", async (req, res) => {
   try {
     const bets = await GetBetCollection().find({}).toArray();
     res.status(StatusCodes.OK).json(bets);
@@ -26,7 +26,7 @@ BetRouter.get("/bets", async (req, res) => {
   }
 });
 
-BetRouter.post("/bets", async (req, res) => {
+BetRouter.post("/", async (req, res) => {
   const result = BetSchema.omit({ id: true, isPending: true }).safeParse(
     req.body,
   );
@@ -49,7 +49,7 @@ BetRouter.post("/bets", async (req, res) => {
   }
 });
 
-BetRouter.get("/bets/:id", async (req, res) => {
+BetRouter.get("/:id", async (req, res) => {
   const result = BetSchema.shape.id.safeParse(Number(req.params.id));
   if (!result.success) {
     res.status(StatusCodes.BAD_REQUEST).json(result.error.issues);
@@ -72,7 +72,7 @@ BetRouter.get("/bets/:id", async (req, res) => {
   }
 });
 
-BetRouter.post("/bets/:id/wagers", async (req, res) => {
+BetRouter.post("/:id/wagers", async (req, res) => {
   const betIdResult = BetSchema.shape.id.safeParse(Number(req.params.id));
   if (!betIdResult.success) {
     res.status(StatusCodes.BAD_REQUEST).json(betIdResult.error.issues);

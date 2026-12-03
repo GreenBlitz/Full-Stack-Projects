@@ -15,7 +15,7 @@ export function AddUser({
     const formData = new FormData(form);
 
     try {
-      const response = await axios.post(`${BackendURL}/Users/User`, {
+      const response = await axios.post(`${BackendURL}/users`, {
         name: String(formData.get("name")),
         password: String(formData.get("password")),
       });

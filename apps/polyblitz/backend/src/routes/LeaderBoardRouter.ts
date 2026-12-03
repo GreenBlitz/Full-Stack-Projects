@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 
 export const LeaderBoardRouter: Router = Router();
 
-LeaderBoardRouter.get("/leaderboard", async (req, res) => {
+LeaderBoardRouter.get("/", async (req, res) => {
   try {
     const sortedUsers = await GetUserCollection()
       .find()
