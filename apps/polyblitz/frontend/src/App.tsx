@@ -28,6 +28,7 @@ const App: FC = () => {
       <AddUser onSignUp={setUser} />
       <Login onLogin={setUser} />
       <AddBet />
+      <BetsPage bets={bets} user={user}/>
       {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );
