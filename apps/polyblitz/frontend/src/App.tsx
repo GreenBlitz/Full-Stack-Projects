@@ -1,14 +1,38 @@
 // בס"ד
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
+import { AddUser } from "./pages/SignUp";
+import { Login } from "./pages/LogIn";
+import type { PublicUser, Bet } from "@repo/polyblitz-types";
+import { BetsPage } from "./pages/components/Bets";
+import axios from "axios";
+import { AddBet } from "./pages/AddBetPage";
 import { Enter } from "./enter";
-const counterStartingValue = 0;
-const countIncrement = 1;
-const maxCountingValue = 5;
-const importantMessage = "MI BOMBO";
-const App: FC = () => {
-  const [count, setCount] = useState<string | number>(counterStartingValue);
 
-  return <Enter />;
+export const BackendURL = "http://localhost:4590";
+
+const App: FC = () => {
+  const [user, setUser] = useState<PublicUser | null>(null);
+  const [bets, setBets] = useState<Bet[]>([]);
+
+  useEffect(() => {
+    axios
+      .get<Bet[]>(`${BackendURL}/Bet/bets`)
+      .then(({ data }) => setBets(data))
+      .catch((error: unknown) => {
+        console.error("Could not load bets:", error);
+      });
+  }, []);
+
+  return (
+    <>
+      <BetsPage user={user} bets={bets} />
+      <AddUser onSignUp={setUser} />
+      <Login onLogin={setUser} />
+      <Enter />
+      <AddBet />
+      {user && <p>welcome to polyblitz: {user.name}</p>}
+    </>
+  );
 };
 
 export default App;

@@ -9,10 +9,12 @@ import { LeaderBoardRouter as leaderBoardRouter } from "./routes/LeaderBoardRout
 import { UserRouter as userRouter } from "./routes/UserRouter";
 import { BetRouter as betRouter } from "./routes/BetRouter";
 
+const URL = "http://localhost:3000";
 const app = express();
+
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  if (origin === "http://localhost:3000") {
+  if (origin === URL) {
     res.setHeader("Access-Control-Allow-Origin", origin);
   }
   res.setHeader("Vary", "Origin");
@@ -28,6 +30,7 @@ app.use((req, res, next) => {
   }
   next();
 });
+
 app.use(express.json());
 app.use("/api", apiRouter);
 
@@ -50,6 +53,8 @@ async function initializeCollections() {
 async function startServer() {
   // Connect once at startup and reuse these collection handles for every request.
   await initializeCollections();
+  await closeExpiredBets();
+  setInterval(closeExpiredBets, 60000);
   app.listen(port, () => {
     console.log(`Backend listening on port ${port}`);
   });
@@ -68,4 +73,18 @@ export function GetUserCollection(): Collection<User> {
 export function GetBetCollection(): Collection<Bet> {
   if (!BetCollection) throw new Error("bet collection is not connected");
   return BetCollection;
+}
+
+async function closeExpiredBets() {
+  const now = Date.now();
+
+  await BetCollection?.updateMany(
+    {
+      isPending: true,
+      closesAt: { $lte: now },
+    },
+    {
+      $set: { isPending: false },
+    },
+  );
 }

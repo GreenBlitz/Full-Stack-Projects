@@ -2,44 +2,36 @@ import { useState, useEffect } from "react";
 import type { Bet } from "@repo/polyblitz-types";
 import axios from "axios";
 
-axios.post("http://localhost:4590/api/Bet/bets", {
-  title: "Will it gtnh the best mincraft?",
-  description: "Another sample bet for testing the API.",
-  closesAt: Date.now() + 24 * 60 * 60 * 1000,
-  optionOne: {
-    title: "Yes",
-    wagers: [{ userID: 2, amountWagered: 60 }],
-  },
-  optionTwo: {
-    title: "No",
-    wagers: [
-      { userID: 1, amountWagered: 10 },
-      { userID: 3, amountWagered: 5 },
-    ],
-  },
-  isPending: true,
-});
-
 export function Enter() {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<number, string>
   >({});
+
   const [bets, setBets] = useState<Bet[]>([]);
 
-  async function postBets() {
+  async function postBets(betId: number, option: string) {
     try {
-      const response = await axios.post("", selectedOptions);
-      console.log(response);
+      const response = await axios.post(
+        `http://localhost:4590/api/bets/${betId}/wagers`,
+        {
+          userID: 2,
+          amountWagered: 10,
+          option: option,
+        },
+      );
+
+      console.log(response.data);
     } catch (error) {
-      console.error("Failed to get bets:", error);
+      console.error("Failed to place wager:", error);
     }
   }
 
   async function getBets() {
     try {
-      const response = await axios.get<Bet[]>("http://localhost:4590/api/bets");
+      const response = await axios.get<Bet[]>("http://localhost:4590/Bet/bets");
 
       setBets(response.data);
+      console.log(response.data);
     } catch (error) {
       console.error("Failed to get bets:", error);
     }
@@ -59,23 +51,27 @@ export function Enter() {
           <p>{bet.description}</p>
 
           <button
-            onClick={() =>
+            onClick={() => {
               setSelectedOptions({
                 ...selectedOptions,
                 [bet.id]: "optionOne",
-              })
-            }
+              });
+
+              postBets(bet.id, "optionOne");
+            }}
           >
             {bet.optionOne.title}
           </button>
 
           <button
-            onClick={() =>
+            onClick={() => {
               setSelectedOptions({
                 ...selectedOptions,
                 [bet.id]: "optionTwo",
-              })
-            }
+              });
+
+              postBets(bet.id, "optionTwo");
+            }}
           >
             {bet.optionTwo.title}
           </button>
