@@ -7,5 +7,3 @@ export const apiRouter = Router();
 apiRouter.get("/health", (req, res) => {
   res.status(StatusCodes.OK).send({ message: "Healthy!" });
 });
-
-("localhost:4590/api/health");
