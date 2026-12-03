@@ -18,6 +18,7 @@ const DCMP_SHEETS = "1fDkguEWZcUk7wBVQNIjBazM9-z_kyCCgvndGjyPMIYs";
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
 const KEY_FILE_PATH = path.join(__dirname, "../src/sheets-key.json");
+const RENDER_KEY_FILE_PATH = "/etc/secrets/sheets-key.json";
 
 const LEADERBOARD_TEAM = "4590 - GreenBlitz";
 const INCREMENT = 1;
@@ -34,7 +35,7 @@ export const getBeeScouterCollection = flow(
 );
 
 const googleAuthentication = new google.auth.GoogleAuth({
-  keyFile: KEY_FILE_PATH,
+  keyFile: process.env.SHEETS_KEY_PATH ?? KEY_FILE_PATH,
   scopes: SCOPES,
 });
 
@@ -130,6 +131,7 @@ const structureBeeTeamMatchData = (
       comp: row.Comp,
       notes: row.G_Comments,
       timesStole: Number(row.T_CollectionZonesOpAlliance),
+      robotBroke: false,
     };
   });
   return unfilteredData.filter((row): row is TeamMatchData => row !== false);
@@ -170,8 +172,29 @@ const updateBeeTeamMatchData = async (db: Db, data: string[][]) => {
       );
       return;
     }
-    await collection.deleteMany({});
-    await collection.insertMany(structured);
+
+    await collection.bulkWrite(
+      structured.map(({ robotBroke: _ignored, ...sheetFields }) => ({
+        updateOne: {
+          filter: {
+            teamNumber: sheetFields.teamNumber,
+            matchNumber: sheetFields.matchNumber,
+          },
+          update: {
+            $set: sheetFields,
+            $setOnInsert: { robotBroke: false }, 
+          },
+          upsert: true,
+        },
+      })),
+    );
+
+    await collection.deleteMany({
+      $nor: structured.map(({ teamNumber, matchNumber }) => ({
+        teamNumber,
+        matchNumber,
+      })),
+    });
 
     console.log("Updated Bee a scout Team Match Data");
     return structured;
