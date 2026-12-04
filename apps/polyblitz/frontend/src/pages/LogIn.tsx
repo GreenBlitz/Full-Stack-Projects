@@ -13,7 +13,7 @@ export function Login({ onLogin }: { onLogin: (user: PublicUser) => void }) {
     try {
       const name = String(formData.get("name"));
       const password = String(formData.get("password"));
-      const response = await axios.post(`${BackendURL}/Users/login`, {
+      const response = await axios.post(`${BackendURL}/users/login`, {
         name: name,
         password: password,
       });
