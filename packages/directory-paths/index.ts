@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-const ROOT_MARKER = "turbo.json";
+const ROOT_MARKER = ".gitignore";
 
 let cachedRoot: string | null = null;
 
