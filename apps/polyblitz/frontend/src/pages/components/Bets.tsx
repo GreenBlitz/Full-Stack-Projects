@@ -43,8 +43,8 @@ async function BetOnAnOption(
 }
 
 export function BetsPage({ bets, user }: BetProps) {
-  const [optionOnePrice, setOptionOnePrice] = useState<number>(30);
-  const [optionTwoPrice, setOptionTwoPrice] = useState<number>(30);
+  const [optionOnePrice] = useState<number>(30);
+  const [optionTwoPrice] = useState<number>(30);
   return (
     <div>
       {bets.map((bet) => (
