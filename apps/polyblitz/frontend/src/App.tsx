@@ -7,7 +7,7 @@ import { BetsPage } from "./pages/components/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
 
-export const BackendURL = "http://localhost:4590";
+export const BackendURL = import.meta.env.VITE_API_URL;
 
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
