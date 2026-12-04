@@ -6,10 +6,9 @@ import "./index.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter basename={import.meta.env.BASE_URL}>
-    <StrictMode>
+  <StrictMode>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
-    </StrictMode>
-    ,
-  </BrowserRouter>,
+    </BrowserRouter>
+  </StrictMode>,
 );

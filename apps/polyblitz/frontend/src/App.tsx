@@ -6,6 +6,7 @@ import type { PublicUser, Bet } from "@repo/polyblitz-types";
 import { BetsPage } from "./pages/components/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 export const BackendURL = import.meta.env.VITE_API_URL;
 
@@ -24,6 +25,9 @@ const App: FC = () => {
 
   return (
     <>
+      <Routes>
+        <Route path="/polyblitz" element={<Login onLogin={setUser} />} />
+      </Routes>
       <BetsPage user={user} bets={bets} />
       <AddUser onSignUp={setUser} />
       <Login onLogin={setUser} />
