@@ -36,6 +36,7 @@ app.use("/api", apiRouter);
 
 const defaultPort = 4590;
 const port = process.env.BACKEND_PORT ?? defaultPort;
+
 app.use("/Users", userRouter);
 app.use("/Bet", betRouter);
 app.use("/LeaderBoard", leaderBoardRouter);
@@ -58,7 +59,6 @@ async function startServer() {
     console.log(`Backend listening on port ${port}`);
   });
 }
-
 startServer().catch((error: unknown) => {
   console.error("Backend failed to start:", error);
   process.exitCode = 1;
