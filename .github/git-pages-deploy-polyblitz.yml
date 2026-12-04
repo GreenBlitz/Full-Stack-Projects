@@ -2,7 +2,7 @@ name: Deploy PolyBlitz Frontend
 
 on:
   push:
-    branches: [host-polyBlitz] #after is approved - will change to master/ comp branch
+    branches: [host-polyblitz] #after is approved - will change to master/ comp branch
   workflow_dispatch:
 
 jobs:
