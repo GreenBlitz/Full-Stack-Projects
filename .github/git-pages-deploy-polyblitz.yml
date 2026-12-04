@@ -1,0 +1,13 @@
+name: Deploy PolyBlitz Frontend
+
+on:
+  push:
+    branches: [host-polyBlitz] #after is approved - will change to master/ comp branch
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-frontend.yml
+    with:
+      workspace: polyblitz-frontend
+      build_path: apps/polyblitz/frontend/dist
