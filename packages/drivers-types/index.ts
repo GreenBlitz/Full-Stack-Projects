@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 const wpilibLogFileRegex =
-  /^WPILIB_(<year>\d{4})(<month>\d{2})(<day>\d{2})_(<hours>\d{2})(<minutes>\d{2})(<seconds>\d{2})_(<event>\w)_(<type>[PQET])(<number>\d{1,3})\.wpilog$/;
+  /^WPILIB_(?<year>\d{4})(?<month>\d{2})(?<day>\d{2})_(?<hours>\d{2})(?<minutes>\d{2})(?<seconds>\d{2})_(?<event>\w+)_(?<type>[PQET])(?<number>\d{1,3})\.wpilog$/;
 const advantageKitLogFileRegex =
-  /^akit_(<year>\d{2})-(<month>\d{2})-(<day>\d{2})_(<hours>\d{2})-(<minutes>\d{2})-(<seconds>\d{2})_(<event>\w)_(<type>[pqe])(<number>\d{1,3})\.wpilog$/;
+  /^akit_(?<year>\d{2})-(?<month>\d{2})-(?<day>\d{2})_(?<hours>\d{2})-(?<minutes>\d{2})-(?<seconds>\d{2})_(?<event>\w+)_(?<type>[pqe])(?<number>\d{1,3})\.wpilog$/;
 
 const matchSchema = z
   .object({
@@ -43,9 +43,11 @@ type LogFile = z.infer<typeof logFileSchema>;
 
 export function fileToLogFile(file: Express.Multer.File): LogFile {
   const name = file.originalname;
-  if (advantageKitLogFileRegex.test(name)) {
-    const [year, month, day, hours, minutes, seconds, event, type, number] =
-      name.match(advantageKitLogFileRegex) ?? [];
+  const matchAdvantageKit = name.match(advantageKitLogFileRegex);
+  const matchWPILib = name.match(wpilibLogFileRegex);
+  if (matchAdvantageKit?.groups) {
+    const { year, month, day, hours, minutes, seconds, event, type, number } =
+      matchAdvantageKit.groups;
     const date = new Date(
       Number(year) + 2000,
       Number(month) - 1,
@@ -60,9 +62,9 @@ export function fileToLogFile(file: Express.Multer.File): LogFile {
       number: Number(number),
     };
     return { name, date, match };
-  } else if (wpilibLogFileRegex.test(name)) {
-    const [year, month, day, hours, minutes, seconds, event, type, number] =
-      name.match(wpilibLogFileRegex) ?? [];
+  } else if (matchWPILib?.groups) {
+    const { year, month, day, hours, minutes, seconds, event, type, number } =
+      matchWPILib.groups;
     const date = new Date(
       Number(year),
       Number(month) - 1,
