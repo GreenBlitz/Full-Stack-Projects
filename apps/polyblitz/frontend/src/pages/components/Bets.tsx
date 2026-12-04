@@ -46,14 +46,7 @@ export function BetsPage({ bets, user }: BetProps) {
   const [optionOnePrice, setOptionOnePrice] = useState<number>(30);
   const [optionTwoPrice, setOptionTwoPrice] = useState<number>(30);
 
-  async function updatePrices() {
-    console.log("Task executed at:", new Date().toLocaleTimeString());
-  }
-
-  const intervalId: ReturnType<typeof setInterval> = setInterval(
-    updatePrices,
-    60000,
-  );
+ 
   return (
     <div>
       {bets.map((bet) => (
