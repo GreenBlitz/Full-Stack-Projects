@@ -1,10 +1,20 @@
 import { Router } from "express";
-import { BetSchema, BetOptionSchema, WagerSchema } from "@repo/polyblitz-types";
+import { BetOptionSchema } from "@repo/polyblitz-types";
 import { StatusCodes } from "http-status-codes";
-import { GetUserCollection } from "../main";
-import { $ZodSet } from "zod/v4/core";
+import { GetBetCollection, GetUserCollection } from "../main";
 
 export const AdminRouter: Router = Router();
+
+async function getTotalMoneyInBet(betId: number): Promise<number> {
+  const bet = await GetBetCollection().findOne({ id: betId });
+  if (!bet) throw new Error("Bet not found");
+
+  const total =
+    bet.optionOne.wagers.reduce((sum, wager) => sum + wager.amountWagered, 0) +
+    bet.optionTwo.wagers.reduce((sum, wager) => sum + wager.amountWagered, 0);
+
+  return total;
+}
 
 AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
   const option = BetOptionSchema.safeParse(req.body);
@@ -15,7 +25,25 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
     return;
   }
   try {
-    const awarded = option.data?.wagers;
+    const totalMoneyInBet = await getTotalMoneyInBet(Number(req.params.id));
+    const awarded = option.data.wagers;
+
+    const bet = await GetBetCollection().findOne({
+      id: Number(req.params.id),
+    });
+
+    if (!bet) {
+      res.status(StatusCodes.NOT_FOUND).json({ message: "Bet not found" });
+      return;
+    }
+
+    const total =
+      bet.optionOne.wagers.reduce(
+        (sum, wager) => sum + wager.amountWagered,
+        0,
+      ) +
+      bet.optionTwo.wagers.reduce((sum, wager) => sum + wager.amountWagered, 0);
+
     awarded.forEach((user) => {
       GetUserCollection().updateOne(
         { id: user.userID },
