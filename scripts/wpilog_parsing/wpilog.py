@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import numpy as np
 from bisect import bisect_right
 from dataclasses import dataclass
-from itertools import pairwise
 from typing import Any, Callable, Dict, Iterator, NamedTuple, List, Optional
 from wpiutil.log import DataLogReader, DataLogRecord
 
@@ -36,9 +36,12 @@ class Signal:
         self._times: List[float] = []
 
     def differentiate(self):
-        differentiated_signal = Signal(f"differentiated {self.name}", self.type, self.metadata)
-        for (current_time, current_value), (next_time, next_value) in pairwise(self):
-            differentiated_signal.append(next_time, (next_value - current_value) / (next_time - current_time))
+        differentiated_signal = Signal(f"differentiated {self.name}", "double")
+        if len(self) < 2:
+            return differentiated_signal
+        rates = np.gradient(np.asarray(self._values), np.asarray(self._times))
+        for time, rate in zip(self._times, rates.tolist()):
+            differentiated_signal.append(time, rate)
         return differentiated_signal
 
     def append(self, timestamp: float, value: Any) -> None:
