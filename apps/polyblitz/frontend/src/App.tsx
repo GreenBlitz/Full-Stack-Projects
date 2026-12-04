@@ -6,7 +6,7 @@ import type { PublicUser, Bet } from "@repo/polyblitz-types";
 import { BetsPage } from "./pages/components/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 export const BackendURL = import.meta.env.VITE_API_URL;
 
