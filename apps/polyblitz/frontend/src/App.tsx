@@ -1,17 +1,34 @@
 // בס"ד
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
-import type { PublicUser } from "@repo/polyblitz-types";
+import type { PublicUser, Bet } from "@repo/polyblitz-types";
+import { BetsPage } from "./pages/components/Bets";
+import axios from "axios"; 
+import { AddBet } from "./pages/AddBetPage";
 
-export const FrontEndURL = "http://localhost:4590";
+export const BackendURL = "http://localhost:4590";
 
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
+  const [bets, setBets] = useState<Bet[]>([]);
+
+  useEffect(() => {
+    axios
+      .get<Bet[]>(`${BackendURL}/Bet/bets`)
+      .then(({ data }) => setBets(data))
+      .catch((error: unknown) => {
+        console.error("Could not load bets:", error);
+      });
+  }, []);
+
   return (
     <>
-      <AddUser onSignUp={setUser}></AddUser>
-      <Login onLogin={setUser}></Login>
+      <BetsPage user={user} bets={bets} />
+      <AddUser onSignUp={setUser} />
+      <Login onLogin={setUser} />
+      <AddBet />
+      <BetsPage bets={bets} user={user}/>
       {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );
