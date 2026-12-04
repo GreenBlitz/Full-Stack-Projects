@@ -137,7 +137,6 @@ export const GeneralDataTable: React.FC<GeneralDataTableProps> = ({
     columnHelper.accessor((row) => columnToKey[headerAndId](row), {
       id: headerAndId,
       header: headerAndId,
-      sortingFn: "alphanumeric",
       cell: (info) => {
         const value = info.getValue();
 
