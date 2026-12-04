@@ -4,7 +4,7 @@ import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
 import type { PublicUser, Bet } from "@repo/polyblitz-types";
 import { BetsPage } from "./pages/components/Bets";
-import axios from "axios";
+import axios from "axios"; 
 import { AddBet } from "./pages/AddBetPage";
 
 export const BackendURL = "http://localhost:4590";
@@ -28,6 +28,7 @@ const App: FC = () => {
       <AddUser onSignUp={setUser} />
       <Login onLogin={setUser} />
       <AddBet />
+      <BetsPage bets={bets} user={user}/>
       {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );
