@@ -24,8 +24,9 @@ def time_still_seconds(log: WpiLog):
                                  .getJoystickNorm("left joystick norm", joystick_axis_values_signal, 0, 1))
     cycles_still_counter = 0
     for left_joystick_norm, axis_values in zip(left_joystick_norm_signal, joystick_axis_values_signal):
-        if ((left_joystick_norm.value < MINIMUM_STILL_JOYSTICK_NORM)
-                and (axis_values.value[5] < MINIMUM_STILL_JOYSTICK_NORM)):
+        if ((util.isTeleopAtTimestamp(axis_values.timestampSeconds, log)) and (
+                left_joystick_norm.value < MINIMUM_STILL_JOYSTICK_NORM)
+                and (axis_values.value[4] < MINIMUM_STILL_JOYSTICK_NORM)):
             cycles_still_counter += 1
     return cycles_still_counter * SECONDS_PER_CYCLE
 
@@ -46,9 +47,8 @@ def joystick_norm_speed_peaks(log: WpiLog):
 
 def joystick_angular_speed_peaks(log: WpiLog):
     joystick_axis_values_signal = log.get(JOYSTICK_AXIS_VALUES_SIGNAL_NAME)
-    joystick_angular_speed_signal = (util
-                                     .getJoystickAngle("joystick angle", joystick_axis_values_signal, 0, 1)
-                                     .differentiate())
+    joystick_angular_speed_signal = (util.unwrapAngleSignal(
+        util.getJoystickAngle("joystick angle", joystick_axis_values_signal, 0, 1)).differentiate())
     angular_speed_peaks_counter = 0
 
     for angle_speed in joystick_angular_speed_signal:
