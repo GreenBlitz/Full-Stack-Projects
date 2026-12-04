@@ -7,7 +7,7 @@ on:
 
 jobs:
   deploy:
-    uses: ./.github/workflows/git-pages-deploy-frontend.yml
+    uses: ./.github/workflows/deploy-frontend.yml
     with:
       workspace: polyblitz-frontend
       build_path: apps/polyblitz/frontend/dist
