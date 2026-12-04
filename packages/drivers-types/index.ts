@@ -1,11 +1,17 @@
 import { z } from "zod";
 
+const wpilibLogFileRegex =
+  /^WPILIB_(<year>\d{4})(<month>\d{2})(<day>\d{2})_(<hours>\d{2})(<minutes>\d{2})(<seconds>\d{2})_(<event>\w)_(<type>[PQET])(<number>\d{1,3})\.wpilog$/;
+const advantageKitLogFileRegex =
+  /^akit_(<year>\d{2})-(<month>\d{2})-(<day>\d{2})_(<hours>\d{2})-(<minutes>\d{2})-(<seconds>\d{2})_(<event>\w)_(<type>[pqe])(<number>\d{1,3})\.wpilog$/;
+
 const matchSchema = z
   .object({
     type: z.literal("test"),
   })
   .or(
     z.object({
+      event: z.string(),
       type: z
         .literal("practice")
         .or(z.literal("qual"))
@@ -16,16 +22,14 @@ const matchSchema = z
 
 type Match = z.infer<typeof matchSchema>;
 
-function stringToMatch(string: string): Match {
+function charToMatchType(string: string): "practice" | "qual" | "elimination" {
   switch (string.charAt(0)) {
-    case "P":
-      return { type: "practice", number: Number(string.substring(1)) };
-    case "Q":
-      return { type: "qual", number: Number(string.substring(1)) };
-    case "E":
-      return { type: "elimination", number: Number(string.substring(1)) };
+    case "q":
+      return "qual";
+    case "e":
+      return "elimination";
     default:
-      return { type: "test" };
+      return "practice";
   }
 }
 
@@ -37,26 +41,47 @@ const logFileSchema = z.object({
 
 type LogFile = z.infer<typeof logFileSchema>;
 
-function stringToDate(string: string) {
-  if (string[0] !== "2" || string.length !== 15) {
-    return new Date();
-  }
-  const year = Number(string.slice(0, 4));
-  const month = Number(string.slice(4, 6)) - 1;
-  const day = Number(string.slice(6, 8));
-  const hour = Number(string.slice(9, 11));
-  const minute = Number(string.slice(11, 13));
-  const second = Number(string.slice(13));
-  return new Date(year, month, day, hour, minute, second);
-}
-
 export function fileToLogFile(file: Express.Multer.File): LogFile {
   const name = file.originalname;
-  const date = stringToDate(name.slice(7, 22));
-  const match = stringToMatch(
-    name.slice(name.lastIndexOf("_") + 1, name.lastIndexOf(".")),
-  );
-  return { name, date, match };
+  if (advantageKitLogFileRegex.test(name)) {
+    const [year, month, day, hours, minutes, seconds, event, type, number] =
+      name.match(advantageKitLogFileRegex) ?? [];
+    const date = new Date(
+      Number(year) + 2000,
+      Number(month) - 1,
+      Number(day),
+      Number(hours),
+      Number(minutes),
+      Number(seconds),
+    );
+    const match = {
+      event: event,
+      type: charToMatchType(type.toLowerCase()),
+      number: Number(number),
+    };
+    return { name, date, match };
+  } else if (wpilibLogFileRegex.test(name)) {
+    const [year, month, day, hours, minutes, seconds, event, type, number] =
+      name.match(wpilibLogFileRegex) ?? [];
+    const date = new Date(
+      Number(year),
+      Number(month) - 1,
+      Number(day),
+      Number(hours),
+      Number(minutes),
+      Number(seconds),
+    );
+    const match = {
+      event: event,
+      type: charToMatchType(type.toLowerCase()),
+      number: Number(number),
+    };
+    return { name, date, match };
+  } else {
+    const date = new Date();
+    const match: Match = { type: "test" };
+    return { name, date, match };
+  }
 }
 
 export const drivingScoresSchema = z.object({
