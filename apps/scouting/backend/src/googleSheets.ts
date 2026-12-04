@@ -35,7 +35,7 @@ export const getBeeScouterCollection = flow(
 );
 
 const googleAuthentication = new google.auth.GoogleAuth({
-  keyFile: process.env.SHEETS_KEY_PATH ?? KEY_FILE_PATH,
+  keyFile: RENDER_KEY_FILE_PATH,
   scopes: SCOPES,
 });
 
