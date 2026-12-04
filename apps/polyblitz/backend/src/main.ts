@@ -8,6 +8,7 @@ import { User, Bet } from "@repo/polyblitz-types";
 import { LeaderBoardRouter as leaderBoardRouter } from "./routes/LeaderBoardRouter";
 import { UserRouter as userRouter } from "./routes/UserRouter";
 import { BetRouter as betRouter } from "./routes/BetRouter";
+import cors from "cors";
 
 const app = express();
 
@@ -15,8 +16,6 @@ const allowedOrigins = [
   "http://localhost:3000",
   "https://polyblitz.karni-shein.workers.dev",
 ];
-
-import cors from "cors";
 
 app.use(
   cors({
