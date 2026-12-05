@@ -25,8 +25,8 @@ def time_still_seconds(log: WpiLog):
     cycles_still_counter = 0
     for left_joystick_norm, axis_values in zip(left_joystick_norm_signal, joystick_axis_values_signal):
         if ((util.isTeleopAtTimestamp(axis_values.timestampSeconds, log)) and (
-                left_joystick_norm.value < MINIMUM_STILL_JOYSTICK_NORM)
-                and (axis_values.value[4] < MINIMUM_STILL_JOYSTICK_NORM)):
+                math.fabs(left_joystick_norm.value) < MINIMUM_STILL_JOYSTICK_NORM)
+                and (math.fabs(axis_values.value[4]) < MINIMUM_STILL_JOYSTICK_NORM)):
             cycles_still_counter += 1
     return cycles_still_counter * SECONDS_PER_CYCLE
 
