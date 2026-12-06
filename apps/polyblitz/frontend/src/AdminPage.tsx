@@ -1,17 +1,36 @@
-import { useState, useEffect } from "react";
-import type { Bet, BetOption } from "@repo/polyblitz-types";
+import { useState } from "react";
+import type { Bet, BetOption, PublicUser } from "@repo/polyblitz-types";
 import { BackendURL } from "./App";
 import axios from "axios";
 
-export function AdminPage() {
+interface BetProps {
+  bets: Bet[];
+  user: PublicUser | null;
+}
+export function AdminPage({ bets, user }: BetProps) {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<number, string>
   >({});
 
-  const [bets, setBets] = useState<Bet[]>([]);
+  async function postPickedOption(
+    id: number,
+    option: BetOption,
+    user: PublicUser | null,
+  ) {
+    if (user === null) {
+      alert("Please log in before resolving.");
+      return;
+    }
 
-  async function postPickedOption(id: number, option: BetOption) {
     try {
+      const { data: requestedUser } = await axios.get<PublicUser>(
+        `${BackendURL}/Users/User/${user.id}`,
+      );
+      if (!requestedUser.isAdmin) {
+        alert("Only admins can resolve bets.");
+        return;
+      }
+
       const response = await axios.post(
         `${BackendURL}/admin/bets/${id}/resolve`,
         option,
@@ -19,33 +38,20 @@ export function AdminPage() {
 
       console.log(response.data);
     } catch (error) {
-      console.error("Failed to place wager:", error);
+      console.error("Failed to resolve bet:", error);
     }
   }
-
-  async function getBets() {
-    try {
-      const response = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
-      setBets(response.data);
-      console.log(response.data);
-    } catch (error) {
-      console.error("Failed to get bets:", error);
-    }
-  }
-
-  useEffect(() => {
-    getBets();
-  }, []);
 
   return (
-    <div>
+    <>
       <h1>Pending Bets</h1>
 
       {bets.map((bet) => (
-        <div key={bet.id}>
+        <>
+          {" "}
+          key={bet.id}
           <h2>{bet.title}</h2>
           <p>{bet.description}</p>
-
           <button
             onClick={() => {
               setSelectedOptions({
@@ -53,12 +59,11 @@ export function AdminPage() {
                 [bet.id]: "optionOne",
               });
 
-              postPickedOption(bet.id, "optionOne");
+              postPickedOption(bet.id, bet.optionOne, user);
             }}
           >
             {bet.optionOne.title}
           </button>
-
           <button
             onClick={() => {
               setSelectedOptions({
@@ -66,13 +71,13 @@ export function AdminPage() {
                 [bet.id]: "optionTwo",
               });
 
-              postPickedOption(bet.id, bet.optionTwo);
+              postPickedOption(bet.id, bet.optionTwo, user);
             }}
           >
             {bet.optionTwo.title}
           </button>
-        </div>
+        </>
       ))}
-    </div>
+    </>
   );
 }
