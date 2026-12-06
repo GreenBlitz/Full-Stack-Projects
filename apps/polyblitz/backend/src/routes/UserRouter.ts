@@ -10,7 +10,7 @@ export async function getUserByName(name: string): Promise<User | null> {
 }
 
 async function checkIfNameIsUnique(name: string): Promise<boolean> {
-  const existingUser = await GetUserCollection().findOne({ name });
+  const existingUser = await GetUserCollection().findOne({ name: name });
   return existingUser === null;
 }
 
