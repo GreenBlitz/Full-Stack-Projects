@@ -23,7 +23,7 @@ export function AddUser({
       onSignUp(response.data);
       form.reset();
     } catch (error) {
-      console.error("Could not sign in:", error);
+      console.error("Could not sign up:", error);
     }
   };
 

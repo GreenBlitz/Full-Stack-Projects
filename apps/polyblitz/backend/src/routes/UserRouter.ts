@@ -24,6 +24,7 @@ async function findNewid(): Promise<number> {
 
 UserRouter.post("/User", async (req, res) => {
   const resultName = UserSchema.shape.name.safeParse(req.body.name);
+  resultName.data = resultName.data?.trim();
   if (!resultName.success) {
     res.status(StatusCodes.BAD_REQUEST).json(resultName.error.issues);
     return;
@@ -33,6 +34,23 @@ UserRouter.post("/User", async (req, res) => {
     res.status(StatusCodes.BAD_REQUEST).json(resultPass.error.issues);
     return;
   }
+
+  const nameRegex = /^(?:[A-Za-z]+|[\u05D0-\u05EA]+)$/u;
+  if (!nameRegex.test(resultName.data)) {
+    res
+      .status(StatusCodes.NOT_ACCEPTABLE)
+      .json({ message: "Name is empty or has not acceptable characters" });
+    return;
+  }
+
+  const passRegex = /^[\x21-\x7E]{1,16}$/;
+  if(!passRegex.test(resultPass.data)){
+    res
+      .status(StatusCodes.NOT_ACCEPTABLE)
+      .json({ message: "Password is empty or has not acceptable characters" });
+    return;
+  }
+
   if (!(await checkIfNameIsUnique(req.body.name))) {
     res
       .status(StatusCodes.BAD_REQUEST)
