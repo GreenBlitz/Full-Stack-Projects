@@ -34,11 +34,7 @@ export function AddBet() {
 
       form.reset();
     } catch (error) {
-<<<<<<< HEAD
       console.error("Could not create bet:", error);
-=======
-      console.error("Could not create bet:", error
->>>>>>> 84028b6efd8c49ded4f14225c74597a3b5f1fbc3
       alert("there was an error adding your bet");
     } finally {
       setLoading(false);
