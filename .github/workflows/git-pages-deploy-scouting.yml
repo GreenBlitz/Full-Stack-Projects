@@ -2,7 +2,7 @@ name: Deploy Scouting Frontend
 
 on:
   push:
-    branches: [master]
+    branches: [IOS]
   workflow_dispatch:
 
 jobs:
