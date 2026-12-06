@@ -10,7 +10,7 @@ export function Leaderboard() {
   useEffect(() => {
     axios
       .get(`${BackendURL}/Leaderboard/leaderboard`)
-      .then((res) => setUsers(res.data.sortedUsers))
+      .then((res) => setUsers(res.data))
       .catch((err) => setError(err.message));
   }, []);
 
@@ -19,8 +19,8 @@ export function Leaderboard() {
   return (
     <ol>
       {users.map((user) => (
-        <li>
-          {user.name}: ${user.money}$
+        <li key={user.id}>
+          {user.name}: ${user.money}
         </li>
       ))}
     </ol>
