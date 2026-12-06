@@ -7,7 +7,7 @@ on:
 
 jobs:
   deploy:
-    uses: ./.github/workflows/deploy-frontend.yml
+    uses: ./.github/workflows/git-pages-deploy-frontend.yml
     with:
       workspace: scouting-frontend
       build_path: apps/scouting/frontend/dist
