@@ -9,6 +9,7 @@ import type {
 import { BooleanStats } from "./BooleanStats";
 import { FRC_TEAMS } from "@repo/frc";
 import { StatusCodes } from "http-status-codes";
+import { API_URL } from "../../../App";
 
 export const PIT_SCOUT_URL = "/api/v1/pit/";
 
@@ -75,7 +76,7 @@ export const PitScoutTab: FC = () => {
 
     setStatus("loading");
     try {
-      const res = await fetch(PIT_SCOUT_URL, {
+      const res = await fetch(`${API_URL}${PIT_SCOUT_URL}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
