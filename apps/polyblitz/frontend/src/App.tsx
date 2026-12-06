@@ -7,6 +7,7 @@ import { BetsPage } from "./pages/components/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
 import { AdminPage } from "./AdminPage";
+import { Leaderboard } from "./pages/LeaderBoard";
 
 export const BackendURL = import.meta.env.VITE_API_URL;
 
@@ -30,6 +31,7 @@ const App: FC = () => {
       <Login onLogin={setUser} />
       <AdminPage bets={bets} user={user} />
       <AddBet />
+      <Leaderboard />
       {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );
