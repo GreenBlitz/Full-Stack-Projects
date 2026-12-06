@@ -18,13 +18,31 @@ export function AddUser({
     const formData = new FormData(form);
 
     try {
+      const name = String(formData.get("name")).trim();
+      const password = String(formData.get("password")).trim();
+      const nameRegex = /^(?:[A-Za-z]+|[\u05D0-\u05EA]+)$/u;
+      if (!nameRegex.test(name)) {
+        alert(
+          "Name is empty or has unacceptable characters, name can contain only English letters or only Hebrew letters",
+        );
+        form.reset();
+        return;
+      }
+
+      const passRegex = /^[\x21-\x7E]{1,16}$/;
+      if (!passRegex.test(password)) {
+        alert(
+          "Password is empty or has unacceptable characters, password can only be length 1-16 and can only contain english letters, numbers and non whitespace special characters",
+        );
+        return;
+      }
+
       const response = await axios.post(`${BackendURL}/Users/User`, {
-        name: String(formData.get("name")),
-        password: String(formData.get("password")),
+        name: name,
+        password: password,
       });
       console.log(response.data);
       onSignUp(response.data);
-      form.reset();
     } catch (error) {
       console.error("Could not sign in:", error);
       alert("couldnt sign up");
