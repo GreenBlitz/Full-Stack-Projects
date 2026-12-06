@@ -37,17 +37,19 @@ UserRouter.post("/User", async (req, res) => {
 
   const nameRegex = /^(?:[A-Za-z]+|[\u05D0-\u05EA]+)$/u;
   if (!nameRegex.test(resultName.data)) {
-    res
-      .status(StatusCodes.NOT_ACCEPTABLE)
-      .json({ message: "Name is empty or has not acceptable characters" });
+    res.status(StatusCodes.NOT_ACCEPTABLE).json({
+      message:
+        "Name is empty or has unacceptable characters, name can contain only English letters or only Hebrew letters",
+    });
     return;
   }
 
   const passRegex = /^[\x21-\x7E]{1,16}$/;
-  if(!passRegex.test(resultPass.data)){
-    res
-      .status(StatusCodes.NOT_ACCEPTABLE)
-      .json({ message: "Password is empty or has not acceptable characters" });
+  if (!passRegex.test(resultPass.data)) {
+    res.status(StatusCodes.NOT_ACCEPTABLE).json({
+      message:
+        "Password is empty or has unacceptable characters, password can only be length 1-16 and can only contain english letters, numbers and non whitespace special characters",
+    });
     return;
   }
 
