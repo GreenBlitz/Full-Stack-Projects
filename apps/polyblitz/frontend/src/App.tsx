@@ -43,6 +43,7 @@ const App: FC = () => {
               element={<BetsPage user={user} bets={bets} />}
             />
             <Route path="/create" element={<AddBet />} />
+            {/* <Route path="/leaderboard" element={< />} /> */}
             <Route
               path="/admin"
               element={user.isAdmin && <AdminPage user={user} bets={bets} />}
