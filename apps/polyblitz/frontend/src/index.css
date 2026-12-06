@@ -65,12 +65,12 @@
   }
 
   ul {
-    @apply mx-auto mt-6 flex w-[calc(100%-2rem)] max-w-5xl flex-wrap gap-2 rounded-2xl border border-white/10 bg-ink-900/90 p-2 shadow-lg shadow-black/20;
+    @apply mx-auto mt-6 flex w-[calc(100%-2rem)] max-w-5xl flex-wrap justify-center gap-2 rounded-2xl border border-white/10 bg-ink-900/90 p-2 shadow-lg shadow-black/20;
     list-style: none;
   }
 
   ul a {
-    @apply inline-flex rounded-xl px-4 py-2.5 text-sm font-semibold;
+    @apply inline-flex justify-center rounded-xl px-4 py-2.5 text-center text-sm font-semibold;
   }
 
   ul a:hover {
