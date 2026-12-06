@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { Bet } from "@repo/polyblitz-types";
+import type { Bet, BetOption } from "@repo/polyblitz-types";
 import { BackendURL } from "./App";
 import axios from "axios";
 
@@ -10,10 +10,10 @@ export function AdminPage() {
 
   const [bets, setBets] = useState<Bet[]>([]);
 
-  async function postPickedOption(id: number, option: string) {
+  async function postPickedOption(id: number, option: BetOption) {
     try {
       const response = await axios.post(
-        `${BackendURL}/admin/bets/:id/resolve`,
+        `${BackendURL}/admin/bets/${id}/resolve`,
         option,
       );
 
@@ -25,8 +25,7 @@ export function AdminPage() {
 
   async function getBets() {
     try {
-      const response = await axios.get<Bet[]>("http://localhost:4590/Bet/bets");
-
+      const response = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
       setBets(response.data);
       console.log(response.data);
     } catch (error) {
@@ -40,7 +39,7 @@ export function AdminPage() {
 
   return (
     <div>
-      <h1>Pending questions</h1>
+      <h1>Pending Bets</h1>
 
       {bets.map((bet) => (
         <div key={bet.id}>
@@ -67,7 +66,7 @@ export function AdminPage() {
                 [bet.id]: "optionTwo",
               });
 
-              postPickedOption(bet.id, "optionTwo");
+              postPickedOption(bet.id, bet.optionTwo);
             }}
           >
             {bet.optionTwo.title}
