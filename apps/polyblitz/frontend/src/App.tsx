@@ -34,6 +34,7 @@ const App: FC = () => {
         if (active) setBets(data);
       } catch (error: unknown) {
         console.error("Could not load bets:", error);
+        alert("somthing went worng try again later");
       } finally {
         if (active) setLoading(false);
       }
