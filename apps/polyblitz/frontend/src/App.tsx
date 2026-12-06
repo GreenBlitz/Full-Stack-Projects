@@ -3,7 +3,7 @@ import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
 import type { PublicUser, Bet } from "@repo/polyblitz-types";
-import { BetsPage } from "./pages/components/Bets";
+import { BetsPage } from "./pages/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
 import { AdminPage } from "./AdminPage";
@@ -67,6 +67,7 @@ const App: FC = () => {
       <AdminPage bets={bets} user={user} />
       <AddBet />
       <Leaderboard />
+      <BetsPage bets={bets} user={user} />
       {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );

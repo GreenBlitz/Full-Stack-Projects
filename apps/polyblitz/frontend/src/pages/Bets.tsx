@@ -1,7 +1,7 @@
 import type { Bet, PublicUser } from "@repo/polyblitz-types";
-import { BetCard } from "./BetCard";
+import { BetCard } from "./components/BetCard";
 import axios from "axios";
-import { BackendURL } from "../../App";
+import { BackendURL } from "../App";
 
 interface BetProps {
   bets: Bet[];
