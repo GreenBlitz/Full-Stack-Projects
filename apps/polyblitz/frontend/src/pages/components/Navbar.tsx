@@ -5,7 +5,8 @@ const Navbar = () => {
     <ul>
       <li><Link to="/bets">Bets</Link></li>
       <li><Link to="/create">Create Bet</Link></li>
-      <li><Link to="/admin">Admin</Link></li> {/*To change!!!*/}
+      <li><Link to="/leaderboard">Leaderboard</Link></li>
+      <li><Link to="/admin">Admin</Link></li>
     </ul>
   );
 };

@@ -9,7 +9,7 @@ import type { PublicUser, Bet } from "@repo/polyblitz-types";
 import { BetsPage } from "./pages/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
-import { AdminPage } from "./AdminPage";
+import { AdminPage } from "./pages/AdminPage";
 import { Leaderboard } from "./pages/LeaderBoard";
 
 export const BackendURL = import.meta.env.VITE_API_URL;
@@ -79,7 +79,7 @@ const App: FC = () => {
               element={<BetsPage user={user} bets={bets} />}
             />
             <Route path="/create" element={<AddBet />} />
-            {/* <Route path="/leaderboard" element={< />} /> */}
+            <Route path="/leaderboard" element={<Leaderboard />} />
             <Route
               path="/admin"
               element={user.isAdmin && <AdminPage user={user} bets={bets} />}
