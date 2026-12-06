@@ -1,23 +1,20 @@
 import { useState, useEffect } from "react";
 import type { Bet } from "@repo/polyblitz-types";
+import { BackendURL } from "./App";
 import axios from "axios";
 
-export function Enter() {
+export function AdminPage() {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<number, string>
   >({});
 
   const [bets, setBets] = useState<Bet[]>([]);
 
-  async function postBets(betId: number, option: string) {
+  async function postPickedOption(id: number, option: string) {
     try {
       const response = await axios.post(
-        `http://localhost:4590/api/bets/${betId}/wagers`,
-        {
-          userID: 2,
-          amountWagered: 10,
-          option: option,
-        },
+        `${BackendURL}/admin/bets/:id/resolve`,
+        option,
       );
 
       console.log(response.data);
@@ -57,7 +54,7 @@ export function Enter() {
                 [bet.id]: "optionOne",
               });
 
-              postBets(bet.id, "optionOne");
+              postPickedOption(bet.id, "optionOne");
             }}
           >
             {bet.optionOne.title}
@@ -70,7 +67,7 @@ export function Enter() {
                 [bet.id]: "optionTwo",
               });
 
-              postBets(bet.id, "optionTwo");
+              postPickedOption(bet.id, "optionTwo");
             }}
           >
             {bet.optionTwo.title}
