@@ -7,6 +7,7 @@ import type {
   PitScoutBooleanMetric,
 } from "@repo/scouting_types";
 import { BOOLEAN_FIELDS } from "./PitScoutTab";
+import { API_URL } from "../../../App";
 
 const PIT_SCOUT_URL = "/api/v1/pit/";
 
@@ -144,7 +145,7 @@ export const PitScoutResultsTab: FC<PitScoutResultsTabProps> = ({
   const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch(PIT_SCOUT_URL)
+    fetch(`${API_URL}${PIT_SCOUT_URL}`)
       .then((response) => response.json())
       .then((data: PitScout[]) => {
         setAllForms(data);
