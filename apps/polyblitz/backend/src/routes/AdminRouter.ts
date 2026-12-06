@@ -45,10 +45,7 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
         { id: user.userID },
         {
           $inc: {
-            money:
-              user.amountWagered +
-              totalMoneyInBet / totalUserThatHaveBet -
-              awarded.length,
+            money: user.amountWagered + totalMoneyInBet / awarded.length,
           },
         },
       );
