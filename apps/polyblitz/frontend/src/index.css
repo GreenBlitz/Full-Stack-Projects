@@ -29,8 +29,16 @@
   body {
     @apply m-0 min-h-screen;
     background:
-      radial-gradient(ellipse at 50% -20%, rgb(34 197 94 / 13%), transparent 48%),
-      radial-gradient(ellipse at 100% 70%, rgb(22 163 74 / 6%), transparent 35%),
+      radial-gradient(
+        ellipse at 50% -20%,
+        rgb(34 197 94 / 13%),
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse at 100% 70%,
+        rgb(22 163 74 / 6%),
+        transparent 35%
+      ),
       #080b09;
   }
 
