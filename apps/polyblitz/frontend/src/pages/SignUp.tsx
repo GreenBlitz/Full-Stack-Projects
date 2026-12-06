@@ -31,7 +31,6 @@ export function AddUser({
         alert(
           "Password is empty or has unacceptable characters, password can only be length 1-16 and can only contain english letters, numbers and non whitespace special characters",
         );
-        form.reset();
         return;
       }
 
@@ -41,7 +40,6 @@ export function AddUser({
       });
       console.log(response.data);
       onSignUp(response.data);
-      form.reset();
     } catch (error) {
       console.error("Could not sign up:", error);
     }
