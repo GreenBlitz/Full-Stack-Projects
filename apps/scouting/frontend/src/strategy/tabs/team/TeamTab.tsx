@@ -10,6 +10,7 @@ import { StatView } from "./StatView";
 import { NotesCell, PitScoutResultsTab } from "../pit-scout/TeamPitShow";
 import { SuperBarChart } from "./SuperBarChart";
 import { ThrowBarChart } from "./ThrowBarChart";
+import { API_URL } from "../../../App";
 
 const TEAM_DATA_URL = "/api/v1/teamPage/matches";
 const NO_DATA_ON_TEAM_STATUS = 502;
@@ -17,7 +18,7 @@ const NO_DATA_ON_TEAM_STATUS = 502;
 export const allGamesRecency = 100;
 export async function fetchTeamData(team: number, recency: number | null) {
   const response = await fetch(
-    `${TEAM_DATA_URL}/${recency ?? allGamesRecency}?teamNumber=${team.toString()}`,
+    `${API_URL}${TEAM_DATA_URL}/${recency ?? allGamesRecency}?teamNumber=${team.toString()}`,
   );
 
   if (response.status === NO_DATA_ON_TEAM_STATUS) {
@@ -80,7 +81,7 @@ export const TeamTab: FC = () => {
 
         <PitScoutResultsTab teamNumber={teamNumber} />
 
-        <div className="grid grid-cols-4 gap-4 w-full">
+        <div className="grid grid-cols-5 gap-4 w-full">
           <StatView
             statContent={teamData?.super.defense?.toFixed(2).toString()}
             statName={"Defense"}
@@ -97,6 +98,10 @@ export const TeamTab: FC = () => {
             statContent={teamData?.timesStole?.toFixed(2)}
             statName={"Times Stole"}
           />
+          <StatView
+            statContent={teamData?.qualsRobotBroke.length.toString()}
+            statName={"Times Broke"}
+          />
         </div>
       </div>
       {teamData && (
@@ -104,23 +109,26 @@ export const TeamTab: FC = () => {
           <SuperBarChart superData={teamData.super} />
         </div>
       )}
-
       {teamData && (
         <div className="w-full max-w-2xl my-5">
           <ThrowBarChart
             periodData={teamData.total}
             max={400}
             title="Full Game"
+            brokenMatches={teamData.qualsRobotBroke}
           />
         </div>
       )}
-
       {teamData && (
         <div className="w-full max-w-2xl my-5">
-          <ThrowBarChart periodData={teamData.auto} max={70} title="Auto" />
+          <ThrowBarChart
+            periodData={teamData.auto}
+            max={70}
+            title="Auto"
+            brokenMatches={teamData.qualsRobotBroke}
+          />
         </div>
       )}
-
       {teamData && (
         <div>
           <NotesCell notes={teamData.notes} />
