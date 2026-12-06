@@ -52,7 +52,7 @@ export function BetsPage({ bets, user }: BetProps) {
           <BetCard {...bet} />
 
           {bet.isPending && (
-            <> 
+            <>
               <button
                 onClick={() =>
                   BetOnAnOption(user, bet.id, optionOnePrice, "optionOne")
