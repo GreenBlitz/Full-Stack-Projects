@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import type { User } from "@repo/polyblitz-types";
+import { BackendURL } from "../App";
 
 export function Leaderboard() {
   const [users, setUsers] = useState<User[]>([]);
@@ -8,7 +9,7 @@ export function Leaderboard() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:4590/api/leaderboard/leaderboard")
+      .get(`${BackendURL}/Leaderboard/leaderboard`)
       .then((res) => setUsers(res.data.sortedUsers))
       .catch((err) => setError(err.message));
   }, []);
@@ -19,7 +20,7 @@ export function Leaderboard() {
     <ol>
       {users.map((user) => (
         <li>
-          {user.name}: ${user.money}
+          {user.name}: ${user.money}$
         </li>
       ))}
     </ol>
