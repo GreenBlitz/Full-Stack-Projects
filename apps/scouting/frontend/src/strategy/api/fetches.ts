@@ -1,8 +1,10 @@
+import { API_URL } from "../../App";
+
 //בס"ד
 const teamPageUrl = "/api/v1/teamPage/";
 
 export const fetchTeamNumbers = async () => {
-  const url = `${teamPageUrl}teamNumbers`;
+  const url = `${API_URL}${teamPageUrl}teamNumbers`;
 
   const response = await fetch(url, {
     method: "GET",

@@ -2,7 +2,7 @@ name: Deploy Scouting Frontend
 
 on:
   push:
-    branches: [connect-front-back]
+    branches: [master]
   workflow_dispatch:
 
 jobs:
