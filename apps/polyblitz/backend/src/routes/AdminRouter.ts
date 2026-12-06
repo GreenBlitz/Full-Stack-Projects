@@ -38,13 +38,16 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
     }
 
     const totalUserThatHaveBet =
-      bet.optionOne.wagers.length+
-      bet.optionTwo.wagers.length
+      bet.optionOne.wagers.length + bet.optionTwo.wagers.length;
 
     awarded.forEach((user) => {
       GetUserCollection().updateOne(
         { id: user.userID },
-        { $inc: { money: user.amountWagered + totalMoneyInBet/totalUserThatHaveBet } },
+        {
+          $inc: {
+            money: user.amountWagered + totalMoneyInBet / totalUserThatHaveBet,
+          },
+        },
       );
     });
   } catch (e) {
@@ -54,4 +57,3 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
       .json({ message: "Failed to resolve option" });
   }
 });
-
