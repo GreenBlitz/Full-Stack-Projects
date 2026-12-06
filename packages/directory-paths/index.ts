@@ -1,0 +1,24 @@
+import fs from "fs";
+import path from "path";
+
+const ROOT_MARKER = ".gitignore";
+
+export function getMonorepoRoot(currentDir: string = __dirname): string {
+  const resolvedDir = path.resolve(currentDir);
+
+  if (fs.existsSync(path.join(resolvedDir, ROOT_MARKER))) {
+    return resolvedDir;
+  }
+
+  const parentDir = path.dirname(resolvedDir);
+
+  if (parentDir === resolvedDir) {
+    throw new Error(`Could not find monorepo root containing ${ROOT_MARKER}`);
+  }
+
+  return getMonorepoRoot(parentDir);
+}
+
+export function resolveFromRoot(...segments: string[]): string {
+  return path.join(getMonorepoRoot(), ...segments);
+}
