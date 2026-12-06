@@ -3,15 +3,10 @@ import path from "path";
 
 const ROOT_MARKER = ".gitignore";
 
-let cachedRoot: string | null = null;
-
 export function getMonorepoRoot(currentDir: string = __dirname): string {
-  if (cachedRoot) return cachedRoot;
-
   const resolvedDir = path.resolve(currentDir);
 
   if (fs.existsSync(path.join(resolvedDir, ROOT_MARKER))) {
-    cachedRoot = resolvedDir;
     return resolvedDir;
   }
 
