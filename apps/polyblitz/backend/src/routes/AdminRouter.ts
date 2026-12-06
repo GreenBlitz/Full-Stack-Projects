@@ -16,7 +16,7 @@ async function getTotalMoneyInBet(betId: number): Promise<number> {
   return total;
 }
 
-AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
+AdminRouter.post("/bets/:id/resolve", async (req, res) => {
   const option = BetOptionSchema.safeParse(req.body);
   if (!option.success) {
     res
@@ -37,16 +37,19 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
       return;
     }
 
-    awarded.forEach((user) => {
-      GetUserCollection().updateOne(
-        { id: user.userID },
-        {
-          $inc: {
-            money: totalMoneyInBet / awarded.length,
+    await Promise.all(
+      awarded.map((user) =>
+        GetUserCollection().updateOne(
+          { id: user.userID },
+          {
+            $inc: {
+              money: totalMoneyInBet / awarded.length,
+            },
           },
-        },
-      );
-    });
+        ),
+      ),
+    );
+    res.status(StatusCodes.OK).json({ message: "Bet resolved" });
   } catch (e) {
     console.error("Failed to resolve option :", e);
     res
