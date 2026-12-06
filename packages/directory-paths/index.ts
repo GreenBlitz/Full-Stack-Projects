@@ -5,7 +5,7 @@ const ROOT_MARKER = ".gitignore";
 
 let cachedRoot: string | null = null;
 
-export function getMonorepoRoot(currentDir: string = process.cwd()): string {
+export function getMonorepoRoot(currentDir: string = __dirname): string {
   if (cachedRoot) return cachedRoot;
 
   const resolvedDir = path.resolve(currentDir);
