@@ -30,8 +30,12 @@ export const LogAdder = () => {
         required={true}
         accept={".wpilog"}
       />
-      <br />
-      <p>{message}</p>
+      {message ?? (
+        <>
+          <br />
+          <p>{message}</p>
+        </>
+      )}
     </>
   );
 };

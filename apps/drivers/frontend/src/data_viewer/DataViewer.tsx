@@ -35,7 +35,7 @@ export const DataViewer = () => {
         drivingDataArray={drivingDataArray}
       />
       <ScoresDisplay drivingData={drivingData} />
-      {errorMessage && <h2>{errorMessage}</h2>}
+      {errorMessage ?? <h2>{errorMessage}</h2>}
     </>
   );
 };
