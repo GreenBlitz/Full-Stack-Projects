@@ -10,7 +10,7 @@ export async function getUserByName(name: string): Promise<User | null> {
 }
 
 async function checkIfNameIsUnique(name: string): Promise<boolean> {
-  const existingUser = await GetUserCollection().findOne({ name });
+  const existingUser = await GetUserCollection().findOne({ name: name });
   return existingUser === null;
 }
 
@@ -33,6 +33,9 @@ UserRouter.post("/", async (req, res) => {
     res.status(StatusCodes.BAD_REQUEST).json(resultPass.error.issues);
     return;
   }
+
+  
+
   if (!(await checkIfNameIsUnique(req.body.name))) {
     res
       .status(StatusCodes.BAD_REQUEST)

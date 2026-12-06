@@ -2,7 +2,6 @@ import type { Bet, PublicUser } from "@repo/polyblitz-types";
 import { BetCard } from "./BetCard";
 import axios from "axios";
 import { BackendURL } from "../../App";
-import { useState } from "react";
 
 interface BetProps {
   bets: Bet[];
@@ -43,8 +42,9 @@ async function BetOnAnOption(
 }
 
 export function BetsPage({ bets, user }: BetProps) {
-  const [optionOnePrice] = useState<number>(30);
-  const [optionTwoPrice] = useState<number>(30);
+  const optionOnePrice = 30;
+  const optionTwoPrice = 30;
+
   return (
     <div>
       {bets.map((bet) => (
