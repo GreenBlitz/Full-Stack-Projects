@@ -2,11 +2,14 @@
 import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
+import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
+import Navbar from "./pages/components/Navbar";
+export const FrontEndURL = "http://localhost:4590";
 import type { PublicUser, Bet } from "@repo/polyblitz-types";
 import { BetsPage } from "./pages/Bets";
 import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
-import { AdminPage } from "./AdminPage";
+import { AdminPage } from "./pages/AdminPage";
 import { Leaderboard } from "./pages/LeaderBoard";
 
 export const BackendURL = import.meta.env.VITE_API_URL;
@@ -61,16 +64,31 @@ const App: FC = () => {
 
   return (
     <>
-      <BetsPage user={user} bets={bets} />
-      <AddUser onSignUp={setUser} />
-      <Login onLogin={setUser} />
-      <AdminPage bets={bets} user={user} />
-      <AddBet />
-      <Leaderboard />
-      <BetsPage bets={bets} user={user} />
+      {!user ? (
+        <>
+          <AddUser onSignUp={setUser}></AddUser>
+          <Login onLogin={setUser}></Login>
+        </>
+      ) : (
+        <Router>
+          <Navbar />
+          <Routes>
+            <Route path="/*" element={<BetsPage user={user} bets={bets} />} />
+            <Route
+              path="/bets"
+              element={<BetsPage user={user} bets={bets} />}
+            />
+            <Route path="/create" element={<AddBet />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route
+              path="/admin"
+              element={user.isAdmin && <AdminPage user={user} bets={bets} />}
+            />
+          </Routes>
+        </Router>
+      )}
       {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );
 };
-
 export default App;

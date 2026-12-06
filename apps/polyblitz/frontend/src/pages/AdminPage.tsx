@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Bet, BetOption, PublicUser } from "@repo/polyblitz-types";
-import { BackendURL } from "./App";
+import { BackendURL } from "./../App";
 import axios from "axios";
 
 interface BetProps {
