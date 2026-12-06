@@ -34,8 +34,6 @@ UserRouter.post("/User", async (req, res) => {
     return;
   }
 
-  
-
   if (!(await checkIfNameIsUnique(req.body.name))) {
     res
       .status(StatusCodes.BAD_REQUEST)
