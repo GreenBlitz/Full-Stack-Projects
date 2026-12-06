@@ -1,15 +1,31 @@
 // בס"ד
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
-import type { PublicUser } from "@repo/polyblitz-types";
 import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
-import Navbar from "./components/Navbar/Navbar";
-
+import Navbar from "./pages/components/Navbar";
 export const FrontEndURL = "http://localhost:4590";
+import type { PublicUser, Bet } from "@repo/polyblitz-types";
+import { BetsPage } from "./pages/Bets";
+import axios from "axios";
+import { AddBet } from "./pages/AddBetPage";
+import { AdminPage } from "./pages/AdminPage";
+
+export const BackendURL = import.meta.env.VITE_API_URL;
 
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
+  const [bets, setBets] = useState<Bet[]>([]);
+
+  useEffect(() => {
+    axios
+      .get<Bet[]>(`${BackendURL}/Bet/bets`)
+      .then(({ data }) => setBets(data))
+      .catch((error: unknown) => {
+        console.error("Could not load bets:", error);
+      });
+  }, []);
+
   return (
     <>
       {!user ? (
@@ -21,17 +37,20 @@ const App: FC = () => {
         <Router>
           <Navbar />
           <Routes>
-            <Route path="/" element={<div>Main Bet Page</div>} />{" "}
-            {/*Replace div with page*/}
-            <Route path="/bets" element={<div>Main Bet Page</div>} />{" "}
-            {/*Replace div with page*/}
-            <Route path="/create" element={<div>Create Bet</div>} />{" "}
-            {/*Replace div with page*/}
-            <Route path="/admin" element={<div>Admin Page</div>} />{" "}
-            {/*Replace div with page, make admin only accesible for admins*/}
+            <Route path="/*" element={<BetsPage user={user} bets={bets} />} />
+            <Route
+              path="/bets"
+              element={<BetsPage user={user} bets={bets} />}
+            />
+            <Route path="/create" element={<AddBet />} />
+            <Route
+              path="/admin"
+              element={user.isAdmin && <AdminPage user={user} bets={bets} />}
+            />
           </Routes>
         </Router>
       )}
+      {user && <p>welcome to polyblitz: {user.name}</p>}
     </>
   );
 };

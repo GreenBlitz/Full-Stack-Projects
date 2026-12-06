@@ -22,6 +22,7 @@ import { mapObject } from "@repo/array-functions";
 import { useLocalStorage } from "@repo/local_storage_hook";
 import { RecencyInput } from "./team/TeamSelect";
 import { allGamesRecency } from "./team/TeamTab";
+import { API_URL } from "../../App";
 
 export type Column =
   | "Score Tele"
@@ -37,7 +38,8 @@ export type Column =
   | "Pass Full"
   | "Climb Full"
   | "Games Played"
-  | "Times Stole";
+  | "Times Stole"
+  | "Times Broke";
 
 type DataValue = ClimbLevel | number | undefined;
 
@@ -50,6 +52,7 @@ const columnToKey: Record<Column, DataAccessor> = {
   "Pass Tele": ({ tele: { fuelPassed } }) => fuelPassed,
   "Score Auto": ({ auto: { fuelScored } }) => fuelScored,
   "Pass Auto": ({ auto: { fuelPassed } }) => fuelPassed,
+  "Times Broke": ({ timesBroke }) => timesBroke,
   "Times Defended": ({ super: { timesDefended } }) => timesDefended,
   "Times Evaded": ({ super: { timesEvaded } }) => timesEvaded,
   "Score Full": ({ full: { fuelScored } }) => fuelScored,
@@ -61,7 +64,7 @@ const columnToKey: Record<Column, DataAccessor> = {
 
 const fetchGeneralData = async (recency: number, filters = {}) => {
   const params = new URLSearchParams(filters);
-  const url = `/api/v1/general/${recency}`;
+  const url = `${API_URL}/api/v1/general/${recency}`;
 
   try {
     const response = await fetch(url, {
@@ -135,7 +138,6 @@ export const GeneralDataTable: React.FC<GeneralDataTableProps> = ({
     columnHelper.accessor((row) => columnToKey[headerAndId](row), {
       id: headerAndId,
       header: headerAndId,
-      sortingFn: "alphanumeric",
       cell: (info) => {
         const value = info.getValue();
 
@@ -160,6 +162,7 @@ export const GeneralDataTable: React.FC<GeneralDataTableProps> = ({
       createColumn("Score Tele", "text-red-500"),
       createColumn("Pass Tele", "text-violet-500"),
       createColumn("Driving", "text-orange-500"),
+      createColumn("Times Broke", "text-red-400"),
       createColumn("Times Defended", "text-pink-200"),
       createColumn("Evasion Rating", "text-purple-500"),
       createColumn("Times Evaded", "text-purple-200"),
