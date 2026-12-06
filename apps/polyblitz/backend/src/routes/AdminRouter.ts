@@ -37,15 +37,13 @@ AdminRouter.post("/admin/bets/:id/resolve", async (req, res) => {
       return;
     }
 
-    const totalUserThatHaveBet =
-      bet.optionOne.wagers.length + bet.optionTwo.wagers.length;
-
     awarded.forEach((user) => {
+      const MakingSureThatTheMathWorks = user.amountWagered + totalMoneyInBet;
       GetUserCollection().updateOne(
         { id: user.userID },
         {
           $inc: {
-            money: user.amountWagered + totalMoneyInBet / awarded.length,
+            money: MakingSureThatTheMathWorks / awarded.length,
           },
         },
       );
