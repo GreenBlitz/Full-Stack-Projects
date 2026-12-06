@@ -24,7 +24,6 @@ const App: FC = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/strategy" replace />} />
-
       <Route path="/pit" element={<PitScoutTab />} />
       <Route path="/broke" element={<RobotBrokePage />} />
       <Route path="/pit/manage" element={<PitManageTab />} />
