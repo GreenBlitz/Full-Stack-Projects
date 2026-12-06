@@ -17,26 +17,10 @@ const App: FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let active = true;
-
-    const waitForBackend = async () => {
-      while (active) {
-        try {
-          await axios.get(`${BackendURL}/api/health`);
-          return true;
-        } catch {
-          await new Promise((resolve) => setTimeout(resolve, 1000));
-        }
-      }
-
-      return false;
-    };
-
-    const fetchBets = async () => {
-      try {
-        const { data } = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
-        if (active) setBets(data);
-      } catch (error: unknown) {
+    axios
+      .get<Bet[]>(`${BackendURL}/bets`)
+      .then(({ data }) => setBets(data))
+      .catch((error: unknown) => {
         console.error("Could not load bets:", error);
         alert("Something went wrong. Try again later.");
       } finally {

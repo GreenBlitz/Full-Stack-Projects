@@ -22,7 +22,7 @@ async function findNewid(): Promise<number> {
   return Math.max(0, ...usedIds) + 1;
 }
 
-UserRouter.post("/User", async (req, res) => {
+UserRouter.post("/", async (req, res) => {
   const resultName = UserSchema.shape.name.safeParse(req.body.name);
   if (!resultName.success) {
     res.status(StatusCodes.BAD_REQUEST).json(resultName.error.issues);
@@ -94,7 +94,7 @@ UserRouter.post("/login", async (req, res) => {
   }
 });
 
-UserRouter.get("/User/:id", async (req, res) => {
+UserRouter.get("/:id", async (req, res) => {
   const result = UserSchema.shape.id.safeParse(Number(req.params.id));
   if (!result.success) {
     res.status(StatusCodes.BAD_REQUEST).json(result.error.issues);
@@ -117,7 +117,7 @@ UserRouter.get("/User/:id", async (req, res) => {
   }
 });
 
-UserRouter.get("/User/:id/wagers", async (req, res) => {
+UserRouter.get("/:id/wagers", async (req, res) => {
   const NUMBER_OF_ARRAYS_IN_WAGER = 2;
   const result = UserSchema.shape.id.safeParse(Number(req.params.id));
   if (!result.success) {

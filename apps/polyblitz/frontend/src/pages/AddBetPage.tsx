@@ -2,6 +2,38 @@ import { useState, type FormEvent } from "react";
 import { BackendURL } from "../App";
 import axios from "axios";
 
+const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const optionOne = String(formData.get("optionOne") ?? "").trim();
+  const optionTwo = String(formData.get("optionTwo") ?? "").trim();
+
+  if (!title || !description || !optionOne || !optionTwo) {
+    alert("Please fill out every field with non-whitespace text.");
+    return;
+  }
+
+  const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
+
+  try {
+    await axios.post(`${BackendURL}/bets`, {
+      title,
+      description,
+      optionOne: { title: optionOne, wagers: [] },
+      optionTwo: { title: optionTwo, wagers: [] },
+      closesAt,
+    });
+
+    form.reset();
+  } catch (error) {
+    console.error("Could not create bet:", error);
+  }
+};
+
 export function AddBet() {
   const [loading, setLoading] = useState(false);
 

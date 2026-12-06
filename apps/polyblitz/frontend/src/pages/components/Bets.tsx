@@ -22,7 +22,7 @@ async function BetOnAnOption(
   }
   try {
     const response = await axios.post(
-      `${BackendURL}/Bet/bets/${betId}/wagers`,
+      `${BackendURL}/bets/${betId}/wagers`,
       {
         userID: user.id,
         amountWagered: amountWagered,
