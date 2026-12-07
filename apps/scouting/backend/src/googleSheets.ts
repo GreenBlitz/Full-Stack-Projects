@@ -170,7 +170,7 @@ const updateBeeTeamMatchData = async (db: Db, data: string[][]) => {
     const structured = structureBeeTeamMatchData(formatData(data));
     const collection = db.collection<TeamMatchData>("beeTeamMatchData");
 
-    if (structured.length < 1) {
+    if (structured.length < 2) {
       console.log(
         `something went wrong - no data in new Bee a scout Team Match Data update, this is the data: ${structured}`,
       );
