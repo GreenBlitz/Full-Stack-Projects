@@ -90,6 +90,9 @@ const structureBeeTeamMatchData = (
     if (row.D_Played === "0") {
       return false;
     }
+    if (Number(row.D_MatchNumber) >= 100) {
+      return false;
+    }
     const toBool = (v: string) => v === "1" || v === "TRUE";
 
     const getTeleClimb = () =>
