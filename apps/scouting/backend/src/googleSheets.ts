@@ -15,6 +15,7 @@ const beeScoutersSheetsRange = "raw data";
 const DIS1_SHEETS = "1-V___4ap8EHyyuqQS8m3SLbXOEmdxlOILD8gGPWott4";
 const DIS2_SHEETS = "1hSeyFbC_jHAvKJ4egzjXniyr0PuuyCPVM4nVCxm9DXA";
 const DCMP_SHEETS = "1fDkguEWZcUk7wBVQNIjBazM9-z_kyCCgvndGjyPMIYs";
+const IOS_SHEETS = "1HiG-KxrQcSB4OvXGKdpVEatTihyA9VC9D39stryIzOU";
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
 const KEY_FILE_PATH = path.join(__dirname, "../src/sheets-key.json");
@@ -87,6 +88,9 @@ const structureBeeTeamMatchData = (
 ): TeamMatchData[] => {
   const unfilteredData = data.map((row) => {
     if (row.D_Played === "0") {
+      return false;
+    }
+    if (Number(row.D_MatchNumber) >= 100) {
       return false;
     }
     const toBool = (v: string) => v === "1" || v === "TRUE";
@@ -166,7 +170,7 @@ const updateBeeTeamMatchData = async (db: Db, data: string[][]) => {
     const structured = structureBeeTeamMatchData(formatData(data));
     const collection = db.collection<TeamMatchData>("beeTeamMatchData");
 
-    if (structured.length < 10) {
+    if (structured.length < 2) {
       console.log(
         `something went wrong - no data in new Bee a scout Team Match Data update, this is the data: ${structured}`,
       );
@@ -182,7 +186,7 @@ const updateBeeTeamMatchData = async (db: Db, data: string[][]) => {
           },
           update: {
             $set: sheetFields,
-            $setOnInsert: { robotBroke: false }, 
+            $setOnInsert: { robotBroke: false },
           },
           upsert: true,
         },
@@ -236,7 +240,7 @@ export const startGoogleSheetsSync = () => {
         console.error("DB connection with google sheets failed:", err.reason),
       (db) => async () => {
         const teamMatchData =
-          (await fetchData(DCMP_SHEETS, beeTeamMatchSheetsRange)) ?? [];
+          (await fetchData(IOS_SHEETS, beeTeamMatchSheetsRange)) ?? [];
         updateBeeTeamMatchData(db, teamMatchData);
         setInterval(
           () => updateBeeTeamMatchData(db, teamMatchData),
@@ -244,7 +248,7 @@ export const startGoogleSheetsSync = () => {
         );
 
         const scoutersData =
-          (await fetchData(DCMP_SHEETS, beeScoutersSheetsRange)) ?? [];
+          (await fetchData(IOS_SHEETS, beeScoutersSheetsRange)) ?? [];
         updateBeeScoutersData(db, scoutersData);
         setInterval(
           () => updateBeeScoutersData(db, scoutersData),

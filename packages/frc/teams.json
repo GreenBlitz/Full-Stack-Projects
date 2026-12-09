@@ -1,5 +1,25 @@
 [
   {
+    "key": "frc11905",
+    "team_number": 11905,
+    "nickname": "Pulse",
+    "name": "Pulse",
+    "website": null,
+    "rookie_year": 2026,
+    "motto": null,
+    "school_name": "Pulse",
+    "city": "Raanana",
+    "state_prov": "HaMerkaz",
+    "country": "Israel",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "location_name": null,
+    "address": null,
+    "gmaps_place_id": null,
+    "gmaps_url": null
+  },
+  {
     "key": "frc10139",
     "team_number": 10139,
     "nickname": "Tsunami",
