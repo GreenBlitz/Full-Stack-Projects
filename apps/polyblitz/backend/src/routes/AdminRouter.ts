@@ -32,10 +32,13 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
       id: Number(req.params.id),
     });
 
+
     if (!bet) {
       res.status(StatusCodes.NOT_FOUND).json({ message: "Bet not found" });
       return;
     }
+    
+    await GetBetCollection().deleteOne({id: bet.id})
 
     await Promise.all(
       awarded.map((user) =>
