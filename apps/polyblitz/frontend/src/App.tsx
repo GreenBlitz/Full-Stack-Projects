@@ -1,6 +1,7 @@
 // בס"ד
 import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
+import { useLocalStorage } from "usehooks-ts";
 import { Login } from "./pages/LogIn";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Navbar from "./pages/components/Navbar";
@@ -15,7 +16,7 @@ import { Leaderboard } from "./pages/LeaderBoard";
 export const BackendURL = import.meta.env.VITE_API_URL;
 
 const App: FC = () => {
-  const [user, setUser] = useState<PublicUser | null>(null);
+  const [user, setUser] = useLocalStorage<PublicUser | null>("user-key", null);
   const [bets, setBets] = useState<Bet[]>([]);
   const [loading, setLoading] = useState(true);
 
