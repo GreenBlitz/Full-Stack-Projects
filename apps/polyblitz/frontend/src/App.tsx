@@ -39,7 +39,7 @@ const App: FC = () => {
     const fetchBets = async () => {
       try {
         const { data } = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
-        if (active) setBets(data);
+        if (active) setBets(data.filter((bet) => bet.isPending==true));
       } catch (error: unknown) {
         console.error("Could not load bets:", error);
         alert("Something went wrong. Try again later.");

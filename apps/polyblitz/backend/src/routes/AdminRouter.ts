@@ -32,13 +32,26 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
       id: Number(req.params.id),
     });
 
-
     if (!bet) {
       res.status(StatusCodes.NOT_FOUND).json({ message: "Bet not found" });
       return;
     }
-    
-    await GetBetCollection().deleteOne({id: bet.id})
+
+    if (!bet.isPending) {
+      res
+        .status(StatusCodes.NOT_ACCEPTABLE)
+        .json({ message: "Bet was already resolved" });
+      return;
+    }
+
+    await GetBetCollection().updateOne(
+      { id: bet.id },
+      {
+        $set: {
+          isPending: false,
+        },
+      },
+    );
 
     await Promise.all(
       awarded.map((user) =>
@@ -52,6 +65,7 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
         ),
       ),
     );
+    alert("Bet removed");
     res.status(StatusCodes.OK).json({ message: "Bet resolved" });
   } catch (e) {
     console.error("Failed to resolve option :", e);
