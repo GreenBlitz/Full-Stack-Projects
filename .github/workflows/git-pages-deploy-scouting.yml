@@ -1,0 +1,13 @@
+name: Deploy Scouting Frontend
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/git-pages-deploy-frontend.yml
+    with:
+      workspace: scouting-frontend
+      build_path: apps/scouting/frontend/dist

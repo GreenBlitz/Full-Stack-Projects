@@ -42,8 +42,13 @@ async function BetOnAnOption(
 }
 
 export function BetsPage({ bets, user }: BetProps) {
+<<<<<<< HEAD
   const optionOnePrice = 30;
   const optionTwoPrice = 30;
+=======
+  const [optionOnePrice] = useState<number>(30);
+  const [optionTwoPrice] = useState<number>(30);
+>>>>>>> origin/master
   return (
     <div className="pb-14">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">

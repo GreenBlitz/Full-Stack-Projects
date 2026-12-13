@@ -4,9 +4,10 @@ import { LuCircleCheck, LuCircleX, LuMinus, LuPen } from "react-icons/lu";
 import { PitEditModal } from "./PitEditModal";
 import { PIT_SCOUT_URL } from "./PitScoutTab";
 import axios from "axios";
+import { API_URL } from "../../../App";
 
 const fetchPitData = async (): Promise<PitScout[]> => {
-  const response = await axios.get<PitScout[]>(PIT_SCOUT_URL);
+  const response = await axios.get<PitScout[]>(`${API_URL}${PIT_SCOUT_URL}`);
   return response.data;
 };
 

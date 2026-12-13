@@ -8,7 +8,7 @@ import axios from "axios";
 import { AddBet } from "./pages/AddBetPage";
 import { AdminPage } from "./AdminPage";
 
-export const BackendURL = "http://localhost:4590";
+export const BackendURL = import.meta.env.VITE_API_URL;
 
 const App: FC = () => {
   const [user, setUser] = useState<PublicUser | null>(null);
@@ -24,6 +24,7 @@ const App: FC = () => {
   }, []);
 
   return (
+<<<<<<< HEAD
     <div className="min-h-screen text-zinc-100">
       <main className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
         <section id="bets" className="scroll-mt-24">
@@ -67,6 +68,16 @@ const App: FC = () => {
         confidently.
       </footer>
     </div>
+=======
+    <>
+      <BetsPage user={user} bets={bets} />
+      <AddUser onSignUp={setUser} />
+      <Login onLogin={setUser} />
+      <AdminPage bets={bets} user={user} />
+      <AddBet />
+      {user && <p>welcome to polyblitz: {user.name}</p>}
+    </>
+>>>>>>> origin/master
   );
 };
 
