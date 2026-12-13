@@ -20,6 +20,8 @@ import { ScoutingPass } from "./scouter/pages/ScoutingPass";
 
 export const API_URL = import.meta.env.VITE_API_URL;
 
+//blablabla
+
 const App: FC = () => {
   return (
     <Routes>
