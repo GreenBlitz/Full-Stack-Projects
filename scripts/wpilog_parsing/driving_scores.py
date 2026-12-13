@@ -5,11 +5,15 @@ from wpilog import WpiLog
 
 SECONDS_PER_CYCLE = 0.02
 JOYSTICK_AXIS_VALUES_SIGNAL_NAME = "/DriverStation/Joystick0/AxisValues"
+ROBOT_VELOCITY_MAGNITUDES = "RealOutputs/Subsystems/Swerve/Velocity/Magnitude"
+ROBOT_VELOCITY_ANGLES = "RealOutputs/Subsystems/Swerve/Velocity/Rotation"
 LEFT_X_AXIS_VALUE_INDEX = 0
 LEFT_Y_AXIS_VALUE_INDEX = 1
 RIGHT_X_AXIS_VALUE_INDEX = 4
 MAXIMUM_JOYSTICK_NORM_SPEED = 10
 MAXIMUM_JOYSTICK_ANGLE_SPEED = 10
+MAXIMUM_ROBOT_NORM_VELOCITY = 3
+MAXIMUM_ROBOT_ANGLE_VELOCITY = 3
 MINIMUM_STILL_JOYSTICK_NORM = 0.07
 
 
@@ -18,6 +22,8 @@ def get_driving_scores_JSON(log: WpiLog):
         "timeStillSeconds": time_still_seconds(log),
         "joystickNormSpeedPeaks": joystick_norm_speed_peaks(log),
         "joystickAngularSpeedPeaks": joystick_angular_speed_peaks(log)
+        "robotNormVelocityPeaks": robot_norm_velocity_peaks(log)
+        "robotAngularVelocityPeaks": robot_angular_velocity_peaks(log)
     }
 
 
@@ -61,3 +67,19 @@ def joystick_angular_speed_peaks(log: WpiLog):
             angular_speed_peaks_counter += 1
 
     return angular_speed_peaks_counter
+
+
+def robot_norm_velocity_peaks(log: wpilog):
+    robot_norm_velocity_signal = log.get(ROBOT_VELOCITY_MAGNITUDES)
+    norm_velocity_peaks_counter = 0
+    for norm_velocity in robot_norm_velocity_signal:
+        if math.fabs(robot_velocity.value)>MAXIMUM_ROBOT_NORM_VELOCITY:
+            norm_velocity_peaks_counter+=1
+    return norm_velocity_peaks_counter
+
+def robot_angular_velocity_peaks(log: wpilog):
+    robot_angular_velocity_signal = log.get(ROBOT_VELOCITY_ANGLES)
+    angular_velocity_peaks_counter = 0
+    for angular_velocity in robot_angular_velocity_signal:
+        if math.fabs(angular_velocity.value)>MAXIMUM_ROBOT_ANGLE_VELOCITY
+    return angular_velocity_peaks_counter
