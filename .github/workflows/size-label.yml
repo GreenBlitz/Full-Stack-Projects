@@ -18,12 +18,12 @@ jobs:
           xs_max_size: "8"
 
           s_label: "small-PR"
-          s_max_size: "21"
+          s_max_size: "31"
 
           m_label: "medium-PR"
-          m_max_size: "51"
+          m_max_size: "101"
 
           l_label: "large-PR"
-          l_max_size: "151"
+          l_max_size: "251"
 
           xl_label: "huge-PR"
