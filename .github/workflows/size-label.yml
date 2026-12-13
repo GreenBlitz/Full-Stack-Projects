@@ -29,3 +29,5 @@ jobs:
           xl_label: "huge-PR"
 
           files_to_ignore: "package-lock.json */package-lock.json **/dist/** packages/frc/teams.json"
+
+          ignore_file_deletions: "true"
