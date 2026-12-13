@@ -5,23 +5,25 @@ on:
     types: [opened, synchronize, reopened]
 
 permissions:
-  contents: read
   pull-requests: write
 
 jobs:
   size-label:
     runs-on: ubuntu-latest
     steps:
-      - name: Assign size label
-        uses: pascalgn/size-label-action@v0.5.7
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Assign PR size
+        uses: codelytv/pr-size-labeler@v1
         with:
-          sizes: >
-            {
-              "7": "extra-small-PR",
-              "21": "small-PR",
-              "71": "medium-PR",
-              "201": "large-PR",
-              "501": "huge-PR"
-            }
+          xs_label: "extra-small-PR"
+          xs_max_size: "8"
+
+          s_label: "small-PR"
+          s_max_size: "21"
+
+          m_label: "medium-PR"
+          m_max_size: "51"
+
+          l_label: "large-PR"
+          l_max_size: "151"
+
+          xl_label: "huge-PR"
