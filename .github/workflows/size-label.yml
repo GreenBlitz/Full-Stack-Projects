@@ -21,7 +21,7 @@ jobs:
             {
               "0": "extra-small-PR",
               "11": "small-PR",
-              "51": "medium"-PR",
+              "51": "medium-PR",
               "201": "large-PR",
               "501": "huge-PR"
             }
