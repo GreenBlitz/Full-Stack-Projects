@@ -2,7 +2,7 @@
 import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
 import { Login } from "./pages/LogIn";
-import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Navbar from "./pages/components/Navbar";
 export const FrontEndURL = "http://localhost:4590";
 import type { PublicUser, Bet } from "@repo/polyblitz-types";
