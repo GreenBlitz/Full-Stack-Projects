@@ -13,3 +13,10 @@ packages-change:
 Drivers:
   - changed-files:
       - any-glob-to-any-file: "apps/drivers/**"
+frontend:
+  - changed-files:
+      - any-glob-to-any-file: "**/frontend/**"
+
+backend:
+  - changed-files:
+      - any-glob-to-any-file: "**/backend/**"
