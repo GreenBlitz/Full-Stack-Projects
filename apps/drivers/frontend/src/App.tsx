@@ -5,7 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { DataViewer } from "./data_viewer/DataViewer.tsx";
 
 export const SERVER_URL =
-  process.env.SERVER_URL || "http://localhost:4590/api/v1";
+  import.meta.env.VITE_SERVER_URL || "http://localhost:4590/api/v1";
 
 const App: FC = () => {
   return (
