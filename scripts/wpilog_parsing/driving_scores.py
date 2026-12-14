@@ -73,8 +73,8 @@ def swerve_norm_velocity_peaks(log: wpilog):
     robot_norm_velocity_signal = log.get(ROBOT_VELOCITY_MAGNITUDES)
     norm_velocity_peaks_counter = 0
     for norm_velocity in robot_norm_velocity_signal:
-        if math.fabs(robot_velocity.value)>MAXIMUM_ROBOT_NORM_VELOCITY:
-            norm_velocity_peaks_counter+=1
+        if math.fabs(robot_velocity.value) > MAXIMUM_ROBOT_NORM_VELOCITY:
+            norm_velocity_peaks_counter += 1
     return norm_velocity_peaks_counter
 
 
@@ -82,5 +82,6 @@ def swerve_angular_velocity_peaks(log: wpilog):
     robot_angular_velocity_signal = log.get(ROBOT_VELOCITY_ANGLES)
     angular_velocity_peaks_counter = 0
     for angular_velocity in robot_angular_velocity_signal:
-        if math.fabs(angular_velocity.value)>MAXIMUM_ROBOT_ANGLE_VELOCITY
+        if math.fabs(angular_velocity.value) > MAXIMUM_ROBOT_ANGLE_VELOCITY:
+            angular_velocity_peaks_counter += 1
     return angular_velocity_peaks_counter
