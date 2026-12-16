@@ -35,6 +35,6 @@ export type LocationDef = z.infer<typeof LocationDefSchema>;
 export const DataSourceDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
-  defaultWeight: z.number().min(0),
+  defaultWeight: z.number().min(0), //trustworthyness
 });
 export type SourceDef = z.infer<typeof DataSourceDefSchema>;
