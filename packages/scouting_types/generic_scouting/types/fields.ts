@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { IdSchema, SourceListSchema } from "./buildingBlocks";
+//what does field do
 
+//A field is one piece of information a scout records about a robot that isn't a regular scoring action. Think of it as one input on the scouting form.
+
+//There are five types:
 
 const fieldBase = {
   id: IdSchema,
@@ -9,7 +13,10 @@ const fieldBase = {
   phase: IdSchema.optional(),
 };
 
-export const CounterFieldSchema = z.object({ ...fieldBase, type: z.literal("counter") });
+export const CounterFieldSchema = z.object({
+  ...fieldBase,
+  type: z.literal("counter"),
+});
 export type CounterField = z.infer<typeof CounterFieldSchema>;
 
 export const BooleanFieldSchema = z.object({
@@ -19,7 +26,10 @@ export const BooleanFieldSchema = z.object({
 });
 export type BooleanField = z.infer<typeof BooleanFieldSchema>;
 
-export const TextFieldSchema = z.object({ ...fieldBase, type: z.literal("text") });
+export const TextFieldSchema = z.object({
+  ...fieldBase,
+  type: z.literal("text"),
+});
 export type TextField = z.infer<typeof TextFieldSchema>;
 
 export const EnumOptionSchema = z.object({
