@@ -48,7 +48,10 @@ export function AddBet() {
       <input name="description" placeholder="enter description" required />
       <input name="optionOne" placeholder="enter option one" required />
       <input name="optionTwo" placeholder="enter option two" required />
-      <input type="datetime-local" name="closesAt" required />
+      <label>
+        {" "}
+        Closing date: <input type="datetime-local" name="closesAt" required />
+      </label>
       <button type="submit" disabled={loading}>
         {loading ? "Adding bet…" : "Add bet"}
       </button>
