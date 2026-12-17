@@ -186,3 +186,4 @@ export type CustomMetricFn = (
 export type SeasonConfig = SeasonData & {
   customMetrics?: Record<Id, CustomMetricFn>;
 };
+export { IdSchema };
