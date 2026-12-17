@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import type { ShiftType } from "@repo/scouting_types";
 import type { TabProps } from "../ScoutMatch";
-import { TeamCard } from "../../../strategy/tabs/super-scout/TeamCard";
+import { TeamCard } from "../../super-scout/TeamCard";
 
 export const TeleTab: FC<TabProps> = ({
   setForm,

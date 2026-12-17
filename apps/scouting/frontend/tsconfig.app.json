@@ -29,5 +29,5 @@
     "worlds-frontend/TeleSection.tsx",
     "worlds-frontend/AutoPath.tsx",
     "worlds-frontend/ScoutingFormView.tsx"
-  ]
+, "season-frontend/team-tab-charts/AccuracyChart.tsx", "season-frontend/team-tab-charts/MetricsChart.tsx", "season-frontend/team-tab-charts/MovementChart.tsx", "season-frontend/PhaseToggle.tsx"  ]
 }

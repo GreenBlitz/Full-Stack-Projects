@@ -1,6 +1,7 @@
-import { API_URL } from "../../App";
-
 //בס"ד
+
+export const API_URL = import.meta.env.VITE_API_URL;
+
 const teamPageUrl = "/api/v1/teamPage/";
 
 export const fetchTeamNumbers = async () => {

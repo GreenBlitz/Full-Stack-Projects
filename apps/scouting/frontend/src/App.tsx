@@ -1,22 +1,23 @@
 // בס"ד
 import type { FC } from "react";
-import { ScoutMatch } from "./scouter/pages/ScoutMatch";
-import { Navigate, Route, Routes } from "react-router-dom";
-import { ScoutedMatches } from "./scouter/pages/ScoutedMatches";
-import { TeamTab } from "./strategy/tabs/team/TeamTab";
-import { MatchForecast } from "./strategy/tabs/forecast/MatchForecast";
-import { GeneralDataTable } from "./strategy/tabs/GeneralDataTable";
-import { CompareTwo } from "./strategy/tabs/CompareTwo";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Leaderboard } from "./scouter/pages/Leaderboard";
-import SettingsPage from "./scouter/pages/SettingsPage";
-import { StrategyNavigationBar } from "./strategy/components/StrategyNavBar";
-import { SuperScoutTab } from "./strategy/tabs/super-scout/SuperScoutTab";
-import { Tinder } from "./strategy/tabs/Tinder";
-import { PitScoutTab } from "./strategy/tabs/pit-scout/PitScoutTab";
-import { Picklist } from "./strategy/tabs/picklist/Picklist";
-import { PitManageTab } from "./strategy/tabs/pit-scout/PitManageTab";
 import { RobotBrokePage } from "./scouter/pages/RobotBrokePage";
+import { ScoutedMatches } from "./scouter/pages/ScoutedMatches";
 import { ScoutingPass } from "./scouter/pages/ScoutingPass";
+import { ScoutMatch } from "./scouter/pages/ScoutMatch";
+import SettingsPage from "./scouter/pages/SettingsPage";
+import { PitManageTab } from "./scouter/pit-scout/PitManageTab";
+import { PitScoutTab } from "./scouter/pit-scout/PitScoutTab";
+import { SuperScoutTab } from "./scouter/super-scout/SuperScoutTab";
+import { StrategyNavigationBar } from "./strategy/navbar/StrategyNavBar";
+import { CompareTwo } from "./strategy/tabs/compare/CompareTwo";
+import { MatchForecast } from "./strategy/tabs/forecast/MatchForecast";
+import { GeneralDataTable } from "./strategy/tabs/general-table/GeneralDataTable";
+import { Picklist } from "./strategy/tabs/picklist/Picklist";
+import { TeamTab } from "./strategy/tabs/team/TeamTab";
+import { Tinder } from "./strategy/tabs/tinder/Tinder";
+
 
 export const API_URL = import.meta.env.VITE_API_URL;
 

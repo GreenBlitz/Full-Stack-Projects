@@ -7,7 +7,7 @@ import type {
   PitScoutBooleanMetric,
 } from "@repo/scouting_types";
 import { BOOLEAN_FIELDS } from "./PitScoutTab";
-import { API_URL } from "../../../App";
+import { API_URL } from "../../App";
 
 const PIT_SCOUT_URL = "/api/v1/pit/";
 

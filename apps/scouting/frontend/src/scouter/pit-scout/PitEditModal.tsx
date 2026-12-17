@@ -9,9 +9,9 @@ import { BsXLg as XIcon } from "react-icons/bs";
 import { BOOLEAN_FIELDS } from "./PitScoutTab";
 import { BooleanStats } from "./BooleanStats";
 import { PIT_SCOUT_URL } from "./PitScoutTab";
-import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { getErrorMessage } from "@repo/axios";
-import { API_URL } from "../../../App";
+import { API_URL } from "../../App";
+import { useEscapeKey } from "../../strategy/hooks/useEscapeKey";
 
 interface PitEditModalProps {
   isOpen: boolean;
