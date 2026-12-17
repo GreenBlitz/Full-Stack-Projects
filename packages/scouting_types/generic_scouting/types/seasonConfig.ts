@@ -12,8 +12,8 @@ import {
 } from "./buildingBlocks";
 import { ScoreActionDefSchema } from "./scoringAction";
 import { FieldDefSchema } from "./fields";
-import { ActionFilter, MetricDefSchema } from "./metrics";
 import { BeeAScoutMappingSchema } from "./BeeAScout";
+import { MetricDefSchema } from "./metrics";
 
 // ───────────────────────── הקונפיג של עונה ─────────────────────────
 
@@ -35,9 +35,11 @@ export const SeasonDataSchema = z
     beeAScout: BeeAScoutMappingSchema,
   })
   .superRefine((cfg, ctx) => {
+    //this is just error handling to find were the input is bad
     const issue = (path: (string | number)[], message: string) =>
       ctx.addIssue({ code: "custom", path, message });
 
+    // מזהים כפולים
     const uniqueIds = (key: string, items: { id: string }[]) => {
       const seen = new Set<string>();
       items.forEach((item, i) => {
@@ -161,7 +163,6 @@ export const SeasonDataSchema = z
       }
     });
 
-    // Bee a Scout
     Object.entries(cfg.beeAScout.columnMap).forEach(([column, target]) => {
       const path = ["beeAScout", "columnMap", column];
       if (target.kind === "count") {
@@ -185,4 +186,3 @@ export type CustomMetricFn = (
 export type SeasonConfig = SeasonData & {
   customMetrics?: Record<Id, CustomMetricFn>;
 };
-export { IdSchema };
