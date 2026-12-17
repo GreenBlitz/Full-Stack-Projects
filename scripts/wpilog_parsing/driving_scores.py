@@ -12,8 +12,8 @@ LEFT_Y_AXIS_VALUE_INDEX = 1
 RIGHT_X_AXIS_VALUE_INDEX = 4
 MAXIMUM_JOYSTICK_NORM_SPEED = 10
 MAXIMUM_JOYSTICK_ANGLE_SPEED = 10
-MAXIMUM_ROBOT_NORM_ACCELERATION = 3
-MAXIMUM_ROBOT_ANGLE_ACCELERATION = 3
+MAXIMUM_SWERVE_NORM_ACCELERATION = 3
+MAXIMUM_SWERVE_ANGLE_ACCELERATION = 3
 MINIMUM_STILL_JOYSTICK_NORM = 0.07
 
 
@@ -22,7 +22,7 @@ def get_driving_scores_JSON(log: WpiLog):
         "timeStillSeconds": time_still_seconds(log),
         "joystickNormSpeedPeaks": joystick_norm_speed_peaks(log),
         "joystickAngularSpeedPeaks": joystick_angular_speed_peaks(log),
-        "swerveNormVelocityPeaks": swerve_norm_velocity_peaks(log),
+        "swerveNormVelocityPeaks": swerve_norm_acceleration_peaks(log),
         "swerveAngularVelocityPeaks": swerve_angular_acceleration_peaks(log)
     }
 
@@ -45,7 +45,7 @@ def joystick_norm_speed_peaks(log: WpiLog):
     joystick_axis_values_signal = log.get(JOYSTICK_AXIS_VALUES_SIGNAL_NAME)
     joystick_norm_speed_signal = (
         util.getJoystickNorm("joystick norm", joystick_axis_values_signal, LEFT_X_AXIS_VALUE_INDEX,
-                             LEFT_Y_AXIS_VALUE_INDEX).differentiate())
+        LEFT_Y_AXIS_VALUE_INDEX).differentiate())
     norm_speed_peaks_counter = 0
 
     for norm_speed in joystick_norm_speed_signal:
@@ -69,19 +69,19 @@ def joystick_angular_speed_peaks(log: WpiLog):
     return angular_speed_peaks_counter
 
 
-def swerve_norm_velocity_peaks(log: wpilog):
-    robot_norm_velocity_signal = log.get(ROBOT_VELOCITY_MAGNITUDES)
-    norm_velocity_peaks_counter = 0
-    for norm_velocity in robot_norm_velocity_signal:
-        if math.fabs(robot_velocity.value) > MAXIMUM_ROBOT_NORM_VELOCITY:
-            norm_velocity_peaks_counter += 1
-    return norm_velocity_peaks_counter
+def swerve_norm_acceleration_peaks(log: wpilog):
+    swerve_norm_acceleration_signal = log.get(SWERVE_VELOCITY_MAGNITUDES_SIGNAL_NAME).differentiate()
+    norm_acceleration_peaks_counter = 0
+    for norm_acceleration in swerve_norm_acceleration_signal:
+        if math.fabs(norm_acceleration.value) > MAXIMUM_SWERVE_NORM_ACCELERATION:
+            norm_acceleration_peaks_counter += 1
+    return norm_acceleration_peaks_counter
 
 
-def swerve_angular_velocity_peaks(log: wpilog):
-    robot_angular_velocity_signal = log.get(ROBOT_VELOCITY_ANGLES)
-    angular_velocity_peaks_counter = 0
-    for angular_velocity in robot_angular_velocity_signal:
-        if math.fabs(angular_velocity.value) > MAXIMUM_ROBOT_ANGLE_VELOCITY:
-            angular_velocity_peaks_counter += 1
-    return angular_velocity_peaks_counter
+def swerve_angular_acceleration_peaks(log: wpilog):
+    swerve_angular_acceleration_signal = log.get(SWERVE_VELOCITY_ANGLES_SIGNAL_NAME).differentiate
+    angular_acceleration_peaks_counter = 0
+    for angular_acceleration in swerve_angular__signal:
+        if math.fabs(angular_acceleration.value) > MAXIMUM_SWERVE_ANGLE_ACCELERATION:
+            angular_acceleration_peaks_counter += 1
+    return angular_acceleration_peaks_counter
