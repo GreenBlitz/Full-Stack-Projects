@@ -24,5 +24,10 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "worlds-frontend/TeleSection.tsx",
+    "worlds-frontend/AutoPath.tsx",
+    "worlds-frontend/ScoutingFormView.tsx"
+  ]
 }
