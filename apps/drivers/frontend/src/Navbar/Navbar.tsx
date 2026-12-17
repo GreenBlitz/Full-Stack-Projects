@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+import { Page, type PageProps } from "./componenets/Page";
 
 export interface NavbarProps {
-  pages: { pageName: string; pageURL: string }[];
+  pages: PageProps[];
 }
 
 export const Navbar = ({ pages }: NavbarProps) => {
@@ -10,9 +10,7 @@ export const Navbar = ({ pages }: NavbarProps) => {
       <ul>
         {pages.map((page) => (
           <li>
-            <Link to={page.pageURL} key={page.pageURL}>
-              {page.pageName}
-            </Link>
+            <Page name={page.name} url={page.url} />
           </li>
         ))}
       </ul>
