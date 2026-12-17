@@ -1,0 +1,22 @@
+Scouting-2026:
+  - changed-files:
+      - any-glob-to-any-file: "apps/scouting/**"
+
+Polyblitz:
+  - changed-files:
+      - any-glob-to-any-file: "apps/polyblitz/**"
+
+packages-change:
+  - changed-files:
+      - any-glob-to-any-file: "packages/**"
+
+Drivers:
+  - changed-files:
+      - any-glob-to-any-file: "apps/drivers/**"
+frontend:
+  - changed-files:
+      - any-glob-to-any-file: "**/frontend/**"
+
+backend:
+  - changed-files:
+      - any-glob-to-any-file: "**/backend/**"
