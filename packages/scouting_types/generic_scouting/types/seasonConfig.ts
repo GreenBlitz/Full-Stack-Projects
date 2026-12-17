@@ -10,103 +10,10 @@ import {
   SourceListSchema,
   IdListSchema,
 } from "./buildingBlocks";
-
-// ───────────────────────── Metrics (מה מציגים) ─────────────────────────
-
-export const ActionFilterSchema = z.object({
-  phases: IdListSchema.optional(),
-  objectIds: IdListSchema.optional(),
-  locationIds: IdListSchema.optional(),
-  actionIds: IdListSchema.optional(),
-});
-export type ActionFilter = z.infer<typeof ActionFilterSchema>;
-
-const metricBase = {
-  id: IdSchema,
-  label: z.string(),
-  isHigherBetter: z.boolean(),
-  sources: IdListSchema.optional(),
-};
-
-export const PointsMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("points"),
-  filter: ActionFilterSchema,
-  /** לכלול גם נקודות משדות (יציאה מהקו, טיפוס). אם filter.phases מוגדר, רק שדות באותם שלבים */
-  includeFields: z.boolean().optional(),
-});
-export type PointsMetric = z.infer<typeof PointsMetricSchema>;
-
-/** כמה פעמים בוצעו actions (בלי קשר לנקודות) */
-export const CountMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("count"),
-  filter: ActionFilterSchema,
-});
-export type CountMetric = z.infer<typeof CountMetricSchema>;
-
-/** שדה בוליאני כשיעור (0..1), למשל "נשבר" */
-export const FieldRateMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("fieldRate"),
-  fieldId: IdSchema,
-});
-export type FieldRateMetric = z.infer<typeof FieldRateMetricSchema>;
-
-/** הנקודות של שדה בוליאני / enum */
-export const FieldPointsMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("fieldPoints"),
-  fieldId: IdSchema,
-});
-export type FieldPointsMetric = z.infer<typeof FieldPointsMetricSchema>;
-
-/** ממוצע של שדה מספרי: counter או rating */
-export const FieldAverageMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("fieldAverage"),
-  fieldId: IdSchema,
-});
-export type FieldAverageMetric = z.infer<typeof FieldAverageMetricSchema>;
-
-/** מחושב בקוד, דרך customMetrics בקונפיג */
-export const CustomMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("custom"),
-});
-export type CustomMetric = z.infer<typeof CustomMetricSchema>;
-
-export const MetricDefSchema = z.discriminatedUnion("kind", [
-  PointsMetricSchema,
-  CountMetricSchema,
-  FieldRateMetricSchema,
-  FieldPointsMetricSchema,
-  FieldAverageMetricSchema,
-  CustomMetricSchema,
-]);
-export type MetricDef = z.infer<typeof MetricDefSchema>;
-
-// ───────────────────────── Bee a Scout ─────────────────────────
-
-/** לאן עמודה בטופס של BAS מתורגמת אצלנו */
-export const ColumnTargetSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("count"), actionId: IdSchema, phaseId: IdSchema }),
-  z.object({ kind: z.literal("field"), fieldId: IdSchema }),
-]);
-export type ColumnTarget = z.infer<typeof ColumnTargetSchema>;
-
-export const BeeAScoutMappingSchema = z.object({
-  /** שמות העמודות של פרטי המשחק בטופס (אלה שמות של עמודות ב-BAS, לא ids, לכן string רגיל) */
-  meta: z.object({
-    teamNumber: z.string(),
-    matchKey: z.string(),
-    eventKey: z.string().optional(),
-    scouterName: z.string().optional(),
-  }),
-  /** שם עמודה ב-BAS -> יעד אצלנו */
-  columnMap: z.record(z.string(), ColumnTargetSchema),
-});
-export type BeeAScoutMapping = z.infer<typeof BeeAScoutMappingSchema>;
+import { ScoreActionDefSchema } from "./scoringAction";
+import { FieldDefSchema } from "./fields";
+import { ActionFilter, MetricDefSchema } from "./metrics";
+import { BeeAScoutMappingSchema } from "./BeeAScout";
 
 // ───────────────────────── הקונפיג של עונה ─────────────────────────
 
@@ -131,7 +38,6 @@ export const SeasonDataSchema = z
     const issue = (path: (string | number)[], message: string) =>
       ctx.addIssue({ code: "custom", path, message });
 
-    // מזהים כפולים
     const uniqueIds = (key: string, items: { id: string }[]) => {
       const seen = new Set<string>();
       items.forEach((item, i) => {
@@ -271,16 +177,12 @@ export const SeasonDataSchema = z
 
 export type SeasonData = z.infer<typeof SeasonDataSchema>;
 
-/**
- * פונקציה למטריקה מסוג "custom". פונקציות לא עוברות סריאליזציה ולא שייכות לסכמה,
- * ולכן הן יושבות לצד הדאטה ולא בתוכה.
- */
 export type CustomMetricFn = (
   report: MatchReport,
   config: SeasonConfig,
 ) => number | undefined;
 
-/** הקונפיג המלא של עונה: דאטה (מאומת עם zod) + פונקציות custom */
 export type SeasonConfig = SeasonData & {
   customMetrics?: Record<Id, CustomMetricFn>;
 };
+export { IdSchema };

@@ -1,10 +1,9 @@
 import { z } from "zod";
 import { IdSchema, SourceListSchema } from "./buildingBlocks";
-//what does field do
-
-//A field is one piece of information a scout records about a robot that isn't a regular scoring action. Think of it as one input on the scouting form.
-
-//There are five types:
+//what does field do?
+//A field is one piece of information a
+//  scout records about a robot that isn't a regular scoring action.
+// Think of it as one input on the scouting form.
 
 const fieldBase = {
   id: IdSchema,
