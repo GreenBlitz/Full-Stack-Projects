@@ -18,6 +18,8 @@ import { PitManageTab } from "./strategy/tabs/pit-scout/PitManageTab";
 import { RobotBrokePage } from "./scouter/pages/RobotBrokePage";
 import { ScoutingPass } from "./scouter/pages/ScoutingPass";
 
+export const API_URL = import.meta.env.VITE_API_URL;
+
 const App: FC = () => {
   return (
     <Routes>

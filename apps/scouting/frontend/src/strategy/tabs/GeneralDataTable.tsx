@@ -22,6 +22,7 @@ import { mapObject } from "@repo/array-functions";
 import { useLocalStorage } from "@repo/local_storage_hook";
 import { RecencyInput } from "./team/TeamSelect";
 import { allGamesRecency } from "./team/TeamTab";
+import { API_URL } from "../../App";
 
 export type Column =
   | "Score Tele"
@@ -63,7 +64,7 @@ const columnToKey: Record<Column, DataAccessor> = {
 
 const fetchGeneralData = async (recency: number, filters = {}) => {
   const params = new URLSearchParams(filters);
-  const url = `/api/v1/general/${recency}`;
+  const url = `${API_URL}/api/v1/general/${recency}`;
 
   try {
     const response = await fetch(url, {
@@ -137,7 +138,6 @@ export const GeneralDataTable: React.FC<GeneralDataTableProps> = ({
     columnHelper.accessor((row) => columnToKey[headerAndId](row), {
       id: headerAndId,
       header: headerAndId,
-      sortingFn: "alphanumeric",
       cell: (info) => {
         const value = info.getValue();
 

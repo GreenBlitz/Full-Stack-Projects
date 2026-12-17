@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import type { User } from "@repo/polyblitz-types"
+import type { User } from "@repo/polyblitz-types";
 import { BackendURL } from "../App";
 
 export function Leaderboard() {

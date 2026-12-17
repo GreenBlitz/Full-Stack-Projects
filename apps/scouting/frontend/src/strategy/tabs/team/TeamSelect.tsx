@@ -53,6 +53,7 @@ export const TeamSelect: FC<TeamSelectProps> = ({
         <div className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-500/50 pointer-events-none">
           <LuUsers size={16} />
         </div>
+
         <select
           className="w-full pl-10 pr-4 py-3 bg-slate-950/50 border border-white/5 rounded-xl text-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500/50 transition-all cursor-pointer font-bold text-sm"
           onChange={(event) => {
@@ -60,33 +61,35 @@ export const TeamSelect: FC<TeamSelectProps> = ({
           }}
           value={teamNumber ?? "none"}
         >
-          <option
-            disabled
-            value="none"
-            selected
-            className="bg-slate-900 text-slate-500"
-          >
+          <option disabled value="none" className="bg-slate-900 text-slate-500">
             Select Team
           </option>
-          {actualScoutedTeams.map((team) => (
-            <option
-              key={team.team_number}
-              value={team.team_number}
-              className="bg-slate-500 text-slate-200"
-            >
-              {team.team_number} | {team.nickname}
-            </option>
-          ))}
-          {otherTeams.map((team) => (
-            <option
-              key={team.team_number}
-              value={team.team_number}
-              className="bg-red-900 text-slate-200"
-            >
-              {team.team_number} | {team.nickname}
-            </option>
-          ))}
+
+          <optgroup label="Teams with data">
+            {actualScoutedTeams.map((team) => (
+              <option
+                key={team.team_number}
+                value={team.team_number}
+                className="bg-slate-500 text-slate-200"
+              >
+                {team.team_number} | {team.nickname}
+              </option>
+            ))}
+          </optgroup>
+
+          <optgroup label="Teams without data">
+            {otherTeams.map((team) => (
+              <option
+                key={team.team_number}
+                value={team.team_number}
+                className="bg-red-900 text-slate-200"
+              >
+                {team.team_number} | {team.nickname}
+              </option>
+            ))}
+          </optgroup>
         </select>
+
         <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
           <svg
             width="10"
