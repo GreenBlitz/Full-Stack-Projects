@@ -12,8 +12,8 @@ LEFT_Y_AXIS_VALUE_INDEX = 1
 RIGHT_X_AXIS_VALUE_INDEX = 4
 MAXIMUM_JOYSTICK_NORM_SPEED = 10
 MAXIMUM_JOYSTICK_ANGLE_SPEED = 10
-MAXIMUM_ROBOT_NORM_VELOCITY = 3
-MAXIMUM_ROBOT_ANGLE_VELOCITY = 3
+MAXIMUM_ROBOT_NORM_ACCELERATION = 3
+MAXIMUM_ROBOT_ANGLE_ACCELERATION = 3
 MINIMUM_STILL_JOYSTICK_NORM = 0.07
 
 
@@ -21,9 +21,9 @@ def get_driving_scores_JSON(log: WpiLog):
     return {
         "timeStillSeconds": time_still_seconds(log),
         "joystickNormSpeedPeaks": joystick_norm_speed_peaks(log),
-        "joystickAngularSpeedPeaks": joystick_angular_speed_peaks(log)
-        "swerveNormVelocityPeaks": swerve_norm_velocity_peaks(log)
-        "swerveAngularVelocityPeaks": swerve_angular_velocity_peaks(log)
+        "joystickAngularSpeedPeaks": joystick_angular_speed_peaks(log),
+        "swerveNormVelocityPeaks": swerve_norm_velocity_peaks(log),
+        "swerveAngularVelocityPeaks": swerve_angular_acceleration_peaks(log)
     }
 
 
