@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export interface PageProps {
   name: string;
   url: string;
-  component: React.JSX.Element;
+  component?: React.JSX.Element;
 }
 
 export const Page = ({ name, url }: PageProps) => {
