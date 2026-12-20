@@ -67,7 +67,7 @@ export const buildMatchReportSchema = (config: SeasonData) => {
         issue(["fields", fieldId], `unknown field "${fieldId}"`);
         continue;
       }
-      if (!field.sources.includes(report.source)) {
+      if (!field.dataSources.includes(report.source)) {
         issue(
           ["fields", fieldId],
           `source "${report.source}" does not collect field "${fieldId}"`,

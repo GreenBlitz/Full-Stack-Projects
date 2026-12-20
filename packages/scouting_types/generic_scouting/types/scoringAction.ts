@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { IdSchema, SourceListSchema } from "./buildingBlocks";
-
+import { IdSchema, DataSourceListSchema } from "./buildingBlocks";
 
 export const ScoreActionDefSchema = z.object({
   id: IdSchema,
@@ -9,6 +8,6 @@ export const ScoreActionDefSchema = z.object({
   locationId: IdSchema,
   allowedPhases: z.array(IdSchema).min(1),
   pointsPerPhase: z.record(z.string(), z.number()),
-  sources: SourceListSchema,
+  sources: DataSourceListSchema,
 });
 export type ScoreActionDef = z.infer<typeof ScoreActionDefSchema>;

@@ -1,63 +1,59 @@
 import { z } from "zod";
-import { IdSchema, SourceListSchema } from "./buildingBlocks";
-//what does field do?
-//A field is one piece of information a
-//  scout records about a robot that isn't a regular scoring action.
-// Think of it as one input on the scouting form.
+import { IdSchema, DataSourceListSchema } from "./buildingBlocks";
 
-const fieldBase = {
+const inputFieldBase = {
   id: IdSchema,
   label: z.string(),
-  sources: SourceListSchema,
-  phase: IdSchema.optional(),
+  dataSources: DataSourceListSchema,
+  gamePhase: IdSchema.optional(),
 };
 
-export const CounterFieldSchema = z.object({
-  ...fieldBase,
+export const inputCounterFieldSchema = z.object({
+  ...inputFieldBase,
   type: z.literal("counter"),
 });
-export type CounterField = z.infer<typeof CounterFieldSchema>;
+export type inputCounterField = z.infer<typeof inputCounterFieldSchema>;
 
-export const BooleanFieldSchema = z.object({
-  ...fieldBase,
+export const inputBooleanFieldSchema = z.object({
+  ...inputFieldBase,
   type: z.literal("boolean"),
-  points: z.number().optional(),
+  pointsWorth: z.number().optional(),
 });
-export type BooleanField = z.infer<typeof BooleanFieldSchema>;
+export type inputBooleanField = z.infer<typeof inputBooleanFieldSchema>;
 
-export const TextFieldSchema = z.object({
-  ...fieldBase,
+export const inputTextFieldSchema = z.object({
+  ...inputFieldBase,
   type: z.literal("text"),
 });
-export type TextField = z.infer<typeof TextFieldSchema>;
+export type inputTextField = z.infer<typeof inputTextFieldSchema>;
 
-export const EnumOptionSchema = z.object({
+export const inputEnumOptionSchema = z.object({
   id: IdSchema,
   label: z.string(),
   points: z.number(),
 });
-export type EnumOption = z.infer<typeof EnumOptionSchema>;
+export type inputEnumOption = z.infer<typeof inputEnumOptionSchema>;
 
 export const EnumFieldSchema = z.object({
-  ...fieldBase,
+  ...inputFieldBase,
   type: z.literal("enum"),
-  options: z.array(EnumOptionSchema).min(1),
+  options: z.array(inputEnumOptionSchema).min(1),
 });
-export type EnumField = z.infer<typeof EnumFieldSchema>;
+export type inputEnumField = z.infer<typeof EnumFieldSchema>;
 
-export const ScaleRatingFieldSchema = z.object({
-  ...fieldBase,
+export const inputScaleRatingFieldSchema = z.object({
+  ...inputFieldBase,
   type: z.literal("rating"),
   min: z.number(),
   max: z.number(),
 });
-export type ScaleRatingField = z.infer<typeof ScaleRatingFieldSchema>;
+export type inputScaleRatingField = z.infer<typeof inputScaleRatingFieldSchema>;
 
-export const FieldDefSchema = z.discriminatedUnion("type", [
-  CounterFieldSchema,
-  BooleanFieldSchema,
-  TextFieldSchema,
+export const inputFieldDefSchema = z.discriminatedUnion("type", [
+  inputCounterFieldSchema,
+  inputBooleanFieldSchema,
+  inputTextFieldSchema,
   EnumFieldSchema,
-  ScaleRatingFieldSchema,
+  inputScaleRatingFieldSchema,
 ]);
-export type FieldDef = z.infer<typeof FieldDefSchema>;
+export type inputFieldDef = z.infer<typeof inputFieldDefSchema>;

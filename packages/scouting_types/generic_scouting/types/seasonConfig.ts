@@ -4,14 +4,14 @@ import { Id } from "@hello-pangea/dnd";
 import {
   IdSchema,
   DataSourceDefSchema,
-  PhaseDefSchema,
-  GameObjectDefSchema,
-  LocationDefSchema,
-  SourceListSchema,
+  GamePhaseDefSchema,
+  ScoringElementDefSchema,
+  ScoringLocationDefSchema,
+  DataSourceListSchema,
   IdListSchema,
 } from "./buildingBlocks";
 import { ScoreActionDefSchema } from "./scoringAction";
-import { FieldDefSchema } from "./fields";
+import { inputFieldDefSchema } from "./fields";
 import { BeeAScoutMappingSchema } from "./BeeAScout";
 import { MetricDefSchema } from "./metrics";
 
@@ -26,11 +26,11 @@ export const SeasonDataSchema = z
   .object({
     year: z.number().int(),
     sources: z.array(DataSourceDefSchema).min(1),
-    phases: z.array(PhaseDefSchema).min(1),
-    gameObjects: z.array(GameObjectDefSchema),
-    locations: z.array(LocationDefSchema),
+    phases: z.array(GamePhaseDefSchema).min(1),
+    gameObjects: z.array(ScoringElementDefSchema),
+    locations: z.array(ScoringLocationDefSchema),
     actions: z.array(ScoreActionDefSchema),
-    fields: z.array(FieldDefSchema),
+    fields: z.array(inputFieldDefSchema),
     metrics: z.array(MetricDefSchema),
     beeAScout: BeeAScoutMappingSchema,
   })
@@ -115,9 +115,9 @@ export const SeasonDataSchema = z
 
     // fields
     cfg.fields.forEach((f, i) => {
-      checkRefs(["fields", i, "sources"], "source", f.sources, sourceIds);
-      if (f.phase !== undefined && !phaseIds.has(f.phase))
-        issue(["fields", i, "phase"], `unknown phase "${f.phase}"`);
+      checkRefs(["fields", i, "sources"], "source", f.dataSources, sourceIds);
+      if (f.gamePhase !== undefined && !phaseIds.has(f.gamePhase))
+        issue(["fields", i, "phase"], `unknown phase "${f.gamePhase}"`);
       if (f.type === "rating" && f.min >= f.max)
         issue(["fields", i], "rating min must be smaller than max");
       if (f.type === "enum") {
