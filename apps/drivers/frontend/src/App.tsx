@@ -3,8 +3,8 @@ import { type FC } from "react";
 import { LogAdder } from "./log_adder/LogAdder.tsx";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { DataViewer } from "./data_viewer/DataViewer.tsx";
-import { Navbar } from "./navbar/Navbar.js";
-import type { PageProps } from "./navbar/componenets/Page.js";
+import { Navbar } from "./navbar/Navbar.tsx";
+import type { PageProps } from "./navbar/componenets/Page.tsx";
 
 export const SERVER_URL =
   import.meta.env.VITE_SERVER_URL || "http://localhost:4590/api/v1";
