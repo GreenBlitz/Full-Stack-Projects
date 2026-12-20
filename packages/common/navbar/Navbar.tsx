@@ -10,7 +10,7 @@ export const Navbar = ({ pages }: NavbarProps) => {
       <ul>
         {pages.map((page) => (
           <li>
-            <Page name={page.name} url={page.url} />
+            <NavbarLink name={page.name} url={page.url} />
           </li>
         ))}
       </ul>
