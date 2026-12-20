@@ -69,3 +69,21 @@ logsRouter.get("/", async (req, res) => {
     res.status(StatusCodes.BAD_REQUEST).send(error);
   }
 });
+
+logsRouter.delete("/:id", (req, res) => {
+  const id = Number(req.params.id);
+  if (!id) {
+    res
+      .status(StatusCodes.BAD_REQUEST)
+      .json({ message: "id must be a number" });
+    return;
+  }
+  try {
+    drivingDataCollection.deleteOne({ id: id });
+    res.status(StatusCodes.NO_CONTENT).json({ message: "log deleted!" });
+  } catch (e) {
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: "Failed to delete log" });
+  }
+});
