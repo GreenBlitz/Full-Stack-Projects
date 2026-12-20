@@ -58,7 +58,7 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
   }
 });
 
-AdminRouter.patch("/users/:id", (req, res) => {
+AdminRouter.patch("/users/:id", async (req, res) => {
   const id = Number(req.params.id);
   if (!id) {
     res
@@ -66,8 +66,18 @@ AdminRouter.patch("/users/:id", (req, res) => {
       .json({ message: "User's id not up to protocol " });
     return;
   }
-  const WillAdminfyUser = GetUserCollection().findOne({ id: id })
+  const WillAdminfyUser = GetUserCollection().findOne({ id: id });
   if (!WillAdminfyUser) {
-    
+    res
+      .status(StatusCodes.NOT_FOUND)
+      .json({ message: "User's id not up to protocol " });
   }
+  const result = await GetUserCollection().updateOne(
+    { id },
+    {
+      $set: {
+        isAdmin: true,
+      },
+    },
+  );
 });
