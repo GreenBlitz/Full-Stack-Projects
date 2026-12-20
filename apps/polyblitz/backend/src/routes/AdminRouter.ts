@@ -72,12 +72,19 @@ AdminRouter.patch("/users/:id", async (req, res) => {
       .status(StatusCodes.NOT_FOUND)
       .json({ message: "User's id not up to protocol " });
   }
-  const result = await GetUserCollection().updateOne(
+ //needs to be try catch
+  try {const result = await GetUserCollection().updateOne(
     { id },
     {
       $set: {
         isAdmin: true,
       },
     },
-  );
+  );}
+  catch {
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: "Failed to make user admin" });
+  }
+  
 });
