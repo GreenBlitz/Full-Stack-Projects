@@ -57,3 +57,17 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
       .json({ message: "Failed to resolve option" });
   }
 });
+
+AdminRouter.patch("/users/:id", (req, res) => {
+  const id = Number(req.params.id);
+  if (!id) {
+    res
+      .status(StatusCodes.BAD_REQUEST)
+      .json({ message: "User's id not up to protocol " });
+    return;
+  }
+  const WillAdminfyUser = GetUserCollection().findOne({ id: id })
+  if (!WillAdminfyUser) {
+    
+  }
+});
