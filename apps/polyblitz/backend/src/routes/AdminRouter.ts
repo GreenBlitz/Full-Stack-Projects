@@ -66,14 +66,12 @@ AdminRouter.patch("/users/:id", async (req, res) => {
       .json({ message: "User's id not up to protocol " });
     return;
   }
-  const WillAdminfyUser = GetUserCollection().findOne({ id: id });
+  const WillAdminfyUser = await GetUserCollection().findOne({ id: id });
   if (!WillAdminfyUser) {
     res
       .status(StatusCodes.NOT_FOUND)
       .json({ message: "User's id not up to protocol " });
-  }
- //needs to be try catch
-  try {const result = await GetUserCollection().updateOne(
+  }  try {const result = await GetUserCollection().updateOne(
     { id },
     {
       $set: {
