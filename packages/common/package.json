@@ -1,8 +1,8 @@
 {
-  "name": "common",
+  "name": "@repo/common",
   "version": "1.0.0",
   "description": "Common for the application",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
     "test": "echo Common Test Succeeded && exit 0"
   },

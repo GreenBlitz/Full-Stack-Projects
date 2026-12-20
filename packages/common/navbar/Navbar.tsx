@@ -1,4 +1,4 @@
-import { Page, type PageProps } from "./componenets/Page";
+import {Page, type PageProps} from "@repo/common/navbar/componenets/Page"
 
 export interface NavbarProps {
   pages: PageProps[];
