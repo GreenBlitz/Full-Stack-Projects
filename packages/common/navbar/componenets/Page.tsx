@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-export interface PageProps {
+export interface NavbarLinkProps {
   name: string;
   url: string;
   component?: React.JSX.Element;
 }
 
-export const Page = ({ name, url }: PageProps) => {
+export const NavbarLink = ({ name, url }: NavbarLinkProps) => {
   return (
     <Link to={url} key={name}>
       {name}

@@ -1,7 +1,7 @@
-import {Page, type PageProps} from "@repo/common/navbar/componenets/Page"
+import {NavbarLink, type NavbarLinkProps} from "@repo/common/navbar/componenets/Page"
 
 export interface NavbarProps {
-  pages: PageProps[];
+  pages: NavbarLinkProps[];
 }
 
 export const Navbar = ({ pages }: NavbarProps) => {

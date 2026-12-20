@@ -3,13 +3,12 @@ import { type FC } from "react";
 import { LogAdder } from "./log_adder/LogAdder.tsx";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { DataViewer } from "./data_viewer/DataViewer.tsx";
-import { Navbar } from "@repo/common";
-import type { PageProps } from "@repo/common";
+import { Navbar, type NavbarLinkProps } from "@repo/common";
 
 export const SERVER_URL =
   import.meta.env.VITE_SERVER_URL || "http://localhost:4590/api/v1";
 
-const pages: PageProps[] = [
+const pages: NavbarLinkProps[] = [
   { name: "View", url: "/view", component: <DataViewer /> },
   { name: "Add", url: "/add", component: <LogAdder /> },
 ];
