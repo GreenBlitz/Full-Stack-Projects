@@ -13,7 +13,7 @@ import {
 import { ScoreActionDefSchema } from "./scoringAction";
 import { FieldDefSchema } from "./fields";
 import { BeeAScoutMappingSchema } from "./BeeAScout";
-import { MetricDefSchema } from "./metrics";
+import { ActionFilter, MetricDefSchema } from "./metrics";
 
 // ───────────────────────── הקונפיג של עונה ─────────────────────────
 
@@ -186,4 +186,4 @@ export type CustomMetricFn = (
 export type SeasonConfig = SeasonData & {
   customMetrics?: Record<Id, CustomMetricFn>;
 };
-export { IdSchema };
+export { IdSchema, Id };

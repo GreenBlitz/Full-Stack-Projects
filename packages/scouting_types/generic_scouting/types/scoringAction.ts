@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { IdSchema, SourceListSchema } from "./buildingBlocks";
 
+//An action is a scoring button the scout taps
+// during a match. Each tap adds 1 to a counter
 
 export const ScoreActionDefSchema = z.object({
   id: IdSchema,
