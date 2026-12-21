@@ -45,7 +45,7 @@ def joystick_norm_speed_peaks(log: WpiLog):
     joystick_axis_values_signal = log.get(JOYSTICK_AXIS_VALUES_SIGNAL_NAME)
     joystick_norm_speed_signal = (
         util.getJoystickNorm("joystick norm", joystick_axis_values_signal, LEFT_X_AXIS_VALUE_INDEX,
-                            LEFT_Y_AXIS_VALUE_INDEX).differentiate())
+                             LEFT_Y_AXIS_VALUE_INDEX).differentiate())
     norm_speed_peaks_counter = 0
 
     for norm_speed in joystick_norm_speed_signal:
