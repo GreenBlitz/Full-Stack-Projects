@@ -70,20 +70,20 @@ logsRouter.get("/", async (req, res) => {
   }
 });
 
-logsRouter.delete("/:id", (req, res) => {
-  const id = Number(req.params.id);
-  if (!id) {
+logsRouter.delete("/:name", (req, res) => {
+  const name = req.params.name;
+  if (!name) {
     res
       .status(StatusCodes.BAD_REQUEST)
-      .json({ message: "id must be a number" });
+      .json({ message: "name must not be empty" });
     return;
   }
   try {
-    drivingDataCollection.deleteOne({ id: id });
+    drivingDataCollection.deleteOne({ log: {name: name} });
     res.status(StatusCodes.NO_CONTENT).json({ message: "log deleted!" });
-  } catch (e) {
+  } catch (error) {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ message: "Failed to delete log" });
+      .json({ message: "Failed to delete log", error: error });
   }
 });
