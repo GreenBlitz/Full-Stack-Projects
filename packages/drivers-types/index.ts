@@ -90,7 +90,7 @@ export const drivingScoresSchema = z.object({
   timeStillSeconds: z.number(),
   joystickNormSpeedPeaks: z.number(),
   joystickAngularSpeedPeaks: z.number(),
-  swerveNormAccelerationPeaks: z.number(),
+  swerveLinearAccelerationPeaks: z.number(),
   swerveAngularAccelerationPeaks: z.number(),
 });
 
