@@ -70,18 +70,18 @@ def joystick_angular_speed_peaks(log: WpiLog):
 
 
 def swerve_norm_acceleration_peaks(log: wpilog):
-    swerve_norm_acceleration_signal = log.get(SWERVE_VELOCITY_MAGNITUDES_SIGNAL_NAME).differentiate()
-    norm_acceleration_peaks_counter = 0
-    for norm_acceleration in swerve_norm_acceleration_signal:
-        if math.fabs(norm_acceleration.value) > MAXIMUM_SWERVE_NORM_ACCELERATION:
-            norm_acceleration_peaks_counter += 1
-    return norm_acceleration_peaks_counter
+    swerve_linear_acceleration_signal = log.get(SWERVE_LINEAR_VELOCITIES_SIGNAL_NAME).differentiate()
+    linear_acceleration_peaks_counter = 0
+    for linear_acceleration in swerve_linear_acceleration_signal:
+        if math.fabs(linear_acceleration.value) > MAXIMUM_SWERVE_LINEAR_ACCELERATION:
+            linear_acceleration_peaks_counter += 1
+    return linear_acceleration_peaks_counter
 
 
 def swerve_angular_acceleration_peaks(log: wpilog):
-    swerve_angular_acceleration_signal = log.get(SWERVE_VELOCITY_ANGLES_SIGNAL_NAME).differentiate
-    angular_acceleration_peaks_counter = 0
-    for angular_acceleration in swerve_angular__signal:
-        if math.fabs(angular_acceleration.value) > MAXIMUM_SWERVE_ANGLE_ACCELERATION:
-            angular_acceleration_peaks_counter += 1
-    return angular_acceleration_peaks_counter
+    swerve_rotational_acceleration_signal = log.get(SWERVE_ROTATIONAL_VELOCITIES_SIGNAL_NAME).differentiate()
+    rotational_acceleration_peaks_counter = 0
+    for rotational_acceleration in swerve_rotational_acceleration_signal:
+        if math.fabs(rotational_acceleration.value) > MAXIMUM_SWERVE_ROTATIONAL_ACCELERATION:
+            rotational_acceleration_peaks_counter += 1
+    return rotational_acceleration_peaks_counter
