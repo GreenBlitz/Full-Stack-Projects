@@ -70,7 +70,7 @@ logsRouter.get("/", async (req, res) => {
   }
 });
 
-logsRouter.delete("/:name", (req, res) => {
+logsRouter.delete("/:name", async (req, res) => {
   const name = req.params.name;
   if (!name) {
     res
@@ -79,7 +79,7 @@ logsRouter.delete("/:name", (req, res) => {
     return;
   }
   try {
-    drivingDataCollection.deleteOne({ log: {name: name} });
+    await drivingDataCollection.deleteOne({ log: { name: name } });
     res.status(StatusCodes.NO_CONTENT).json({ message: "log deleted!" });
   } catch (error) {
     res
