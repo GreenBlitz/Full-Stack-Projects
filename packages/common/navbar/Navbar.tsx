@@ -1,4 +1,4 @@
-import {NavbarLink, type NavbarLinkProps} from "@repo/common/navbar/componenets/Page"
+import {NavbarLink, type NavbarLinkProps} from "@repo/common/"
 
 export interface NavbarProps {
   pages: NavbarLinkProps[];
