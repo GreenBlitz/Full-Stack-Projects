@@ -1,5 +1,6 @@
 // בס"ד
 import { useState, type FC } from "react";
+import { API_URL } from "../../App";
 
 const BROKE_URL = "/api/v1/teamPage/broke";
 
@@ -8,11 +9,14 @@ const sendRobotBroke = async (
   matchNumber: number,
   robotBroke: boolean,
 ) => {
-  const response = await fetch(`${BROKE_URL}/${teamNumber}/${matchNumber}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ robotBroke }),
-  });
+  const response = await fetch(
+    `${API_URL}${BROKE_URL}/${teamNumber}/${matchNumber}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ robotBroke }),
+    },
+  );
 
   if (response.ok) {
     alert(

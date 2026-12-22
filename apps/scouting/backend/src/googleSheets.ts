@@ -166,7 +166,7 @@ const updateBeeTeamMatchData = async (db: Db, data: string[][]) => {
     const structured = structureBeeTeamMatchData(formatData(data));
     const collection = db.collection<TeamMatchData>("beeTeamMatchData");
 
-    if (structured.length < 10) {
+    if (structured.length < 2) {
       console.log(
         `something went wrong - no data in new Bee a scout Team Match Data update, this is the data: ${structured}`,
       );
@@ -182,7 +182,7 @@ const updateBeeTeamMatchData = async (db: Db, data: string[][]) => {
           },
           update: {
             $set: sheetFields,
-            $setOnInsert: { robotBroke: false }, 
+            $setOnInsert: { robotBroke: false },
           },
           upsert: true,
         },
@@ -209,7 +209,7 @@ const updateBeeScoutersData = async (db: Db, data: string[][]) => {
     const structured = structureBeeScoutersData(formatData(data));
     const collection = db.collection<ScouterInfo>("beeScouters");
 
-    if (structured.length < 10) {
+    if (structured.length < 2) {
       console.log(
         `something went wrong - no data in new update in Bee a scout Scouters, this is the data: ${structured}`,
       );
