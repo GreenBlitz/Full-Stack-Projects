@@ -4,11 +4,12 @@ import {
   type Either,
   flatMap,
   getOrElse,
+  left,
   mapLeft,
   orElse,
+  right,
 } from "fp-ts/lib/Either";
 import type { Refinement } from "fp-ts/lib/Refinement";
-import { left, right } from "fp-ts/lib/Either";
 import { mapObject } from "@repo/array-functions";
 import { Type } from "io-ts";
 import { failure } from "io-ts/lib/PathReporter";
