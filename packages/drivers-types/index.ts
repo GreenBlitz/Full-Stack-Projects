@@ -43,47 +43,33 @@ type LogFile = z.infer<typeof logFileSchema>;
 
 export function fileToLogFile(file: Express.Multer.File): LogFile {
   const name = file.originalname;
-  const matchAdvantageKit = name.match(advantageKitLogFileRegex);
-  const matchWPILib = name.match(wpilibLogFileRegex);
-  if (matchAdvantageKit?.groups) {
-    const { year, month, day, hours, minutes, seconds, event, type, number } =
-      matchAdvantageKit.groups;
-    const date = new Date(
-      Number(year) + 2000,
-      Number(month) - 1,
-      Number(day),
-      Number(hours),
-      Number(minutes),
-      Number(seconds),
-    );
-    const match = {
-      event: event,
-      type: charToMatchType(type.toLowerCase()),
-      number: Number(number),
-    };
-    return { name, date, match };
-  } else if (matchWPILib?.groups) {
-    const { year, month, day, hours, minutes, seconds, event, type, number } =
-      matchWPILib.groups;
-    const date = new Date(
-      Number(year),
-      Number(month) - 1,
-      Number(day),
-      Number(hours),
-      Number(minutes),
-      Number(seconds),
-    );
-    const match = {
-      event: event,
-      type: charToMatchType(type.toLowerCase()),
-      number: Number(number),
-    };
-    return { name, date, match };
-  } else {
-    const date = new Date();
-    const match: Match = { type: "test" };
-    return { name, date, match };
+  const groups = (
+    name.match(advantageKitLogFileRegex) ?? name.match(wpilibLogFileRegex)
+  )?.groups;
+
+  if (!groups) {
+    return { name, date: new Date(), match: { type: "test" } };
   }
+
+  const { year, month, day, hours, minutes, seconds, event, type, number } =
+    groups;
+
+  return {
+    name,
+    date: new Date(
+      Number(year.padStart(4, "20")),
+      Number(month) - 1,
+      Number(day),
+      Number(hours),
+      Number(minutes),
+      Number(seconds),
+    ),
+    match: {
+      event,
+      type: charToMatchType(type.toLowerCase()),
+      number: Number(number),
+    },
+  };
 }
 
 export const drivingScoresSchema = z.object({
