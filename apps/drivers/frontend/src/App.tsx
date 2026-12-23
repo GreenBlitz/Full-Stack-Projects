@@ -12,10 +12,11 @@ const pages: NavbarLinkProps[] = [
   { name: "View", url: "/view", component: <DataViewer /> },
   { name: "Add", url: "/add", component: <LogAdder /> },
 ];
+
 const App: FC = () => {
   return (
     <BrowserRouter>
-      <Navbar pages={pages} />
+      <Navbar links={pages} />
       <Routes>
         <Route path="/*" element={<Navigate to={pages[0].url || "/"} />} />
         {pages.map((page) => (
