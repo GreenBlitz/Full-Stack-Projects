@@ -1,0 +1,33 @@
+name: PR Size Labeler
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  size-label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assign PR size
+        uses: codelytv/pr-size-labeler@v1
+        with:
+          xs_label: "extra-small-PR"
+          xs_max_size: "8"
+
+          s_label: "small-PR"
+          s_max_size: "31"
+
+          m_label: "medium-PR"
+          m_max_size: "101"
+
+          l_label: "large-PR"
+          l_max_size: "251"
+
+          xl_label: "huge-PR"
+
+          files_to_ignore: "package-lock.json */package-lock.json **/dist/** packages/frc/teams.json"
+
+          ignore_file_deletions: "true"
