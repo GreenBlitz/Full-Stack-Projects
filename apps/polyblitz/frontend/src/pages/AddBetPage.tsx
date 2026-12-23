@@ -13,16 +13,12 @@ export function AddBet() {
     const description = String(formData.get("description") ?? "").trim();
     const optionOne = String(formData.get("optionOne") ?? "").trim();
     const optionTwo = String(formData.get("optionTwo") ?? "").trim();
-
-    if (!title || !description || !optionOne || !optionTwo) {
-      alert("Please fill out every field with non-whitespace text.");
-      return;
-    }
     const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
-    if (Number.isNaN(closesAt)) {
-      alert("Please choose a valid date and time");
+    if (!title || !description || !optionOne || !optionTwo||Number.isNaN(closesAt)) {
+      alert("Please fill out every field");
       return;
     }
+    
     setLoading(true);
     try {
       await axios.post(`${BackendURL}/Bet/bets`, {
