@@ -4,7 +4,6 @@ import axios from "axios";
 
 export function AddBet() {
   const [loading, setLoading] = useState(false);
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -14,14 +13,12 @@ export function AddBet() {
     const description = String(formData.get("description") ?? "").trim();
     const optionOne = String(formData.get("optionOne") ?? "").trim();
     const optionTwo = String(formData.get("optionTwo") ?? "").trim();
-
-    if (!title || !description || !optionOne || !optionTwo) {
-      alert("Please fill out every field with non-whitespace text.");
+    const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
+    if (!title || !description || !optionOne || !optionTwo||Number.isNaN(closesAt)) {
+      alert("Please fill out every field");
       return;
     }
-
-    const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
-
+    
     setLoading(true);
     try {
       await axios.post(`${BackendURL}/Bet/bets`, {
@@ -47,7 +44,9 @@ export function AddBet() {
       <input name="description" placeholder="enter description" required />
       <input name="optionOne" placeholder="enter option one" required />
       <input name="optionTwo" placeholder="enter option two" required />
-      <input type="date" name="closesAt" required />
+      <label>
+        Closing date: <input type="datetime-local" name="closesAt" required />
+      </label>
       <button type="submit" disabled={loading}>
         {loading ? "Adding bet…" : "Add bet"}
       </button>
