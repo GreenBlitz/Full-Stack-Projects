@@ -6,7 +6,7 @@ import { DataViewer } from "./data_viewer/DataViewer.tsx";
 import { Navbar, type NavbarLinkProps } from "@repo/common";
 
 export const SERVER_URL =
-  import.meta.env.VITE_SERVER_URL || "http://localhost:4590/api/v1";
+  import.meta.env.VITE_SERVER_URL ?? "http://localhost:4590/api/v1";
 
 const pages: NavbarLinkProps[] = [
   { name: "View", url: "/view", component: <DataViewer /> },
