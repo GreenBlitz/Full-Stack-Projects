@@ -21,8 +21,9 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
     axios.delete(`${SERVER_URL}/logs/${drivingData.log.name}`).then(
       (res) => {
         alert(`${res.status}, ${res.data.message}`);
-        if (res.data.error)
+        if (res.data.error) {
           setErrorMessage("Error " + res.statusText + ": " + res.data);
+        }
       },
       (error) => {
         setErrorMessage(
