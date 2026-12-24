@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { BetOptionSchema } from "@repo/polyblitz-types";
+import { BetOptionSchema, BetSchema } from "@repo/polyblitz-types";
 import { StatusCodes } from "http-status-codes";
 import { GetBetCollection, GetUserCollection } from "../main";
 
@@ -59,13 +59,13 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
 });
 
 AdminRouter.patch("/users/:id/toadmin", async (req, res) => {
-  const id = Number(req.params.id);
-  if (!id) {
-    res
-      .status(StatusCodes.BAD_REQUEST)
-      .json({ message: "User's id not up to protocol " });
+  const result = BetSchema.shape.id.safeParse(Number(req.params.id));
+  if (!result.success) {
+    res.status(StatusCodes.BAD_REQUEST).json(result.error.issues);
     return;
   }
+const id = result.data;
+
   const WillAdminfyUser = await GetUserCollection().findOne({ id: id });
   if (!WillAdminfyUser) {
     res
