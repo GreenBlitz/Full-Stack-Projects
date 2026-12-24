@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { BetOptionSchema } from "@repo/polyblitz-types";
+import { BetOptionSchema, BetSchema } from "@repo/polyblitz-types";
 import { StatusCodes } from "http-status-codes";
 import { GetBetCollection, GetUserCollection } from "../main";
 
@@ -55,5 +55,35 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
       .json({ message: "Failed to resolve option" });
+  }
+});
+
+AdminRouter.patch("/users/:id/toadmin", async (req, res) => {
+  const result = BetSchema.shape.id.safeParse(Number(req.params.id));
+  if (!result.success) {
+    res.status(StatusCodes.BAD_REQUEST).json(result.error.issues);
+    return;
+  }
+const id = result.data;
+
+  const WillAdminfyUser = await GetUserCollection().findOne({ id: id });
+  if (!WillAdminfyUser) {
+    res
+      .status(StatusCodes.NOT_FOUND)
+      .json({ message: "User's id not up to protocol " });
+  }
+  try {
+    const result = await GetUserCollection().updateOne(
+      { id },
+      {
+        $set: {
+          isAdmin: true,
+        },
+      },
+    );
+  } catch {
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: "Failed to make user admin" });
   }
 });
