@@ -16,7 +16,7 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
       alert("add a log before you try to delete one");
       return;
     }
-    const confirmed = confirm("Log will be deleted");
+    const confirmed = confirm("are you sure you want to delete the log?");
     if (!confirmed) return;
     axios.delete(`${SERVER_URL}/logs/${drivingData.log.name}`).then(
       (res) => {
