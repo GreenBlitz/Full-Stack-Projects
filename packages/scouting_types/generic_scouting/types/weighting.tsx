@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { mapObject } from "@repo/array-functions";
 import { IdSchema } from "./seasonConfig";
 import type { SeasonData } from "./seasonConfig";
-
+const minimumReacency = 0;
+const maximimReacency = 1;
 export const WeightingSchema = z.object({
-  //at recency = 0.5 the weights are 1, 1.5, 2.25, 3.375 and so on, and the newest match counts the most.
-  recency: z.number().min(0).max(1),
+  recency: z.number().min(minimumReacency).max(maximimReacency),
   sourceWeights: z.record(IdSchema, z.number().min(0)),
 });
 export type Weighting = z.infer<typeof WeightingSchema>;
@@ -12,12 +13,11 @@ export type Weighting = z.infer<typeof WeightingSchema>;
 export const defaultWeighting = (config: SeasonData): Weighting => ({
   recency: 0,
   sourceWeights: Object.fromEntries(
-    config.sources.map((s) => [s.id, s.defaultWeight]),
+    config.sources.map((sourse) => [sourse.id, sourse.defaultWeight]),
   ),
 });
 
-//if something is bad this fixes it and returns somthing safe
-export const parseStoredWeighting = (
+export const resolveStoredWeighting = (
   raw: string | null,
   config: SeasonData,
 ): Weighting => {
@@ -34,11 +34,9 @@ export const parseStoredWeighting = (
   const parsed = WeightingSchema.safeParse(json);
   if (!parsed.success) return defaults;
 
-  const sourceWeights = Object.fromEntries(
-    Object.entries(defaults.sourceWeights).map(([id, weight]) => [
-      id,
-      parsed.data.sourceWeights[id] ?? weight,
-    ]),
+  const sourceWeights = mapObject(
+    defaults.sourceWeights,
+    (weight, id) => parsed.data.sourceWeights[id] ?? weight,
   );
   return { recency: parsed.data.recency, sourceWeights };
 };
