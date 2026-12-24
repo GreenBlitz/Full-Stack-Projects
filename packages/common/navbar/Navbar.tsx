@@ -7,10 +7,7 @@ export interface NavbarProps {
 
 export const Navbar = ({ links }: NavbarProps) => {
   return (
-    <nav
-      aria-label="Main navigation"
-      className="navbar"
-    >
+    <nav aria-label="Main navigation" className="navbar">
       <ul className="navbar__links">
         {links.map((link) => (
           <li key={link.url} className="navbar__item">
