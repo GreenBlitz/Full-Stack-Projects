@@ -1,6 +1,7 @@
 import axios from "axios";
 import { SERVER_URL } from "../../App";
 import type { DrivingData } from "@repo/drivers-types";
+import { useEffect, useState } from "react";
 
 export interface LogDeleterProps {
   selectedLog: DrivingData | undefined;
@@ -13,10 +14,10 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
 }: LogDeleterProps) => {
   const deleteLog = () => {
     if (selectedLog === undefined) {
-      alert("Please select a log to delete");
+      alert("add a log before you try to delete one");
       return;
     }
-    const confirmed = confirm("Log will be deleted forever (a long time!)");
+    const confirmed = confirm("Log will be deleted");
     if (!confirmed) return;
     axios.delete(`${SERVER_URL}/logs/${selectedLog.log.name}`).then(
       (res) => {
@@ -34,7 +35,9 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
   };
   return (
     <>
-      <button onClick={deleteLog}>Delete Log</button>
+      {selectedLog !== undefined ? (
+        <button onClick={deleteLog}>Delete Log</button>
+      ) : null}
     </>
   );
 };
