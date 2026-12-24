@@ -22,7 +22,7 @@ def get_driving_scores_JSON(log: WpiLog):
         "timeStillSeconds": time_still_seconds(log),
         "joystickNormSpeedPeaks": joystick_norm_speed_peaks(log),
         "joystickAngularSpeedPeaks": joystick_angular_speed_peaks(log),
-        "swerveLinearAccelerationPeaks": swerve_norm_acceleration_peaks(log),
+        "swerveLinearAccelerationPeaks": swerve_linear_acceleration_peaks(log),
         "swerveAngularAccelerationPeaks": swerve_angular_acceleration_peaks(log)
     }
 
