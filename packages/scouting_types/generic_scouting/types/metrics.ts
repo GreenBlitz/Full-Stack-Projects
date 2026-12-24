@@ -1,24 +1,19 @@
 import { z } from "zod";
 import { IdSchema, IdListSchema } from "./buildingBlocks";
 
-//A metric is one number the app shows or ranks teams by,
-//such as "average auto points" or "how often the robot broke".
-
-//An action is something a scout can tap during a match that scores points, and each tap adds 1.
-
 export const ActionFilterSchema = z.object({
   phases: IdListSchema.optional(),
   objectIds: IdListSchema.optional(),
-  locationIds: IdListSchema.optional(),
+  scoringLocationIds: IdListSchema.optional(),
   actionIds: IdListSchema.optional(),
 });
-export type ActionFilter = z.infer<typeof ActionFilterSchema>;
+export type scoringActionFilter = z.infer<typeof ActionFilterSchema>;
 
 const metricBase = {
   id: IdSchema,
   label: z.string(),
   higherIsBetter: z.boolean(),
-  sources: IdListSchema.optional(),
+  dataSources: IdListSchema.optional(),
 };
 
 export const PointsMetricSchema = z.object({
@@ -45,7 +40,7 @@ export type FieldRateMetric = z.infer<typeof FieldRateMetricSchema>;
 
 export const FieldPointsMetricSchema = z.object({
   ...metricBase,
-  kind: z.literal("fieldPoints"),
+  kind: z.literal("averageOverTime"),
   fieldId: IdSchema,
 });
 export type FieldPointsMetric = z.infer<typeof FieldPointsMetricSchema>;

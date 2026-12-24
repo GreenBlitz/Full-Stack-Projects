@@ -1,9 +1,15 @@
 import { z } from "zod";
 
+export const createIssueAdder =
+  (context: z.RefinementCtx) =>
+  (path: (string | number)[], message: string) =>
+    context.addIssue({ code: "custom", path, message });
+
+export const legalCharacters = /[a-zA-Z][a-zA-Z0-9_]*$/;
 export const IdSchema = z
   .string()
   .regex(
-    /^[a-zA-Z][a-zA-Z0-9_]*$/,
+    legalCharacters,
     "id must start with a letter and contain only letters, digits and _",
   );
 export type Id = z.infer<typeof IdSchema>;
@@ -30,11 +36,11 @@ export const ScoringLocationDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
 });
-export type LocationDef = z.infer<typeof ScoringLocationDefSchema>;
+export type ScoringLocationDef = z.infer<typeof ScoringLocationDefSchema>;
 
 export const DataSourceDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
   defaultWeight: z.number().min(0),
 });
-export type SourceDef = z.infer<typeof DataSourceDefSchema>;
+export type DataSourceDef = z.infer<typeof DataSourceDefSchema>;

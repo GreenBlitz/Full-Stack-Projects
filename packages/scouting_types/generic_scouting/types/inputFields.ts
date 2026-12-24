@@ -34,12 +34,12 @@ export const inputEnumOptionSchema = z.object({
 });
 export type inputEnumOption = z.infer<typeof inputEnumOptionSchema>;
 
-export const EnumFieldSchema = z.object({
+export const inputEnumFieldSchema = z.object({
   ...inputFieldBase,
   type: z.literal("enum"),
   options: z.array(inputEnumOptionSchema).min(1),
 });
-export type inputEnumField = z.infer<typeof EnumFieldSchema>;
+export type inputEnumField = z.infer<typeof inputEnumFieldSchema>;
 
 export const inputScaleRatingFieldSchema = z.object({
   ...inputFieldBase,
@@ -53,7 +53,10 @@ export const inputFieldDefSchema = z.discriminatedUnion("type", [
   inputCounterFieldSchema,
   inputBooleanFieldSchema,
   inputTextFieldSchema,
-  EnumFieldSchema,
+  inputEnumFieldSchema,
   inputScaleRatingFieldSchema,
 ]);
+
 export type inputFieldDef = z.infer<typeof inputFieldDefSchema>;
+export const FieldValueSchema = z.union([z.number(), z.boolean(), z.string()]);
+export type FieldValue = z.infer<typeof FieldValueSchema>;
