@@ -58,7 +58,7 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
   }
 });
 
-AdminRouter.patch("/users/:id", async (req, res) => {
+AdminRouter.patch("/users/:id/toadmin", async (req, res) => {
   const id = Number(req.params.id);
   if (!id) {
     res
@@ -71,18 +71,19 @@ AdminRouter.patch("/users/:id", async (req, res) => {
     res
       .status(StatusCodes.NOT_FOUND)
       .json({ message: "User's id not up to protocol " });
-  }  try {const result = await GetUserCollection().updateOne(
-    { id },
-    {
-      $set: {
-        isAdmin: true,
+  }
+  try {
+    const result = await GetUserCollection().updateOne(
+      { id },
+      {
+        $set: {
+          isAdmin: true,
+        },
       },
-    },
-  );}
-  catch {
+    );
+  } catch {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
       .json({ message: "Failed to make user admin" });
   }
-  
 });
