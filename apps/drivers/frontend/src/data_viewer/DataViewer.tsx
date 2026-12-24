@@ -36,7 +36,7 @@ export const DataViewer = () => {
         drivingDataArray={drivingDataArray}
       />
       <ScoresDisplay drivingData={drivingData} />
-      <LogDeleter selectedLog={drivingData} setErrorMessage={setErrorMessage} />
+      <LogDeleter drivingData={drivingData} setErrorMessage={setErrorMessage} />
       {errorMessage ?? <h2>{errorMessage}</h2>}
     </>
   );
