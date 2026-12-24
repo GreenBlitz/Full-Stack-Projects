@@ -5,8 +5,11 @@ from wpilog import WpiLog
 
 SECONDS_PER_CYCLE = 0.02
 JOYSTICK_AXIS_VALUES_SIGNAL_NAME = "/DriverStation/Joystick0/AxisValues"
+<<<<<<< HEAD
 SWERVE_LINEAR_VELOCITIES_SIGNAL_NAME = "RealOutputs/Subsystems/Swerve/Velocity/Magnitude"
 SWERVE_ROTATIONAL_VELOCITIES_SIGNAL_NAME = "RealOutputs/Subsystems/Swerve/Velocity/Rotation"
+=======
+>>>>>>> origin/master
 LEFT_X_AXIS_VALUE_INDEX = 0
 LEFT_Y_AXIS_VALUE_INDEX = 1
 RIGHT_X_AXIS_VALUE_INDEX = 4
