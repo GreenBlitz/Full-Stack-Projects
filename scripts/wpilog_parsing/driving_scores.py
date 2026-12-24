@@ -22,8 +22,8 @@ def get_driving_scores_JSON(log: WpiLog):
         "timeStillSeconds": time_still_seconds(log),
         "joystickNormSpeedPeaks": joystick_norm_speed_peaks(log),
         "joystickAngularSpeedPeaks": joystick_angular_speed_peaks(log),
-        "swerveNormVelocityPeaks": swerve_norm_acceleration_peaks(log),
-        "swerveAngularVelocityPeaks": swerve_angular_acceleration_peaks(log)
+        "swerveNormAccelerationPeaks": swerve_norm_acceleration_peaks(log),
+        "swerveAngularAccelerationPeaks": swerve_angular_acceleration_peaks(log)
     }
 
 
@@ -69,7 +69,7 @@ def joystick_angular_speed_peaks(log: WpiLog):
     return angular_speed_peaks_counter
 
 
-def swerve_norm_acceleration_peaks(log: wpilog):
+def swerve_linear_acceleration_peaks(log: wpilog):
     swerve_linear_acceleration_signal = log.get(SWERVE_LINEAR_VELOCITIES_SIGNAL_NAME).differentiate()
     linear_acceleration_peaks_counter = 0
     for linear_acceleration in swerve_linear_acceleration_signal:
