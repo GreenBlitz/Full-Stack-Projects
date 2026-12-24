@@ -1,4 +1,5 @@
 import { NavbarLink, type NavbarLinkProps } from "@repo/common";
+import "./index.css";
 
 export interface NavbarProps {
   links: NavbarLinkProps[];
@@ -6,13 +7,10 @@ export interface NavbarProps {
 
 export const Navbar = ({ links }: NavbarProps) => {
   return (
-    <nav
-      aria-label="Main navigation"
-      className="border-b border-slate-700 bg-slate-900 px-4 py-3"
-    >
-      <ul className="m-0 flex flex-wrap items-center justify-center gap-2 p-0">
+    <nav aria-label="Main navigation" className="navbar">
+      <ul className="navbar__links">
         {links.map((link) => (
-          <li key={link.url} className="list-none">
+          <li key={link.url} className="navbar__item">
             <NavbarLink name={link.name} url={link.url} />
           </li>
         ))}
