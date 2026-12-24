@@ -5,6 +5,7 @@ import { SERVER_URL } from "../App.tsx";
 import { LogSelector } from "./components/LogSelector.tsx";
 import { ScoresDisplay } from "./components/ScoresDisplay.tsx";
 import { StatusCodes } from "http-status-codes";
+import { LogDeleter } from "./components/LogDeleter.tsx";
 
 export const DataViewer = () => {
   const [drivingDataArray, setDrivingDataArray] = useState<DrivingData[]>([]);
@@ -35,6 +36,7 @@ export const DataViewer = () => {
         drivingDataArray={drivingDataArray}
       />
       <ScoresDisplay drivingData={drivingData} />
+      <LogDeleter selectedLog={drivingData} setErrorMessage={setErrorMessage} />
       {errorMessage ?? <h2>{errorMessage}</h2>}
     </>
   );
