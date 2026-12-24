@@ -35,7 +35,7 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
   };
   return (
     <>
-      {selectedLog !== undefined ? (
+      {drivingData !== undefined ? (
         <button onClick={deleteLog}>Delete Log</button>
       ) : null}
     </>
