@@ -25,7 +25,7 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
           setErrorMessage("Error " + res.statusText + ": " + res.data);
         }
       },
-      (error) => {
+      (error: Error) => {
         setErrorMessage(
           `Error ${error.name}: ${error.message} at ${error.stack}`,
         );
