@@ -1,16 +1,15 @@
 import { z } from "zod";
-import { IdSchema, SourceListSchema } from "./buildingBlocks";
+import { IdSchema, DataSourceListSchema } from "./buildingBlocks";
 
-//An action is a scoring button the scout taps
-// during a match. Each tap adds 1 to a counter
+const minimumMatchePeriods = 1;
 
-export const ScoreActionDefSchema = z.object({
+export const ScoringActionDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
-  objectId: IdSchema,
+  scoringElementId: IdSchema,
   locationId: IdSchema,
-  allowedPhases: z.array(IdSchema).min(1),
-  pointsPerPhase: z.record(z.string(), z.number()),
-  sources: SourceListSchema,
+  allowedMatchPeriod: z.array(IdSchema).min(minimumMatchePeriods),
+  pointsPerMatchPeriod: z.record(z.string(), z.number()),
+  dataSources: DataSourceListSchema,
 });
-export type ScoreActionDef = z.infer<typeof ScoreActionDefSchema>;
+export type ScoringActionDef = z.infer<typeof ScoringActionDefSchema>;

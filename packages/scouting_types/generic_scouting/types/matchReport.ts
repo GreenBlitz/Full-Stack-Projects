@@ -1,120 +1,72 @@
 import { z } from "zod";
-import { IdSchema } from "./seasonConfig";
 import type { SeasonData } from "./seasonConfig";
+import { InputFieldValueSchema } from "./inputFields";
+import { createIssueAdder, IdSchema, legalCharacters } from "./buildingBlocks";
 
-export const FieldValueSchema = z.union([z.number(), z.boolean(), z.string()]);
-export type FieldValue = z.infer<typeof FieldValueSchema>;
+export const EventNameSchema = z.union([
+  z.literal("district1"),
+  z.literal("district2"),
+  z.literal("district3"),
+  z.literal("district4"),
+  z.literal("districtChampionship"),
+  z.literal("worldsArchimedes"),
+  z.literal("worldsCurie"),
+  z.literal("worldsDaly"),
+  z.literal("worldsGalileo"),
+  z.literal("worldsHopper"),
+  z.literal("worldsJohnson"),
+  z.literal("worldsMilstein"),
+  z.literal("worldsNewton"),
+  z.literal("worldsEinstein"),
+]);
+export type EventName = z.infer<typeof EventNameSchema>;
 
-// matchKey is the label that identifies a match (for example "qm12"),
-// while matchOrder is a number derived from it so matches can be sorted chronologically.
-// Use matchKey to group or de-duplicate reports and matchOrder to find a team's most recent matches.
+export const EVENT_CODES = {
+  district1: "isde1",
+  district2: "isde2",
+  district3: "isde3",
+  district4: "isde4",
+  districtChampionship: "iscmp",
+
+  worldsArchimedes: "arc",
+  worldsCurie: "cur",
+  worldsDaly: "dal",
+  worldsGalileo: "gal",
+  worldsHopper: "hop",
+  worldsJohnson: "joh",
+  worldsMilstein: "mil",
+  worldsNewton: "new",
+
+  worldsEinstein: "cmptx",
+} as const satisfies Record<EventName, string>;
+
+export const eventKey = (year: number, name: EventName): string =>
+  `${year}${EVENT_CODES[name]}`;
+
+const eventCodePattern = Object.values(EVENT_CODES).join("|");
+export const EventKeySchema = z
+  .string()
+  .regex(new RegExp(`^\\d+(?:${eventCodePattern})$`));
+export type EventKey = z.infer<typeof EventKeySchema>;
 
 export const MatchReportSchema = z.object({
   season: z.number().int(),
-  eventKey: z.string(),
-  matchKey: z.string().min(1),
+  eventKey: EventKeySchema,
+  matchKey: z
+    .string()
+    .min(1)
+    .regex(
+      legalCharacters,
+      "id must start with a letter and contain only letters, digits and _",
+    ),
   matchOrder: z.number(),
   teamNumber: z.number().int().positive(),
-  source: IdSchema,
-  scouterName: z.string(),
-  counts: z.record(
+  dataSource: IdSchema,
+  scouterName: z.string().optional(),
+  scoringActionCountsByMatchPeriod: z.record(
     z.string(),
     z.record(z.string(), z.number().int().nonnegative()),
   ),
-  fields: z.record(z.string(), FieldValueSchema),
+  inputFieldsRecorded: z.record(z.string(), InputFieldValueSchema),
 });
 export type MatchReport = z.infer<typeof MatchReportSchema>;
-
-export const buildMatchReportSchema = (config: SeasonData) => {
-  const actionsById = new Map(config.actions.map((a) => [a.id, a]));
-  const fieldsById = new Map(config.fields.map((f) => [f.id, f]));
-  const sourceIds = new Set(config.sources.map((s) => s.id));
-
-  return MatchReportSchema.superRefine((report, ctx) => {
-    const issue = (path: (string | number)[], message: string) =>
-      ctx.addIssue({ code: "custom", path, message });
-
-    if (report.season !== config.year)
-      issue(["season"], `expected season ${config.year}, got ${report.season}`);
-    if (!sourceIds.has(report.source))
-      issue(["source"], `unknown source "${report.source}"`);
-
-    for (const [actionId, perPhase] of Object.entries(report.counts)) {
-      const action = actionsById.get(actionId);
-      if (!action) {
-        issue(["counts", actionId], `unknown action "${actionId}"`);
-        continue;
-      }
-      if (!action.sources.includes(report.source)) {
-        issue(
-          ["counts", actionId],
-          `source "${report.source}" does not collect action "${actionId}"`,
-        );
-      }
-      for (const phaseId of Object.keys(perPhase)) {
-        if (!action.allowedPhases.includes(phaseId)) {
-          issue(
-            ["counts", actionId, phaseId],
-            `action "${actionId}" is not allowed in phase "${phaseId}"`,
-          );
-        }
-      }
-    }
-
-    for (const [fieldId, value] of Object.entries(report.fields)) {
-      const field = fieldsById.get(fieldId);
-      if (!field) {
-        issue(["fields", fieldId], `unknown field "${fieldId}"`);
-        continue;
-      }
-      if (!field.sources.includes(report.source)) {
-        issue(
-          ["fields", fieldId],
-          `source "${report.source}" does not collect field "${fieldId}"`,
-        );
-      }
-      switch (field.type) {
-        case "counter":
-          if (
-            typeof value !== "number" ||
-            !Number.isInteger(value) ||
-            value < 0
-          ) {
-            issue(["fields", fieldId], "expected a non-negative integer");
-          }
-          break;
-        case "boolean":
-          if (typeof value !== "boolean")
-            issue(["fields", fieldId], "expected a boolean");
-          break;
-        case "text":
-          if (typeof value !== "string")
-            issue(["fields", fieldId], "expected a string");
-          break;
-        case "enum":
-          if (
-            typeof value !== "string" ||
-            !field.options.some((o) => o.id === value)
-          ) {
-            issue(
-              ["fields", fieldId],
-              `expected one of: ${field.options.map((o) => o.id).join(", ")}`,
-            );
-          }
-          break;
-        case "rating":
-          if (
-            typeof value !== "number" ||
-            value < field.min ||
-            value > field.max
-          ) {
-            issue(
-              ["fields", fieldId],
-              `expected a number between ${field.min} and ${field.max}`,
-            );
-          }
-          break;
-      }
-    }
-  });
-};

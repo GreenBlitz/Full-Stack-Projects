@@ -1,62 +1,82 @@
 import type { MatchReport } from "../types/matchReport";
-import type { Id, SeasonConfig } from "../types/seasonConfig";
-import { SourceId } from "./buildingBlocks";
-import { FieldDef } from "./fields";
-import { ActionFilter, MetricDef } from "./metrics";
-import { ScoreActionDef } from "./scoringAction";
+import type { Id, SeasonConfig } from "./seasonConfig";
+import type { DataSourceId } from "./buildingBlocks";
+import type { InputFieldDef } from "./inputFields";
+import type { MetricDef, ScoringActionFilter } from "./metrics";
+import type { ScoringActionDef } from "./scoringAction";
 
-const passesFilter = (action: ScoreActionDef, filter: ActionFilter): boolean =>
-  (!filter.phases ||
-    action.allowedPhases.some((p) => filter.phases!.includes(p))) &&
-  (!filter.objectIds || filter.objectIds.includes(action.objectId)) &&
-  (!filter.locationIds || filter.locationIds.includes(action.locationId)) &&
+const passesFilter = (
+  action: ScoringActionDef,
+  filter: ScoringActionFilter,
+): boolean =>
+  (!filter.matchPeriods ||
+    action.allowedMatchPeriod.some((period) =>
+      filter.matchPeriods!.includes(period),
+    )) &&
+  (!filter.scoringElementIds ||
+    filter.scoringElementIds.includes(action.scoringElementId)) &&
+  (!filter.scoringLocationIds ||
+    filter.scoringLocationIds.includes(action.locationId)) &&
   (!filter.actionIds || filter.actionIds.includes(action.id));
 
-const phaseAllowed = (phase: Id, filter: ActionFilter): boolean =>
-  !filter.phases || filter.phases.includes(phase);
+const matchPeriodAllowed = (
+  matchPeriod: Id,
+  filter: ScoringActionFilter,
+): boolean =>
+  !filter.matchPeriods || filter.matchPeriods.includes(matchPeriod);
 
 const sourceCollectsAnyMatching = (
   config: SeasonConfig,
-  source: SourceId,
-  filter: ActionFilter,
+  dataSource: DataSourceId,
+  filter: ScoringActionFilter,
 ): boolean =>
-  config.actions.some(
-    (a) => passesFilter(a, filter) && a.sources.includes(source),
+  config.scoringActions.some(
+    (action) =>
+      passesFilter(action, filter) && action.dataSources.includes(dataSource),
   );
 
 /** שדות שנותנים נקודות (בוליאני עם points, או enum) שהמקור אוסף */
 const pointFieldsOf = (
   config: SeasonConfig,
-  source: SourceId,
-  phases?: Id[],
-): FieldDef[] =>
-  config.fields.filter(
-    (f) =>
-      f.sources.includes(source) &&
-      (f.type === "enum" || (f.type === "boolean" && (f.points ?? 0) !== 0)) &&
-      (!phases || (f.phase !== undefined && phases.includes(f.phase))),
+  dataSource: DataSourceId,
+  matchPeriods?: Id[],
+): InputFieldDef[] =>
+  config.inputFields.filter(
+    (field) =>
+      field.dataSources.includes(dataSource) &&
+      (field.type === "enum" ||
+        (field.type === "boolean" && (field.pointsWorth ?? 0) !== 0)) &&
+      (!matchPeriods ||
+        !field.matchPeriods ||
+        field.matchPeriods.some((period) => matchPeriods.includes(period))),
   );
 
-const fieldValuePoints = (field: FieldDef, value: unknown): number => {
-  if (field.type === "boolean") return value === true ? (field.points ?? 0) : 0;
+const fieldValuePoints = (field: InputFieldDef, value: unknown): number => {
+  if (field.type === "boolean")
+    return value === true ? (field.pointsWorth ?? 0) : 0;
   if (field.type === "enum")
-    return field.options.find((o) => o.id === value)?.points ?? 0;
+    return field.options.find((option) => option.id === value)?.points ?? 0;
   return 0;
 };
 
 export const countOf = (
   config: SeasonConfig,
   report: MatchReport,
-  filter: ActionFilter = {},
+  filter: ScoringActionFilter = {},
 ): number =>
-  config.actions
-    .filter((a) => passesFilter(a, filter))
-    .reduce((sum, a) => {
-      const perPhase = report.counts[a.id] ?? {};
+  config.scoringActions
+    .filter(
+      (action) =>
+        action.dataSources.includes(report.dataSource) &&
+        passesFilter(action, filter),
+    )
+    .reduce((sum, action) => {
+      const perMatchPeriod =
+        report.scoringActionCountsByMatchPeriod[action.id] ?? {};
       return (
         sum +
-        Object.entries(perPhase)
-          .filter(([phase]) => phaseAllowed(phase, filter))
+        Object.entries(perMatchPeriod)
+          .filter(([period]) => matchPeriodAllowed(period, filter))
           .reduce((s, [, n]) => s + n, 0)
       );
     }, 0);
@@ -64,23 +84,32 @@ export const countOf = (
 export const pointsOf = (
   config: SeasonConfig,
   report: MatchReport,
-  filter: ActionFilter = {},
+  filter: ScoringActionFilter = {},
 ): number =>
-  config.actions
-    .filter((a) => passesFilter(a, filter))
-    .reduce((sum, a) => {
-      const perPhase = report.counts[a.id] ?? {};
+  config.scoringActions
+    .filter(
+      (action) =>
+        action.dataSources.includes(report.dataSource) &&
+        passesFilter(action, filter),
+    )
+    .reduce((sum, action) => {
+      const perMatchPeriod =
+        report.scoringActionCountsByMatchPeriod[action.id] ?? {};
       return (
         sum +
-        Object.entries(perPhase)
-          .filter(([phase]) => phaseAllowed(phase, filter))
-          .reduce((s, [phase, n]) => s + n * (a.pointsPerPhase[phase] ?? 0), 0)
+        Object.entries(perMatchPeriod)
+          .filter(([period]) => matchPeriodAllowed(period, filter))
+          .reduce(
+            (s, [period, n]) =>
+              s + n * (action.pointsPerMatchPeriod[period] ?? 0),
+            0,
+          )
       );
     }, 0);
 
 export interface FieldPointsOptions {
-  fieldIds?: Id[];
-  phases?: Id[];
+  inputFieldIds?: Id[];
+  matchPeriods?: Id[];
 }
 
 export const fieldPointsOf = (
@@ -88,14 +117,23 @@ export const fieldPointsOf = (
   report: MatchReport,
   options: FieldPointsOptions = {},
 ): number =>
-  config.fields
+  config.inputFields
     .filter(
-      (f) =>
-        (!options.fieldIds || options.fieldIds.includes(f.id)) &&
-        (!options.phases ||
-          (f.phase !== undefined && options.phases.includes(f.phase))),
+      (field) =>
+        field.dataSources.includes(report.dataSource) &&
+        (!options.inputFieldIds || options.inputFieldIds.includes(field.id)) &&
+        (!options.matchPeriods ||
+          !field.matchPeriods ||
+          field.matchPeriods.some((period) =>
+            options.matchPeriods!.includes(period),
+          )),
     )
-    .reduce((sum, f) => sum + fieldValuePoints(f, report.fields[f.id]), 0);
+    .reduce(
+      (sum, field) =>
+        sum +
+        fieldValuePoints(field, report.inputFieldsRecorded[field.id]),
+      0,
+    );
 
 export const totalPoints = (
   config: SeasonConfig,
@@ -107,47 +145,69 @@ export const computeMetric = (
   metric: MetricDef,
   report: MatchReport,
 ): number | undefined => {
-  if (metric.sources && !metric.sources.includes(report.source))
+  if (metric.dataSources && !metric.dataSources.includes(report.dataSource))
     return undefined;
 
   switch (metric.kind) {
     case "points": {
       const hasActions = sourceCollectsAnyMatching(
         config,
-        report.source,
+        report.dataSource,
         metric.filter,
       );
       const hasFields =
         !!metric.includeFields &&
-        pointFieldsOf(config, report.source, metric.filter.phases).length > 0;
+        pointFieldsOf(
+          config,
+          report.dataSource,
+          metric.filter.matchPeriods,
+        ).length > 0;
       if (!hasActions && !hasFields) return undefined;
       const fromActions = pointsOf(config, report, metric.filter);
       const fromFields = metric.includeFields
-        ? fieldPointsOf(config, report, { phases: metric.filter.phases })
+        ? fieldPointsOf(config, report, {
+            matchPeriods: metric.filter.matchPeriods,
+          })
         : 0;
       return fromActions + fromFields;
     }
 
     case "count":
-      return sourceCollectsAnyMatching(config, report.source, metric.filter)
+      return sourceCollectsAnyMatching(
+        config,
+        report.dataSource,
+        metric.filter,
+      )
         ? countOf(config, report, metric.filter)
         : undefined;
 
     case "fieldRate": {
-      const value = report.fields[metric.fieldId];
+      const field = config.inputFields.find(
+        (inputField) => inputField.id === metric.fieldId,
+      );
+      if (!field || !field.dataSources.includes(report.dataSource))
+        return undefined;
+      const value = report.inputFieldsRecorded[metric.fieldId];
       return typeof value === "boolean" ? (value ? 1 : 0) : undefined;
     }
 
-    case "fieldPoints": {
-      const field = config.fields.find((f) => f.id === metric.fieldId);
-      const value = report.fields[metric.fieldId];
-      return field && value !== undefined
-        ? fieldValuePoints(field, value)
-        : undefined;
+    case "averageOverTime": {
+      const field = config.inputFields.find(
+        (inputField) => inputField.id === metric.fieldId,
+      );
+      const value = report.inputFieldsRecorded[metric.fieldId];
+      if (!field || !field.dataSources.includes(report.dataSource))
+        return undefined;
+      return value !== undefined ? fieldValuePoints(field, value) : undefined;
     }
 
     case "fieldAverage": {
-      const value = report.fields[metric.fieldId];
+      const field = config.inputFields.find(
+        (inputField) => inputField.id === metric.fieldId,
+      );
+      if (!field || !field.dataSources.includes(report.dataSource))
+        return undefined;
+      const value = report.inputFieldsRecorded[metric.fieldId];
       return typeof value === "number" ? value : undefined;
     }
 

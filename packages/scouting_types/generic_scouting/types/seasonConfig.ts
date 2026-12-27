@@ -1,19 +1,17 @@
 import { z } from "zod";
 import type { MatchReport } from "./matchReport";
-import { Id } from "@hello-pangea/dnd";
+import type { Id } from "./buildingBlocks";
 import {
   IdSchema,
   DataSourceDefSchema,
-  PhaseDefSchema,
-  GameObjectDefSchema,
-  LocationDefSchema,
-  SourceListSchema,
+  MatchPeriodDefSchema,
+  ScoringElementDefSchema,
+  ScoringLocationDefSchema,
   IdListSchema,
 } from "./buildingBlocks";
-import { ScoreActionDefSchema } from "./scoringAction";
-import { FieldDefSchema } from "./fields";
-import { BeeAScoutMappingSchema } from "./BeeAScout";
-import { ActionFilter, MetricDefSchema } from "./metrics";
+import { ScoringActionDefSchema } from "./scoringAction";
+import { inputFieldDefSchema } from "./inputFields";
+import { MetricDefSchema, type ScoringActionFilter } from "./metrics";
 
 // ───────────────────────── הקונפיג של עונה ─────────────────────────
 
@@ -25,14 +23,13 @@ import { ActionFilter, MetricDefSchema } from "./metrics";
 export const SeasonDataSchema = z
   .object({
     year: z.number().int(),
-    sources: z.array(DataSourceDefSchema).min(1),
-    phases: z.array(PhaseDefSchema).min(1),
-    gameObjects: z.array(GameObjectDefSchema),
-    locations: z.array(LocationDefSchema),
-    actions: z.array(ScoreActionDefSchema),
-    fields: z.array(FieldDefSchema),
+    dataSources: z.array(DataSourceDefSchema).min(1),
+    matchPeriods: z.array(MatchPeriodDefSchema).min(1),
+    scoringElements: z.array(ScoringElementDefSchema),
+    scoringLocations: z.array(ScoringLocationDefSchema),
+    scoringActions: z.array(ScoringActionDefSchema),
+    inputFields: z.array(inputFieldDefSchema),
     metrics: z.array(MetricDefSchema),
-    beeAScout: BeeAScoutMappingSchema,
   })
   .superRefine((cfg, ctx) => {
     //this is just error handling to find were the input is bad
@@ -48,20 +45,26 @@ export const SeasonDataSchema = z
         seen.add(item.id);
       });
     };
-    uniqueIds("sources", cfg.sources);
-    uniqueIds("phases", cfg.phases);
-    uniqueIds("gameObjects", cfg.gameObjects);
-    uniqueIds("locations", cfg.locations);
-    uniqueIds("actions", cfg.actions);
-    uniqueIds("fields", cfg.fields);
+    uniqueIds("dataSources", cfg.dataSources);
+    uniqueIds("matchPeriods", cfg.matchPeriods);
+    uniqueIds("scoringElements", cfg.scoringElements);
+    uniqueIds("scoringLocations", cfg.scoringLocations);
+    uniqueIds("scoringActions", cfg.scoringActions);
+    uniqueIds("inputFields", cfg.inputFields);
     uniqueIds("metrics", cfg.metrics);
 
-    const sourceIds = new Set(cfg.sources.map((s) => s.id));
-    const phaseIds = new Set(cfg.phases.map((p) => p.id));
-    const objectIds = new Set(cfg.gameObjects.map((o) => o.id));
-    const locationIds = new Set(cfg.locations.map((l) => l.id));
-    const actionIds = new Set(cfg.actions.map((a) => a.id));
-    const fieldsById = new Map(cfg.fields.map((f) => [f.id, f]));
+    const dataSourceIds = new Set(cfg.dataSources.map((source) => source.id));
+    const matchPeriodIds = new Set(cfg.matchPeriods.map((period) => period.id));
+    const scoringElementIds = new Set(
+      cfg.scoringElements.map((element) => element.id),
+    );
+    const scoringLocationIds = new Set(
+      cfg.scoringLocations.map((location) => location.id),
+    );
+    const actionIds = new Set(cfg.scoringActions.map((action) => action.id));
+    const inputFieldsById = new Map(
+      cfg.inputFields.map((field) => [field.id, field]),
+    );
 
     const checkRefs = (
       path: (string | number)[],
@@ -73,105 +76,138 @@ export const SeasonDataSchema = z
         if (!known.has(id)) issue([...path, i], `unknown ${what} "${id}"`);
       });
 
-    const checkFilter = (path: (string | number)[], filter: ActionFilter) => {
-      checkRefs([...path, "phases"], "phase", filter.phases, phaseIds);
-      checkRefs([...path, "objectIds"], "object", filter.objectIds, objectIds);
+    const checkFilter = (
+      path: (string | number)[],
+      filter: ScoringActionFilter,
+    ) => {
       checkRefs(
-        [...path, "locationIds"],
-        "location",
-        filter.locationIds,
-        locationIds,
+        [...path, "matchPeriods"],
+        "match period",
+        filter.matchPeriods,
+        matchPeriodIds,
       );
-      checkRefs([...path, "actionIds"], "action", filter.actionIds, actionIds);
+      checkRefs(
+        [...path, "scoringElementIds"],
+        "scoring element",
+        filter.scoringElementIds,
+        scoringElementIds,
+      );
+      checkRefs(
+        [...path, "scoringLocationIds"],
+        "scoring location",
+        filter.scoringLocationIds,
+        scoringLocationIds,
+      );
+      checkRefs(
+        [...path, "actionIds"],
+        "scoring action",
+        filter.actionIds,
+        actionIds,
+      );
     };
 
-    // actions
-    cfg.actions.forEach((a, i) => {
-      if (!objectIds.has(a.objectId))
-        issue(["actions", i, "objectId"], `unknown object "${a.objectId}"`);
-      if (!locationIds.has(a.locationId))
+    cfg.scoringActions.forEach((action, i) => {
+      if (!scoringElementIds.has(action.scoringElementId))
         issue(
-          ["actions", i, "locationId"],
-          `unknown location "${a.locationId}"`,
+          ["scoringActions", i, "scoringElementId"],
+          `unknown scoring element "${action.scoringElementId}"`,
         );
-      checkRefs(["actions", i, "phases"], "phase", a.allowedPhases, phaseIds);
-      checkRefs(["actions", i, "sources"], "source", a.sources, sourceIds);
-      for (const phase of a.allowedPhases) {
-        if (a.pointsPerPhase[phase] === undefined)
+      if (!scoringLocationIds.has(action.locationId))
+        issue(
+          ["scoringActions", i, "locationId"],
+          `unknown scoring location "${action.locationId}"`,
+        );
+      checkRefs(
+        ["scoringActions", i, "allowedMatchPeriod"],
+        "match period",
+        action.allowedMatchPeriod,
+        matchPeriodIds,
+      );
+      checkRefs(
+        ["scoringActions", i, "dataSources"],
+        "data source",
+        action.dataSources,
+        dataSourceIds,
+      );
+      for (const period of action.allowedMatchPeriod) {
+        if (action.pointsPerMatchPeriod[period] === undefined)
           issue(
-            ["actions", i, "points"],
-            `missing points for phase "${phase}"`,
+            ["scoringActions", i, "pointsPerMatchPeriod"],
+            `missing points for match period "${period}"`,
           );
       }
-      for (const phase of Object.keys(a.pointsPerPhase)) {
-        if (!a.allowedPhases.includes(phase)) {
+      for (const period of Object.keys(action.pointsPerMatchPeriod)) {
+        if (!action.allowedMatchPeriod.includes(period)) {
           issue(
-            ["actions", i, "points"],
-            `has points for phase "${phase}" which is not in the action's phases`,
+            ["scoringActions", i, "pointsPerMatchPeriod"],
+            `has points for match period "${period}" which is not allowed by the action`,
           );
         }
       }
     });
 
-    // fields
-    cfg.fields.forEach((f, i) => {
-      checkRefs(["fields", i, "sources"], "source", f.sources, sourceIds);
-      if (f.phase !== undefined && !phaseIds.has(f.phase))
-        issue(["fields", i, "phase"], `unknown phase "${f.phase}"`);
-      if (f.type === "rating" && f.min >= f.max)
-        issue(["fields", i], "rating min must be smaller than max");
-      if (f.type === "enum") {
+    cfg.inputFields.forEach((field, i) => {
+      checkRefs(
+        ["inputFields", i, "dataSources"],
+        "data source",
+        field.dataSources,
+        dataSourceIds,
+      );
+      checkRefs(
+        ["inputFields", i, "matchPeriods"],
+        "match period",
+        field.matchPeriods,
+        matchPeriodIds,
+      );
+      if (field.type === "rating" && field.min >= field.max)
+        issue(["inputFields", i], "rating min must be smaller than max");
+      if (field.type === "enum") {
         const seen = new Set<string>();
-        f.options.forEach((o, j) => {
-          if (seen.has(o.id))
+        field.options.forEach((option, j) => {
+          if (seen.has(option.id))
             issue(
-              ["fields", i, "options", j, "id"],
-              `duplicate option id "${o.id}"`,
+              ["inputFields", i, "options", j, "id"],
+              `duplicate option id "${option.id}"`,
             );
-          seen.add(o.id);
+          seen.add(option.id);
         });
       }
     });
 
-    // metrics
-    cfg.metrics.forEach((m, i) => {
-      checkRefs(["metrics", i, "sources"], "source", m.sources, sourceIds);
-      if (m.kind === "points" || m.kind === "count")
-        checkFilter(["metrics", i, "filter"], m.filter);
+    cfg.metrics.forEach((metric, i) => {
+      checkRefs(
+        ["metrics", i, "dataSources"],
+        "data source",
+        metric.dataSources,
+        dataSourceIds,
+      );
+      if (metric.kind === "points" || metric.kind === "count")
+        checkFilter(["metrics", i, "filter"], metric.filter);
       if (
-        m.kind === "fieldRate" ||
-        m.kind === "fieldPoints" ||
-        m.kind === "fieldAverage"
+        metric.kind === "fieldRate" ||
+        metric.kind === "averageOverTime" ||
+        metric.kind === "fieldAverage"
       ) {
-        const field = fieldsById.get(m.fieldId);
+        const field = inputFieldsById.get(metric.fieldId);
         if (!field) {
-          issue(["metrics", i, "fieldId"], `unknown field "${m.fieldId}"`);
+          issue(
+            ["metrics", i, "fieldId"],
+            `unknown input field "${metric.fieldId}"`,
+          );
           return;
         }
         const allowed =
-          m.kind === "fieldRate"
+          metric.kind === "fieldRate"
             ? ["boolean"]
-            : m.kind === "fieldPoints"
+            : metric.kind === "averageOverTime"
               ? ["boolean", "enum"]
               : ["counter", "rating"];
         if (!allowed.includes(field.type)) {
           issue(
             ["metrics", i, "fieldId"],
-            `kind "${m.kind}" needs a field of type ${allowed.join("/")}, but "${field.id}" is ${field.type}`,
+            `kind "${metric.kind}" needs a field of type ${allowed.join("/")}, but "${field.id}" is ${field.type}`,
           );
         }
-      }
-    });
-
-    Object.entries(cfg.beeAScout.columnMap).forEach(([column, target]) => {
-      const path = ["beeAScout", "columnMap", column];
-      if (target.kind === "count") {
-        if (!actionIds.has(target.actionId))
-          issue(path, `unknown action "${target.actionId}"`);
-        if (!phaseIds.has(target.phaseId))
-          issue(path, `unknown phase "${target.phaseId}"`);
-      } else if (!fieldsById.has(target.fieldId)) {
-        issue(path, `unknown field "${target.fieldId}"`);
       }
     });
   });
@@ -186,4 +222,5 @@ export type CustomMetricFn = (
 export type SeasonConfig = SeasonData & {
   customMetrics?: Record<Id, CustomMetricFn>;
 };
-export { IdSchema, Id };
+export { IdSchema };
+export type { Id };

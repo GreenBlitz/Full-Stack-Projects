@@ -1,13 +1,13 @@
 import type { MatchReport } from "../types/matchReport";
 import type { Id, SeasonConfig } from "../types/seasonConfig";
-import type { SourceId } from "../types/buildingBlocks";
+import type { DataSourceId } from "../types/buildingBlocks";
 import type { Weighting } from "../types/weighting";
-import { MetricDef } from "./metrics";
+import type { MetricDef } from "./metrics";
 import { computeMetric } from "./compute";
 
 export interface AggregateResult {
   value?: number;
-  bySource: Record<SourceId, number | undefined>;
+  bySource: Record<DataSourceId, number | undefined>;
 }
 
 const byMatchOrder = (a: MatchReport, b: MatchReport): number =>
@@ -35,28 +35,34 @@ export const aggregate = (
   metric: MetricDef,
   weighting: Weighting,
 ): AggregateResult => {
-  const sources = metric.sources ?? config.sources.map((s) => s.id);
+  const dataSources =
+    metric.dataSources ?? config.dataSources.map((source) => source.id);
   const sorted = [...reports].sort(byMatchOrder);
-  const bySource: Record<SourceId, number | undefined> = {};
+  const bySource: Record<DataSourceId, number | undefined> = {};
 
-  for (const source of sources) {
+  for (const dataSource of dataSources) {
     const values = sorted
-      .filter((r) => r.source === source)
+      .filter((report) => report.dataSource === dataSource)
       .map((r) => computeMetric(config, metric, r))
       .filter((v): v is number => v !== undefined);
-    bySource[source] = recencyWeightedMean(values, weighting.recency);
+    bySource[dataSource] = recencyWeightedMean(values, weighting.recency);
   }
 
-  const present = sources.filter((s) => bySource[s] !== undefined);
+  const present = dataSources.filter(
+    (dataSource) => bySource[dataSource] !== undefined,
+  );
   const totalWeight = present.reduce(
-    (sum, s) => sum + (weighting.sourceWeights[s] ?? 0),
+    (sum, dataSource) => sum + (weighting.sourceWeights[dataSource] ?? 0),
     0,
   );
   const value =
     totalWeight === 0
       ? undefined
       : present.reduce(
-          (sum, s) => sum + bySource[s]! * (weighting.sourceWeights[s] ?? 0),
+          (sum, dataSource) =>
+            sum +
+            bySource[dataSource]! *
+              (weighting.sourceWeights[dataSource] ?? 0),
           0,
         ) / totalWeight;
 

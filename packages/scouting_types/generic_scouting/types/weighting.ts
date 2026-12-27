@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IdSchema } from "./seasonConfig";
+import { IdSchema } from "./buildingBlocks";
 import type { SeasonData } from "./seasonConfig";
 
 export const WeightingSchema = z.object({
@@ -12,7 +12,7 @@ export type Weighting = z.infer<typeof WeightingSchema>;
 export const defaultWeighting = (config: SeasonData): Weighting => ({
   recency: 0,
   sourceWeights: Object.fromEntries(
-    config.sources.map((s) => [s.id, s.defaultWeight]),
+    config.dataSources.map((source) => [source.id, source.defaultWeight]),
   ),
 });
 
