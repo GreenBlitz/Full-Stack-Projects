@@ -12,7 +12,7 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
   setErrorMessage,
 }: LogDeleterProps) => {
   const deleteLog = () => {
-    if (drivingData === undefined) {
+    if (!drivingData) {
       alert("add a log before you try to delete one");
       return;
     }
