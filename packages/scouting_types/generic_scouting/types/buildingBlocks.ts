@@ -1,9 +1,5 @@
 import { z } from "zod";
 
-export const createIssueAdder =
-  (context: z.RefinementCtx) => (path: (string | number)[], message: string) =>
-    context.addIssue({ code: "custom", path, message });
-
 export const legalCharacters = /[a-zA-Z][a-zA-Z0-9_]*$/;
 export const IdSchema = z
   .string()
@@ -14,22 +10,22 @@ export const IdSchema = z
 export type Id = z.infer<typeof IdSchema>;
 export type DataSourceId = Id;
 
-export const IdListSchema = z.array(IdSchema);
-export const DataSourceListSchema = z
+export const idListSchema = z.array(IdSchema);
+export const dataSourceListSchema = z
   .array(IdSchema)
   .min(1, "must list at least one source");
 
-export const MatchPeriodDefSchema = z.object({
+export const matchPeriodDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
 });
-export type MatchPeriodDef = z.infer<typeof MatchPeriodDefSchema>;
+export type MatchPeriodDef = z.infer<typeof matchPeriodDefSchema>;
 
-export const ScoringElementDefSchema = z.object({
+export const scoringElementDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
 });
-export type ScoringElementDef = z.infer<typeof ScoringElementDefSchema>;
+export type ScoringElementDef = z.infer<typeof scoringElementDefSchema>;
 
 export const ScoringLocationDefSchema = z.object({
   id: IdSchema,

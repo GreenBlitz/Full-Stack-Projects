@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { IdSchema, IdListSchema } from "./buildingBlocks";
+import { IdSchema, idListSchema } from "./buildingBlocks";
 
 export const actionFilterSchema = z.object({
-  phases: IdListSchema.optional(),
-  objectIds: IdListSchema.optional(),
-  scoringLocationIds: IdListSchema.optional(),
-  actionIds: IdListSchema.optional(),
+  phases: idListSchema.optional(),
+  objectIds: idListSchema.optional(),
+  scoringLocationIds: idListSchema.optional(),
+  actionIds: idListSchema.optional(),
 });
 export type ScoringActionFilter = z.infer<typeof actionFilterSchema>;
 
@@ -13,7 +13,7 @@ const metricBase = {
   id: IdSchema,
   label: z.string(),
   higherIsBetter: z.boolean(),
-  dataSources: IdListSchema.optional(),
+  dataSources: idListSchema.optional(),
 };
 
 export const pointsFromScoringActionsMetricSchema = z.object({
@@ -62,7 +62,6 @@ export const MetricDefSchema = z.discriminatedUnion("kind", [
   countMetricSchema,
   averageFromInputFieldMetricSchema,
   pointsFromFieldInputsMetricSchema,
-  averageFromInputFieldMetricSchema,
   customMetricSchema,
 ]);
 export type MetricDef = z.infer<typeof MetricDefSchema>;

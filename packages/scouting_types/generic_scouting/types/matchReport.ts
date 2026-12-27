@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { InputFieldValueSchema } from "./inputFields";
+import { inputFieldValueSchema } from "./inputFields";
 import { createIssueAdder, IdSchema, legalCharacters } from "./buildingBlocks";
 
 export const EventNameSchema = z.union([
@@ -66,6 +66,6 @@ export const MatchReportSchema = z.object({
     z.string(),
     z.record(z.string(), z.number().int().nonnegative()),
   ),
-  inputFieldsRecorded: z.record(z.string(), InputFieldValueSchema),
+  inputFieldsRecorded: z.record(z.string(), inputFieldValueSchema),
 });
 export type MatchReport = z.infer<typeof MatchReportSchema>;
