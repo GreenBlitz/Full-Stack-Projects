@@ -1,0 +1,46 @@
+import axios from "axios";
+import { SERVER_URL } from "../../App";
+import type { DrivingData } from "@repo/drivers-types";
+
+export interface LogDeleterProps {
+  drivingData: DrivingData | undefined;
+  setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
+}
+
+export const LogDeleter: React.FC<LogDeleterProps> = ({
+  drivingData,
+  setErrorMessage,
+}) => {
+  const deleteLog = () => {
+    if (!drivingData) {
+      alert("add a log before you try to delete one");
+      return;
+    }
+    const confirmed = confirm("are you sure you want to delete the log?");
+    if (!confirmed) return;
+    axios.delete(`${SERVER_URL}/logs/${drivingData.log.name}`).then(
+      (res) => {
+        res.data.error
+          ? setErrorMessage("Error " + res.statusText + ": " + res.data)
+          : alert(res.data.message);
+      },
+      (error: Error) => {
+        const errorMessage = `Error ${error.name}: ${error.message} at ${error.stack}`;
+        setErrorMessage(errorMessage);
+        console.log(errorMessage);
+      },
+    );
+  };
+  return (
+    <>
+      {drivingData && (
+        <button
+          onClick={deleteLog}
+          className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
+        >
+          Delete Log
+        </button>
+      )}
+    </>
+  );
+};
