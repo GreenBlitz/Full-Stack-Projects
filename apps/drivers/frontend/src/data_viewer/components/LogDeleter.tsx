@@ -35,14 +35,14 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
   };
   return (
     <>
-      {drivingData !== undefined ? (
+      {drivingData !== undefined && (
         <button
           onClick={deleteLog}
           className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
         >
           Delete Log
         </button>
-      ) : null}
+      )}
     </>
   );
 };
