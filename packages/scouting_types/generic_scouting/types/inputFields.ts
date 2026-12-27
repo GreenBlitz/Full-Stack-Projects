@@ -5,58 +5,62 @@ const inputFieldBase = {
   id: IdSchema,
   label: z.string(),
   dataSources: DataSourceListSchema,
-  gamePhase: IdSchema.optional(),
+  matchPeriods: IdSchema.optional(),
 };
 
-export const inputCounterFieldSchema = z.object({
+export const counterInputFieldSchema = z.object({
   ...inputFieldBase,
   type: z.literal("counter"),
 });
-export type inputCounterField = z.infer<typeof inputCounterFieldSchema>;
+export type CounterInputField = z.infer<typeof counterInputFieldSchema>;
 
-export const inputBooleanFieldSchema = z.object({
+export const booleanInputFieldSchema = z.object({
   ...inputFieldBase,
   type: z.literal("boolean"),
   pointsWorth: z.number().optional(),
 });
-export type inputBooleanField = z.infer<typeof inputBooleanFieldSchema>;
+export type BooleanInputField = z.infer<typeof booleanInputFieldSchema>;
 
-export const inputTextFieldSchema = z.object({
+export const textInputFieldSchema = z.object({
   ...inputFieldBase,
   type: z.literal("text"),
 });
-export type inputTextField = z.infer<typeof inputTextFieldSchema>;
+export type TextInputField = z.infer<typeof textInputFieldSchema>;
 
-export const inputEnumOptionSchema = z.object({
+export const enumOptionSchema = z.object({
   id: IdSchema,
   label: z.string(),
   points: z.number(),
 });
-export type inputEnumOption = z.infer<typeof inputEnumOptionSchema>;
+export type EnumOption = z.infer<typeof enumOptionSchema>;
 
-export const inputEnumFieldSchema = z.object({
+export const enumInputFieldSchema = z.object({
   ...inputFieldBase,
   type: z.literal("enum"),
-  options: z.array(inputEnumOptionSchema).min(1),
+  options: z.array(enumOptionSchema).min(1),
 });
-export type inputEnumField = z.infer<typeof inputEnumFieldSchema>;
+export type EnumInputField = z.infer<typeof enumInputFieldSchema>;
 
-export const inputScaleRatingFieldSchema = z.object({
+export const scaleRatingInputFieldSchema = z.object({
   ...inputFieldBase,
   type: z.literal("rating"),
   min: z.number(),
   max: z.number(),
 });
-export type inputScaleRatingField = z.infer<typeof inputScaleRatingFieldSchema>;
+export type ScaleRatingInputField = z.infer<typeof scaleRatingInputFieldSchema>;
 
 export const inputFieldDefSchema = z.discriminatedUnion("type", [
-  inputCounterFieldSchema,
-  inputBooleanFieldSchema,
-  inputTextFieldSchema,
-  inputEnumFieldSchema,
-  inputScaleRatingFieldSchema,
+  counterInputFieldSchema,
+  booleanInputFieldSchema,
+  textInputFieldSchema,
+  enumInputFieldSchema,
+  scaleRatingInputFieldSchema,
 ]);
 
-export type inputFieldDef = z.infer<typeof inputFieldDefSchema>;
-export const FieldValueSchema = z.union([z.number(), z.boolean(), z.string()]);
-export type FieldValue = z.infer<typeof FieldValueSchema>;
+export type InputFieldDef = z.infer<typeof inputFieldDefSchema>;
+export const InputFieldValueSchema = z.union([
+  z.number(),
+  z.boolean(),
+  z.string(),
+]);
+export type InputFieldValue = z.infer<typeof InputFieldValueSchema>;

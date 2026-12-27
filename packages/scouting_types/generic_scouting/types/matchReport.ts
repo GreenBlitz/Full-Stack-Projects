@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { SeasonData } from "./seasonConfig";
-import { FieldValueSchema } from "./inputFields";
+import { InputFieldValueSchema } from "./inputFields";
 import { createIssueAdder, IdSchema, legalCharacters } from "./buildingBlocks";
 
 export const EventNameSchema = z.union([
@@ -43,9 +43,15 @@ export const EVENT_CODES = {
 export const eventKey = (year: number, name: EventName): string =>
   `${year}${EVENT_CODES[name]}`;
 
+const eventCodePattern = Object.values(EVENT_CODES).join("|");
+export const EventKeySchema = z
+  .string()
+  .regex(new RegExp(`^\\d+(?:${eventCodePattern})$`));
+export type EventKey = z.infer<typeof EventKeySchema>;
+
 export const MatchReportSchema = z.object({
   season: z.number().int(),
-  eventKey: eventKey,
+  eventKey: EventKeySchema,
   matchKey: z
     .string()
     .min(1)
@@ -57,10 +63,10 @@ export const MatchReportSchema = z.object({
   teamNumber: z.number().int().positive(),
   dataSource: IdSchema,
   scouterName: z.string().optional(),
-  scoringActionCountsByPhase: z.record(
+  scoringActionCountsByMatchPeriod: z.record(
     z.string(),
     z.record(z.string(), z.number().int().nonnegative()),
   ),
-  fields: z.record(z.string(), FieldValueSchema),
+  inputFieldsRecorded: z.record(z.string(), InputFieldValueSchema),
 });
 export type MatchReport = z.infer<typeof MatchReportSchema>;

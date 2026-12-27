@@ -7,7 +7,7 @@ export const ActionFilterSchema = z.object({
   scoringLocationIds: IdListSchema.optional(),
   actionIds: IdListSchema.optional(),
 });
-export type scoringActionFilter = z.infer<typeof ActionFilterSchema>;
+export type ScoringActionFilter = z.infer<typeof ActionFilterSchema>;
 
 const metricBase = {
   id: IdSchema,
