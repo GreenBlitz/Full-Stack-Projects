@@ -12,7 +12,7 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
   setErrorMessage,
 }) => {
   const deleteLog = () => {
-    if (drivingData === undefined) {
+    if (!drivingData) {
       alert("add a log before you try to delete one");
       return;
     }
@@ -33,14 +33,14 @@ export const LogDeleter: React.FC<LogDeleterProps> = ({
   };
   return (
     <>
-      {drivingData !== undefined ? (
+      {drivingData && (
         <button
           onClick={deleteLog}
           className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
         >
           Delete Log
         </button>
-      ) : null}
+      )}
     </>
   );
 };
