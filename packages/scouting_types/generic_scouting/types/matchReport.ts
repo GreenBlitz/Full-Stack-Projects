@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { SeasonData } from "./seasonConfig";
 import { InputFieldValueSchema } from "./inputFields";
 import { createIssueAdder, IdSchema, legalCharacters } from "./buildingBlocks";
 
