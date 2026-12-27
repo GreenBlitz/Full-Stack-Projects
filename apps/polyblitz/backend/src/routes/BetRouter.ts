@@ -93,11 +93,18 @@ BetRouter.post("/bets/:id/wagers", async (req, res) => {
   try {
     const bet = await GetBetCollection().findOne({ id: betId });
     const user = await GetUserCollection().findOne({ id: userID });
-
     if (!bet) {
       res.status(StatusCodes.NOT_FOUND).json({ message: "bet not found" });
       return;
     }
+
+    if (Date.now() >= bet.closesAt) {
+      res.status(StatusCodes.CONFLICT).json({
+        message: "Bet has expired",
+      });
+      return;
+    }
+
     if (!user) {
       res.status(StatusCodes.NOT_FOUND).json({ message: "user not found" });
       return;

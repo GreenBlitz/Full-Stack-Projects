@@ -44,33 +44,34 @@ async function BetOnAnOption(
 export function BetsPage({ bets, user }: BetProps) {
   const optionOnePrice = 30;
   const optionTwoPrice = 30;
-
   return (
     <div>
-      {bets.map((bet) => (
-        <div key={bet.id}>
-          <BetCard {...bet} />
+      {bets
+        .filter((bet) => bet.closesAt > Date.now())
+        .map((bet) => (
+          <div key={bet.id}>
+            <BetCard {...bet} />
 
-          {bet.isPending && (
-            <>
-              <button
-                onClick={() =>
-                  BetOnAnOption(user, bet.id, optionOnePrice, "optionOne")
-                }
-              >
-                bet on {bet.optionOne.title} ${optionOnePrice}
-              </button>
-              <button
-                onClick={() =>
-                  BetOnAnOption(user, bet.id, optionTwoPrice, "optionTwo")
-                }
-              >
-                bet on {bet.optionTwo.title} ${optionTwoPrice}
-              </button>
-            </>
-          )}
-        </div>
-      ))}
+            {bet.isPending && (
+              <>
+                <button
+                  onClick={() =>
+                    BetOnAnOption(user, bet.id, optionOnePrice, "optionOne")
+                  }
+                >
+                  bet on {bet.optionOne.title} ${optionOnePrice}
+                </button>
+                <button
+                  onClick={() =>
+                    BetOnAnOption(user, bet.id, optionTwoPrice, "optionTwo")
+                  }
+                >
+                  bet on {bet.optionTwo.title} ${optionTwoPrice}
+                </button>
+              </>
+            )}
+          </div>
+        ))}
     </div>
   );
 }
