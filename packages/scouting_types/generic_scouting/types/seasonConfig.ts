@@ -5,7 +5,6 @@ import {
   matchPeriodDefSchema,
   scoringElementDefSchema,
   ScoringLocationDefSchema,
-  createIssueAdder,
   type Id,
 } from "./buildingBlocks";
 import { ScoringActionDefSchema } from "./scoringAction";
@@ -13,6 +12,7 @@ import { inputFieldDefSchema } from "./inputFields";
 import { BeeAScoutMappingSchema } from "./BeeAScout";
 import type { ScoringActionFilter } from "./metrics";
 import { MetricDefSchema } from "./metrics";
+import { createIssueAdder } from "@repo/type-utils";
 
 export const SeasonDataSchema = z
   .object({

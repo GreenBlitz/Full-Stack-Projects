@@ -39,19 +39,3 @@ export const DataSourceDefSchema = z.object({
   defaultWeight: z.number().min(0),
 });
 export type DataSourceDef = z.infer<typeof DataSourceDefSchema>;
-
-export const createIssueAdder =
-  (issues: {
-    addIssue: (issue: {
-      code: "custom";
-      path: (string | number)[];
-      message: string;
-    }) => void;
-  }) =>
-  (path: (string | number)[], message: string) => {
-    issues.addIssue({
-      code: "custom",
-      path,
-      message,
-    });
-  };
