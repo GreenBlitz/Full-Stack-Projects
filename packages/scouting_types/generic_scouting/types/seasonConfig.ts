@@ -161,18 +161,6 @@ export const SeasonDataSchema = z
         }
       }
     });
-
-    Object.entries(config.beeAScout.columnMap).forEach(([column, target]) => {
-      const path = ["beeAScout", "columnMap", column];
-      if (target.kind === "count") {
-        if (!actionIds.has(target.actionId))
-          addIssue(path, `unknown action "${target.actionId}"`);
-        if (!phaseIds.has(target.phaseId))
-          addIssue(path, `unknown phase "${target.phaseId}"`);
-      } else if (!fieldsById.has(target.fieldId)) {
-        addIssue(path, `unknown field "${target.fieldId}"`);
-      }
-    });
   });
 
 export type SeasonData = z.infer<typeof SeasonDataSchema>;
