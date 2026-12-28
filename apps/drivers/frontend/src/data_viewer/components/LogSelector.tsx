@@ -5,6 +5,7 @@ import { type DrivingData } from "@repo/drivers-types";
 interface SelectorProps {
   setDrivingData: React.Dispatch<SetStateAction<DrivingData | undefined>>;
   drivingDataArray: DrivingData[];
+  name: string | undefined;
 }
 
 export const LogSelector: React.FC<SelectorProps> = ({
