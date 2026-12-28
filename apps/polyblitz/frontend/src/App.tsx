@@ -1,6 +1,7 @@
 // בס"ד
 import { useEffect, useState, type FC } from "react";
 import { AddUser } from "./pages/SignUp";
+import { useLocalStorage } from "usehooks-ts";
 import { Login } from "./pages/LogIn";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Navbar from "./pages/components/Navbar";
@@ -15,7 +16,7 @@ import { Leaderboard } from "./pages/LeaderBoard";
 export const BackendURL = import.meta.env.VITE_API_URL;
 
 const App: FC = () => {
-  const [user, setUser] = useState<PublicUser | null>(null);
+  const [user, setUser] = useLocalStorage<PublicUser | null>("user-key", null);
   const [bets, setBets] = useState<Bet[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -38,7 +39,7 @@ const App: FC = () => {
     const fetchBets = async () => {
       try {
         const { data } = await axios.get<Bet[]>(`${BackendURL}/Bet/bets`);
-        if (active) setBets(data);
+        if (active) setBets(data.filter((bet) => bet.isPending==true));
       } catch (error: unknown) {
         console.error("Could not load bets:", error);
         alert("Something went wrong. Try again later.");
