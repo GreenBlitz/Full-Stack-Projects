@@ -1,69 +1,67 @@
 import { z } from "zod";
-import { IdSchema, IdListSchema } from "./buildingBlocks";
+import { IdSchema, idListSchema } from "./buildingBlocks";
 
-export const ActionFilterSchema = z.object({
-  matchPeriods: IdListSchema.optional(),
-  scoringElementIds: IdListSchema.optional(),
-  scoringLocationIds: IdListSchema.optional(),
-  actionIds: IdListSchema.optional(),
+export const actionFilterSchema = z.object({
+  phases: idListSchema.optional(),
+  objectIds: idListSchema.optional(),
+  scoringLocationIds: idListSchema.optional(),
+  actionIds: idListSchema.optional(),
 });
-export type ScoringActionFilter = z.infer<typeof ActionFilterSchema>;
+export type ScoringActionFilter = z.infer<typeof actionFilterSchema>;
 
 const metricBase = {
   id: IdSchema,
   label: z.string(),
   higherIsBetter: z.boolean(),
-  dataSources: IdListSchema.optional(),
+  dataSources: idListSchema.optional(),
 };
 
-export const PointsMetricSchema = z.object({
+export const pointsFromScoringActionsMetricSchema = z.object({
   ...metricBase,
-  kind: z.literal("points"),
-  filter: ActionFilterSchema,
+  kind: z.literal("PointsFromScoringActions"),
+  filter: actionFilterSchema,
   includeFields: z.boolean().optional(),
 });
-export type PointsMetric = z.infer<typeof PointsMetricSchema>;
+export type PointsFromScoringActionsMetric = z.infer<
+  typeof pointsFromScoringActionsMetricSchema
+>;
 
-export const CountMetricSchema = z.object({
+export const countMetricSchema = z.object({
   ...metricBase,
   kind: z.literal("count"),
-  filter: ActionFilterSchema,
+  filter: actionFilterSchema,
 });
-export type CountMetric = z.infer<typeof CountMetricSchema>;
+export type CountMetric = z.infer<typeof countMetricSchema>;
 
-export const FieldRateMetricSchema = z.object({
+export const pointsFromFieldInputsMetricSchema = z.object({
   ...metricBase,
-  kind: z.literal("fieldRate"),
+  kind: z.literal("PointsFromFieldInputs"),
   fieldId: IdSchema,
 });
-export type FieldRateMetric = z.infer<typeof FieldRateMetricSchema>;
+export type PointsFromInputFieldsMetric = z.infer<
+  typeof pointsFromFieldInputsMetricSchema
+>;
 
-export const FieldPointsMetricSchema = z.object({
-  ...metricBase,
-  kind: z.literal("averageOverTime"),
-  fieldId: IdSchema,
-});
-export type FieldPointsMetric = z.infer<typeof FieldPointsMetricSchema>;
-
-export const FieldAverageMetricSchema = z.object({
+export const averageFromInputFieldMetricSchema = z.object({
   ...metricBase,
   kind: z.literal("fieldAverage"),
   fieldId: IdSchema,
 });
-export type FieldAverageMetric = z.infer<typeof FieldAverageMetricSchema>;
+export type AverageFromInputFieldMetric = z.infer<
+  typeof averageFromInputFieldMetricSchema
+>;
 
-export const CustomMetricSchema = z.object({
+export const customMetricSchema = z.object({
   ...metricBase,
   kind: z.literal("custom"),
 });
-export type CustomMetric = z.infer<typeof CustomMetricSchema>;
+export type CustomMetric = z.infer<typeof customMetricSchema>;
 
 export const MetricDefSchema = z.discriminatedUnion("kind", [
-  PointsMetricSchema,
-  CountMetricSchema,
-  FieldRateMetricSchema,
-  FieldPointsMetricSchema,
-  FieldAverageMetricSchema,
-  CustomMetricSchema,
+  pointsFromScoringActionsMetricSchema,
+  countMetricSchema,
+  averageFromInputFieldMetricSchema,
+  pointsFromFieldInputsMetricSchema,
+  customMetricSchema,
 ]);
 export type MetricDef = z.infer<typeof MetricDefSchema>;

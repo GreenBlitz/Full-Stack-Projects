@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IdSchema, DataSourceListSchema } from "./buildingBlocks";
+import { IdSchema, dataSourceListSchema } from "./buildingBlocks";
 
 const minimumMatchePeriods = 1;
 
@@ -10,6 +10,6 @@ export const ScoringActionDefSchema = z.object({
   locationId: IdSchema,
   allowedMatchPeriod: z.array(IdSchema).min(minimumMatchePeriods),
   pointsPerMatchPeriod: z.record(z.string(), z.number()),
-  dataSources: DataSourceListSchema,
+  dataSources: dataSourceListSchema,
 });
 export type ScoringActionDef = z.infer<typeof ScoringActionDefSchema>;

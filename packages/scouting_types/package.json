@@ -6,7 +6,10 @@
   "exports": {
     ".": "./index.ts"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@repo/type-utils": "0.0.0",
+    "zod": "^4.6.7"
+  },
   "peerDependencies": {
     "io-ts": "^2.2.0",
     "fp-ts": "^2.16.0"

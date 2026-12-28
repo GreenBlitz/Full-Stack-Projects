@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { IdSchema, IdListSchema, DataSourceListSchema } from "./buildingBlocks";
+import { IdSchema, dataSourceListSchema } from "./buildingBlocks";
 
 const inputFieldBase = {
   id: IdSchema,
   label: z.string(),
-  dataSources: DataSourceListSchema,
-  matchPeriods: IdListSchema.optional(),
+  dataSources: dataSourceListSchema,
+  matchPeriods: IdSchema.optional(),
 };
 
 export const counterInputFieldSchema = z.object({
@@ -58,9 +58,9 @@ export const inputFieldDefSchema = z.discriminatedUnion("type", [
 ]);
 
 export type InputFieldDef = z.infer<typeof inputFieldDefSchema>;
-export const InputFieldValueSchema = z.union([
+export const inputFieldValueSchema = z.union([
   z.number(),
   z.boolean(),
   z.string(),
 ]);
-export type InputFieldValue = z.infer<typeof InputFieldValueSchema>;
+export type InputFieldValue = z.infer<typeof inputFieldValueSchema>;
