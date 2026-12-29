@@ -34,7 +34,7 @@ AdminRouter.post("/bets/:id/resolve", async (req, res) => {
 
     if (!bet) {
       res.status(StatusCodes.NOT_FOUND).json({ message: "Bet not found" });
-      return;
+      return; 
     }
 
     await Promise.all(
@@ -64,7 +64,7 @@ AdminRouter.patch("/users/:id/toadmin", async (req, res) => {
     res.status(StatusCodes.BAD_REQUEST).json(result.error.issues);
     return;
   }
-const id = result.data;
+  const id = result.data;
 
   const WillAdminfyUser = await GetUserCollection().findOne({ id: id });
   if (!WillAdminfyUser) {
