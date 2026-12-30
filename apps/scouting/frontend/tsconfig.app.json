@@ -24,5 +24,9 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "../../../packages/react-components/components/views/StatView.tsx",
+    "../../../packages/react-components/hooks"
+, "../../../packages/react-components/components/graphs/PieChart.tsx", "../../../packages/react-components/components/graphs/LineChart.tsx"  ]
 }
