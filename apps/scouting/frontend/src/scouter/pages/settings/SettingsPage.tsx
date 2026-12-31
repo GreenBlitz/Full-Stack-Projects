@@ -11,7 +11,7 @@ import {
   type ManualSchedulesByCompetition,
 } from "@repo/scouting_types";
 import { useLocalStorage } from "@repo/local_storage_hook";
-import ToggleSetting from "../components/ToggleSetting";
+import ToggleSetting from "./ToggleSetting";
 
 interface SettingsKeyType {
   matchStarter: boolean;

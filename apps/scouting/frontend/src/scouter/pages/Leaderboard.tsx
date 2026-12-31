@@ -6,7 +6,7 @@ import {
   getUnlockedTiers,
 } from "@repo/scouting_types";
 import { isEmpty } from "@repo/array-functions";
-import { TierCosmeticBadge } from "../components/TierCosmeticBadge";
+import { TierCosmeticBadge } from "./leaderboard/TierCosmeticBadge";
 import { Link } from "react-router-dom";
 import { API_URL } from "../../App";
 

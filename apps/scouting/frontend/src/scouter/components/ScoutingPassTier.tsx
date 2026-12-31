@@ -1,5 +1,5 @@
 import { type ScoutingPassTier as ScoutingPassTierType } from "@repo/scouting_types";
-import { TierCosmeticBadge } from "./TierCosmeticBadge";
+import { TierCosmeticBadge } from "../pages/leaderboard/TierCosmeticBadge";
 
 interface ScoutingPassTierProps {
   tier: ScoutingPassTierType;

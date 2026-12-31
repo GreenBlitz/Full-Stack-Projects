@@ -14,15 +14,15 @@ import {
   type ScoutingForm,
 } from "@repo/scouting_types";
 import { useLocalStorage } from "@repo/local_storage_hook";
-import { PostMatchTab } from "./tabs/PostMatchTab";
+import { PostMatchTab } from "./scout-match-tabs/PostMatchTab";
 import { useNavigate } from "react-router-dom";
-import { PreMatchTab } from "./tabs/PreMatchTab";
+import { PreMatchTab } from "./scout-match-tabs/PreMatchTab";
 import { useMatchTimer } from "../hooks/useMatchTimer";
 import StartMatchLocallyButton, {
   type TimerData,
 } from "../components/StartMatchLocallyButton";
-import { AutoTab } from "./tabs/AutoTab";
-import { TeleTab } from "./tabs/TeleTab";
+import { AutoTab } from "./scout-match-tabs/AutoTab";
+import { TeleTab } from "./scout-match-tabs/TeleTab";
 export interface TabProps {
   setForm: Dispatch<SetStateAction<ScoutingForm>>;
   currentForm: ScoutingForm;

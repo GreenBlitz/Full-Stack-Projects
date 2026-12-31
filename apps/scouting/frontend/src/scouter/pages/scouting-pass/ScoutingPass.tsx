@@ -9,8 +9,8 @@ import {
   type ScoutingPassLevel,
 } from "@repo/scouting_types";
 import { firstElement, isEmpty } from "@repo/array-functions";
-import { fetchCompetitionData } from "./Leaderboard";
-import { ScoutingPassTier } from "../components/ScoutingPassTier";
+import { fetchCompetitionData } from "../Leaderboard";
+import { ScoutingPassTier } from "../../components/ScoutingPassTier";
 
 const getSegmentFill = (xp: number, prevXp: number, nextXp: number) => {
   if (xp >= nextXp) return 100;
