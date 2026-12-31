@@ -14,9 +14,8 @@ export function AddBet() {
     const optionOne = String(formData.get("optionOne") ?? "").trim();
     const optionTwo = String(formData.get("optionTwo") ?? "").trim();
     const closesAt = new Date(String(formData.get("closesAt") ?? "")).getTime();
-    if (Number.isNaN(closesAt)) {
-      alert("Please choose a valid date and time");
-      return;
+    if (!title || !description || !optionOne || !optionTwo) {
+      alert("Please fill out every field with non-whitespace text.");
     }
     setLoading(true);
     try {
@@ -44,7 +43,6 @@ export function AddBet() {
       <input name="optionOne" placeholder="enter option one" required />
       <input name="optionTwo" placeholder="enter option two" required />
       <label>
-        {" "}
         Closing date: <input type="datetime-local" name="closesAt" required />
       </label>
       <button type="submit" disabled={loading}>
