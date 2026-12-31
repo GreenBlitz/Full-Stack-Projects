@@ -1,7 +1,7 @@
 import type { TeamPageTeamBeeData } from "@repo/scouting_types";
 import type { FC } from "react";
 import type { BarDataset } from "@repo/scouting_types";
-import { BarChart } from "../../components/BarChart";
+import { BarChart } from "../../../../../../../packages/react-components/components/graphs/BarChart";
 
 export const SuperBarChart: FC<{
   superData: TeamPageTeamBeeData["super"];

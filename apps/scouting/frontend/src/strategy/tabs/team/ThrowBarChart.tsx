@@ -1,6 +1,6 @@
 import type { TeamPageTeamBeeData } from "@repo/scouting_types";
 import type { FC } from "react";
-import { BarChart } from "../../components/BarChart";
+import { BarChart } from "../../../../../../../packages/react-components/components/graphs/BarChart";
 import { getMax } from "@repo/array-functions";
 
 const maxHeightWiggleRoom = 1.1; //10% offset so it doesnt go to the very top
