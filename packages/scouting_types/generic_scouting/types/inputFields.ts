@@ -30,7 +30,7 @@ export type TextInputField = z.infer<typeof textInputFieldSchema>;
 export const enumOptionSchema = z.object({
   id: IdSchema,
   label: z.string(),
-  points: z.number(),
+  pointsWorth: z.number(),
 });
 export type EnumOption = z.infer<typeof enumOptionSchema>;
 

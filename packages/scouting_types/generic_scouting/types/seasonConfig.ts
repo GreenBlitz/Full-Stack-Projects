@@ -9,8 +9,7 @@ import {
 } from "./buildingBlocks";
 import { ScoringActionDefSchema } from "./scoringAction";
 import { inputFieldDefSchema } from "./inputFields";
-import { BeeAScoutMappingSchema } from "./BeeAScout";
-import type { ScoringActionFilter } from "./metrics";
+import type { MetricActionFilter } from "./metrics";
 import { MetricDefSchema } from "./metrics";
 import { createIssueAdder } from "@repo/type-utils";
 
@@ -24,7 +23,6 @@ export const SeasonDataSchema = z
     scoringActions: z.array(ScoringActionDefSchema),
     inputFields: z.array(inputFieldDefSchema),
     metrics: z.array(MetricDefSchema),
-    beeAScout: BeeAScoutMappingSchema,
   })
   .superRefine((config, issues) => {
     const addIssue = createIssueAdder(issues);
@@ -64,17 +62,27 @@ export const SeasonDataSchema = z
 
     const checkFilter = (
       path: (string | number)[],
-      filter: ScoringActionFilter,
+      filter: MetricActionFilter,
     ) => {
-      checkRefs([...path, "phases"], "phase", filter.phases, phaseIds);
-      checkRefs([...path, "objectIds"], "object", filter.objectIds, objectIds);
+      checkRefs([...path, "phases"], "phase", filter.matchPeriods, phaseIds);
+      checkRefs(
+        [...path, "objectIds"],
+        "object",
+        filter.scoringElementsIds,
+        objectIds,
+      );
       checkRefs(
         [...path, "locationIds"],
         "location",
         filter.scoringLocationIds,
         locationIds,
       );
-      checkRefs([...path, "actionIds"], "action", filter.actionIds, actionIds);
+      checkRefs(
+        [...path, "actionIds"],
+        "action",
+        filter.scoringActionIds,
+        actionIds,
+      );
     };
 
     config.scoringActions.forEach((a, i) => {
@@ -83,10 +91,10 @@ export const SeasonDataSchema = z
           ["actions", i, "scoringElementId"],
           `unknown object "${a.scoringElementId}"`,
         );
-      if (!locationIds.has(a.locationId))
+      if (!locationIds.has(a.scoringlocationId))
         addIssue(
           ["actions", i, "locationId"],
-          `unknown location "${a.locationId}"`,
+          `unknown location "${a.scoringlocationId}"`,
         );
       checkRefs(
         ["actions", i, "phases"],
