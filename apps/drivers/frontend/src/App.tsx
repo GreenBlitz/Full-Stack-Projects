@@ -9,7 +9,7 @@ export const SERVER_URL =
   import.meta.env.VITE_SERVER_URL ?? "http://localhost:4590/api/v1";
 
 const pages: NavbarLinkProps[] = [
-  { name: "View", url: "/view", component: <DataViewer /> },
+  { name: "View", url: "/view/:name?", component: <DataViewer /> },
   { name: "Add", url: "/add", component: <LogAdder /> },
 ];
 

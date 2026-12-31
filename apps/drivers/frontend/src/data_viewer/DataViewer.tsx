@@ -6,6 +6,7 @@ import { LogSelector } from "./components/LogSelector.tsx";
 import { ScoresDisplay } from "./components/ScoresDisplay.tsx";
 import { StatusCodes } from "http-status-codes";
 import { LogDeleter } from "./components/LogDeleter.tsx";
+import { useParams } from "react-router-dom";
 
 export const DataViewer = () => {
   const [drivingDataArray, setDrivingDataArray] = useState<DrivingData[]>([]);
@@ -13,6 +14,7 @@ export const DataViewer = () => {
     undefined,
   );
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const { name } = useParams<{ name: string | undefined }>();
   useEffect(() => {
     axios.get(SERVER_URL + "/logs").then(
       (result) => {
@@ -34,6 +36,7 @@ export const DataViewer = () => {
       <LogSelector
         setDrivingData={setDrivingData}
         drivingDataArray={drivingDataArray}
+        name={name}
       />
       <ScoresDisplay drivingData={drivingData} />
       <LogDeleter drivingData={drivingData} setErrorMessage={setErrorMessage} />
