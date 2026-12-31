@@ -28,7 +28,13 @@ export async function indexDrivingDataCollection() {
 
 logsRouter.post("/", upload.single("file"), async (req, res) => {
   if (req.file) {
-    const logFile = fileToLogFile(req.file);
+    const logFile = {
+      ...fileToLogFile(req.file),
+      ...(typeof req.body.displayName === "string" &&
+      req.body.displayName.trim()
+        ? { displayName: req.body.displayName.trim() }
+        : {}),
+    };
 
     const scriptResult = await runPythonScript(parsingScriptPath, [
       req.file.path,
