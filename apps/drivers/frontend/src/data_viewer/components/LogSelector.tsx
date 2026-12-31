@@ -1,6 +1,7 @@
 import * as React from "react";
 import { type ChangeEvent, type SetStateAction, useEffect } from "react";
 import { type DrivingData } from "@repo/drivers-types";
+import { useNavigate } from "react-router-dom";
 
 interface SelectorProps {
   setDrivingData: React.Dispatch<SetStateAction<DrivingData | undefined>>;
@@ -11,6 +12,7 @@ interface SelectorProps {
 export const LogSelector: React.FC<SelectorProps> = ({
   setDrivingData,
   drivingDataArray,
+  name,
 }) => {
   const setDrivingDataOnChange = (
     changeEvent: ChangeEvent<HTMLSelectElement>,
@@ -20,9 +22,13 @@ export const LogSelector: React.FC<SelectorProps> = ({
 
   useEffect(() => {
     if (drivingDataArray.length > 0) {
-      setDrivingData(drivingDataArray[0]);
+      const selectedLog =
+        drivingDataArray.find((drivingData) => drivingData.log.name === name) ??
+        drivingDataArray[0];
+      setDrivingData(selectedLog);
+      useNavigate()(`/view/${selectedLog.log.name}`);
     }
-  }, [drivingDataArray]);
+  }, [drivingDataArray, name]);
 
   return (
     <>
