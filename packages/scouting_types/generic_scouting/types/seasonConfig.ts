@@ -13,7 +13,10 @@ import type { MetricActionFilter } from "./metrics";
 import { MetricDefSchema } from "./metrics";
 import { createIssueAdder } from "@repo/type-utils";
 
-export const SeasonDataSchema = z
+const createIdSet = (items: { id: string }[]) =>
+  new Set(items.map((item) => item.id));
+
+export const SeasonConfigSchema = z
   .object({
     year: z.number().int(),
     dataSources: z.array(DataSourceDefSchema).min(1),
@@ -27,151 +30,205 @@ export const SeasonDataSchema = z
   .superRefine((config, issues) => {
     const addIssue = createIssueAdder(issues);
 
-    const uniqueIds = (key: string, items: { id: string }[]) => {
+    const confirmUniqueIds = (
+      path: (string | number)[],
+      items: { id: string }[],
+    ) => {
       const seen = new Set<string>();
-      items.forEach((item, i) => {
+      items.forEach((item, index) => {
         if (seen.has(item.id))
-          addIssue([key, i, "id"], `duplicate id "${item.id}"`);
+          addIssue([...path, index, "id"], `duplicate id "${item.id}"`);
         seen.add(item.id);
       });
     };
-    uniqueIds("sources", config.dataSources);
-    uniqueIds("phases", config.matchPeriod);
-    uniqueIds("gameObjects", config.gameObjects);
-    uniqueIds("locations", config.scoringLocations);
-    uniqueIds("actions", config.scoringActions);
-    uniqueIds("fields", config.inputFields);
-    uniqueIds("metrics", config.metrics);
+    const idCollections: {
+      path: (string | number)[];
+      items: { id: string }[];
+    }[] = [
+      { path: ["dataSources"], items: config.dataSources },
+      { path: ["matchPeriod"], items: config.matchPeriod },
+      { path: ["gameObjects"], items: config.gameObjects },
+      { path: ["scoringLocations"], items: config.scoringLocations },
+      { path: ["scoringActions"], items: config.scoringActions },
+      { path: ["inputFields"], items: config.inputFields },
+      { path: ["metrics"], items: config.metrics },
+      ...config.inputFields.flatMap((inputField, fieldIndex) =>
+        inputField.type === "enum"
+          ? [
+              {
+                path: ["inputFields", fieldIndex, "options"],
+                items: inputField.options,
+              },
+            ]
+          : [],
+      ),
+    ];
+    idCollections.forEach(({ path, items }) => confirmUniqueIds(path, items));
 
-    const sourceIds = new Set(config.dataSources.map((s) => s.id));
-    const phaseIds = new Set(config.matchPeriod.map((p) => p.id));
-    const objectIds = new Set(config.gameObjects.map((o) => o.id));
-    const locationIds = new Set(config.scoringLocations.map((l) => l.id));
-    const actionIds = new Set(config.scoringActions.map((a) => a.id));
-    const fieldsById = new Map(config.inputFields.map((f) => [f.id, f]));
+    const addIssueForUnknown = (
+      path: (string | number)[],
+      what: string,
+      id: string,
+    ) => addIssue(path, `unknown ${what} "${id}"`);
 
-    const checkRefs = (
+    const sourceIds = createIdSet(config.dataSources);
+    const matchPeriodIds = createIdSet(config.matchPeriod);
+    const scoringElementIds = createIdSet(config.gameObjects);
+    const locationIds = createIdSet(config.scoringLocations);
+    const actionIds = createIdSet(config.scoringActions);
+    const fieldsById = new Map(
+      config.inputFields.map((inputField) => [inputField.id, inputField]),
+    );
+
+    const checkIdReferences = (
       path: (string | number)[],
       what: string,
       ids: string[] | undefined,
       known: Set<string>,
     ) =>
-      ids?.forEach((id, i) => {
-        if (!known.has(id)) addIssue([...path, i], `unknown ${what} "${id}"`);
+      ids?.forEach((id, index) => {
+        if (!known.has(id)) addIssueForUnknown([...path, index], what, id);
       });
 
     const checkFilter = (
       path: (string | number)[],
       filter: MetricActionFilter,
     ) => {
-      checkRefs([...path, "phases"], "phase", filter.matchPeriods, phaseIds);
-      checkRefs(
-        [...path, "objectIds"],
-        "object",
-        filter.scoringElementsIds,
-        objectIds,
-      );
-      checkRefs(
-        [...path, "locationIds"],
-        "location",
-        filter.scoringLocationIds,
-        locationIds,
-      );
-      checkRefs(
-        [...path, "actionIds"],
-        "action",
-        filter.scoringActionIds,
-        actionIds,
+      const references: {
+        key: string;
+        label: string;
+        ids: string[] | undefined;
+        known: Set<string>;
+      }[] = [
+        {
+          key: "matchPeriods",
+          label: "match period",
+          ids: filter.matchPeriods,
+          known: matchPeriodIds,
+        },
+        {
+          key: "scoringElementsIds",
+          label: "scoring element",
+          ids: filter.scoringElementsIds,
+          known: scoringElementIds,
+        },
+        {
+          key: "scoringLocationIds",
+          label: "location",
+          ids: filter.scoringLocationIds,
+          known: locationIds,
+        },
+        {
+          key: "scoringActionIds",
+          label: "action",
+          ids: filter.scoringActionIds,
+          known: actionIds,
+        },
+      ];
+      references.forEach(({ key, label, ids, known }) =>
+        checkIdReferences([...path, key], label, ids, known),
       );
     };
 
-    config.scoringActions.forEach((a, i) => {
-      if (!objectIds.has(a.scoringElementId))
-        addIssue(
-          ["actions", i, "scoringElementId"],
-          `unknown object "${a.scoringElementId}"`,
+    config.scoringActions.forEach((scoringAction, index) => {
+      if (!scoringElementIds.has(scoringAction.scoringElementId))
+        addIssueForUnknown(
+          ["scoringActions", index, "scoringElementId"],
+          "scoring element",
+          scoringAction.scoringElementId,
         );
-      if (!locationIds.has(a.scoringlocationId))
-        addIssue(
-          ["actions", i, "locationId"],
-          `unknown location "${a.scoringlocationId}"`,
+      if (!locationIds.has(scoringAction.scoringlocationId))
+        addIssueForUnknown(
+          ["scoringActions", index, "scoringlocationId"],
+          "location",
+          scoringAction.scoringlocationId,
         );
-      checkRefs(
-        ["actions", i, "phases"],
-        "phase",
-        a.allowedMatchPeriod,
-        phaseIds,
+      checkIdReferences(
+        ["scoringActions", index, "allowedMatchPeriod"],
+        "match period",
+        scoringAction.allowedMatchPeriod,
+        matchPeriodIds,
       );
-      checkRefs(
-        ["actions", i, "dataSources"],
+      checkIdReferences(
+        ["scoringActions", index, "dataSources"],
         "source",
-        a.dataSources,
+        scoringAction.dataSources,
         sourceIds,
       );
-      for (const phase of a.allowedMatchPeriod) {
-        if (a.pointsPerMatchPeriod[phase] === undefined)
+      scoringAction.allowedMatchPeriod.forEach((matchPeriod) => {
+        if (scoringAction.pointsPerMatchPeriod[matchPeriod] === undefined)
           addIssue(
-            ["actions", i, "points"],
-            `missing points for phase "${phase}"`,
+            ["scoringActions", index, "pointsPerMatchPeriod"],
+            `missing points for match period "${matchPeriod}"`,
           );
-      }
-      for (const phase of Object.keys(a.pointsPerMatchPeriod)) {
-        if (!a.allowedMatchPeriod.includes(phase)) {
+      });
+      Object.keys(scoringAction.pointsPerMatchPeriod).forEach((matchPeriod) => {
+        if (!scoringAction.allowedMatchPeriod.includes(matchPeriod)) {
           addIssue(
-            ["actions", i, "points"],
-            `has points for phase "${phase}" which is not in the action's phases`,
+            ["scoringActions", index, "pointsPerMatchPeriod"],
+            `has points for match period "${matchPeriod}" which is not in the action's match periods`,
           );
         }
-      }
+      });
     });
 
-    config.inputFields.forEach((f, i) => {
-      checkRefs(["fields", i, "sources"], "source", f.dataSources, sourceIds);
-      if (f.matchPeriods !== undefined && !phaseIds.has(f.matchPeriods))
-        addIssue(
-          ["fields", i, "matchPeriods"],
-          `unknown phase "${f.matchPeriods}"`,
+    config.inputFields.forEach((inputField, index) => {
+      checkIdReferences(
+        ["inputFields", index, "dataSources"],
+        "source",
+        inputField.dataSources,
+        sourceIds,
+      );
+      if (
+        inputField.matchPeriods !== undefined &&
+        !matchPeriodIds.has(inputField.matchPeriods)
+      )
+        addIssueForUnknown(
+          ["inputFields", index, "matchPeriods"],
+          "match period",
+          inputField.matchPeriods,
         );
-      if (f.type === "rating" && f.min >= f.max)
-        addIssue(["fields", i], "rating min must be smaller than max");
-      if (f.type === "enum") {
-        const seen = new Set<string>();
-        f.options.forEach((o, j) => {
-          if (seen.has(o.id))
-            addIssue(
-              ["fields", i, "options", j, "id"],
-              `duplicate option id "${o.id}"`,
-            );
-          seen.add(o.id);
-        });
-      }
+      if (inputField.type === "rating" && inputField.min >= inputField.max)
+        addIssue(["inputFields", index], "rating min must be smaller than max");
     });
 
-    config.metrics.forEach((m, i) => {
-      checkRefs(["metrics", i, "sources"], "source", m.dataSources, sourceIds);
-      if (m.kind === "PointsFromScoringActions" || m.kind === "count")
-        checkFilter(["metrics", i, "filter"], m.filter);
-      if (m.kind === "fieldAverage" || m.kind === "PointsFromFieldInputs") {
-        const field = fieldsById.get(m.fieldId);
+    config.metrics.forEach((metric, index) => {
+      checkIdReferences(
+        ["metrics", index, "dataSources"],
+        "source",
+        metric.dataSources,
+        sourceIds,
+      );
+      if (metric.kind === "PointsFromScoringActions" || metric.kind === "count")
+        checkFilter(["metrics", index, "filter"], metric.filter);
+      if (
+        metric.kind === "fieldAverage" ||
+        metric.kind === "PointsFromFieldInputs"
+      ) {
+        const field = fieldsById.get(metric.fieldId);
         if (!field) {
-          addIssue(["metrics", i, "fieldId"], `unknown field "${m.fieldId}"`);
+          addIssueForUnknown(
+            ["metrics", index, "fieldId"],
+            "inputField",
+            metric.fieldId,
+          );
           return;
         }
         const allowed =
-          m.kind === "PointsFromFieldInputs"
+          metric.kind === "PointsFromFieldInputs"
             ? ["counter", "boolean", "enum", "rating", "text"]
             : ["counter", "rating"];
         if (!allowed.includes(field.type)) {
           addIssue(
-            ["metrics", i, "fieldId"],
-            `kind "${m.kind}" needs a field of type ${allowed.join("/")}, but "${field.id}" is ${field.type}`,
+            ["metrics", index, "fieldId"],
+            `kind "${metric.kind}" needs an inputField of type ${allowed.join("/")}, but "${field.id}" is ${field.type}`,
           );
         }
       }
     });
   });
 
-export type SeasonData = z.infer<typeof SeasonDataSchema>;
+export type SeasonData = z.infer<typeof SeasonConfigSchema>;
 
 export type CustomMetricFn = (
   report: MatchReport,
