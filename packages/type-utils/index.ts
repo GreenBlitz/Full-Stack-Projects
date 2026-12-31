@@ -1,3 +1,3 @@
 // בס"ד
-export * from "./ioTsUtils";
 export * from "./zodUtils";
+export * from "./ioTsUtils";

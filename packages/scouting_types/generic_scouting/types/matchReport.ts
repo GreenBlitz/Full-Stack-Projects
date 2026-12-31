@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { inputFieldValueSchema } from "./inputFields";
-import { createIssueAdder, IdSchema, legalCharacters } from "./buildingBlocks";
+import { IdSchema, legalCharacters } from "./buildingBlocks";
 
 export const EventNameSchema = z.union([
   z.literal("district1"),
