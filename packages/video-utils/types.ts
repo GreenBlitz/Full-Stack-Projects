@@ -9,5 +9,4 @@ export interface VideoPlayerHandle {
 }
 
 export type VideoSource =
-  | { type: "file"; src: string }
-  | { type: "youtube"; videoId: string };
+  { type: "file"; src: string } | { type: "youtube"; videoId: string };

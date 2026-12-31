@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { IdSchema, idListSchema } from "./buildingBlocks";
 
-export const actionFilterSchema = z.object({
-  phases: idListSchema.optional(),
-  objectIds: idListSchema.optional(),
+export const metricFilterSchema = z.object({
+  matchPeriods: idListSchema.optional(),
+  scoringElementIds: idListSchema.optional(),
   scoringLocationIds: idListSchema.optional(),
-  actionIds: idListSchema.optional(),
+  scoringActionIds: idListSchema.optional(),
 });
-export type ScoringActionFilter = z.infer<typeof actionFilterSchema>;
+export type ScoringActionFilter = z.infer<typeof metricFilterSchema>;
 
 const metricBase = {
   id: IdSchema,
@@ -19,7 +19,7 @@ const metricBase = {
 export const pointsFromScoringActionsMetricSchema = z.object({
   ...metricBase,
   kind: z.literal("PointsFromScoringActions"),
-  filter: actionFilterSchema,
+  filter: metricFilterSchema,
   includeFields: z.boolean().optional(),
 });
 export type PointsFromScoringActionsMetric = z.infer<
@@ -29,7 +29,7 @@ export type PointsFromScoringActionsMetric = z.infer<
 export const countMetricSchema = z.object({
   ...metricBase,
   kind: z.literal("count"),
-  filter: actionFilterSchema,
+  filter: metricFilterSchema,
 });
 export type CountMetric = z.infer<typeof countMetricSchema>;
 
@@ -44,7 +44,7 @@ export type PointsFromInputFieldsMetric = z.infer<
 
 export const averageFromInputFieldMetricSchema = z.object({
   ...metricBase,
-  kind: z.literal("fieldAverage"),
+  kind: z.literal("AverageFromInputField"),
   fieldId: IdSchema,
 });
 export type AverageFromInputFieldMetric = z.infer<

@@ -7,7 +7,7 @@ export const ScoringActionDefSchema = z.object({
   id: IdSchema,
   label: z.string(),
   scoringElementId: IdSchema,
-  locationId: IdSchema,
+  scoringLocationId: IdSchema,
   allowedMatchPeriod: z.array(IdSchema).min(minimumMatchePeriods),
   pointsPerMatchPeriod: z.record(z.string(), z.number()),
   dataSources: dataSourceListSchema,

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { inputFieldValueSchema } from "./inputFields";
-import { createIssueAdder, IdSchema, legalCharacters } from "./buildingBlocks";
+import { IdSchema, legalCharacters } from "./buildingBlocks";
 
 export const EventNameSchema = z.union([
   z.literal("district1"),
@@ -26,7 +26,6 @@ export const EVENT_CODES = {
   district3: "isde3",
   district4: "isde4",
   districtChampionship: "iscmp",
-
   worldsArchimedes: "arc",
   worldsCurie: "cur",
   worldsDaly: "dal",
@@ -35,7 +34,6 @@ export const EVENT_CODES = {
   worldsJohnson: "joh",
   worldsMilstein: "mil",
   worldsNewton: "new",
-
   worldsEinstein: "cmptx",
 } as const satisfies Record<EventName, string>;
 
